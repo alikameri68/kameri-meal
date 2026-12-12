@@ -2822,11 +2822,11 @@
         /* ---------- v2.45: okuma modu — kandil ışığı ---------- */
         .rd-lamp { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .9s var(--ease-io); }
         .reader.lamp-on .rd-lamp { opacity: 1; }
-        .rd-lamp::before { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 85% at 50% 12%, transparent 40%, rgba(46,24,4,.30) 100%); mix-blend-mode: multiply; }
-        .rd-lamp i { position: absolute; inset: 0; background: radial-gradient(70% 55% at 50% 18%, rgba(255,186,96,.42), rgba(255,170,80,.14) 55%, transparent 78%); mix-blend-mode: soft-light; }
-        .reader.lamp-on .rd-lamp i { animation: rdFlicker 7s linear infinite; }
+        .rd-lamp::before { content: ''; position: absolute; inset: 0; background: radial-gradient(130% 95% at 50% 10%, rgba(46,24,4,0) 0%, rgba(46,24,4,0) 45%, rgba(46,24,4,.06) 62%, rgba(46,24,4,.13) 80%, rgba(46,24,4,.20) 100%); }
+        .rd-lamp i { position: absolute; inset: 0; background: radial-gradient(80% 65% at 50% 16%, rgba(255,190,110,.10) 0%, rgba(255,180,100,.06) 40%, rgba(255,170,90,.025) 65%, rgba(255,170,90,0) 85%); }
+        
         @keyframes rdFlicker { 0%, 100% { opacity: 1; } 18% { opacity: .9; } 22% { opacity: .97; } 47% { opacity: .92; } 52% { opacity: 1; } 76% { opacity: .94; } 81% { opacity: .99; } }
-        .reader.theme-dark .rd-lamp::before, .reader.rd-dark .rd-lamp::before { background: radial-gradient(120% 85% at 50% 12%, transparent 50%, rgba(0,0,0,.25) 100%); }
+        .reader.theme-dark .rd-lamp::before, .reader.rd-dark .rd-lamp::before { background: radial-gradient(130% 95% at 50% 10%, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,.08) 70%, rgba(0,0,0,.18) 100%); }
         @media (prefers-reduced-motion: reduce) { .vakit .vk-sky i, .reader .rd-lamp i, .sh-hat.is-ink { animation: none !important; } }
         body.no-motion .vk-sky i, body.no-motion .rd-lamp i, body.no-motion .sh-hat.is-ink { animation: none !important; }
         /* ---------- v2.46: Osmanlı süsleme dili (köşebent, zencerek, şemse) + logo ---------- */
@@ -3114,7 +3114,7 @@
         .hz-rec .chip[disabled] { opacity: .45; }
         .hz-rec .chip.is-rec { color: #fff; background: #dc2626; border-color: #dc2626; animation: saPulse 1.2s var(--ease-io) infinite; }
         /* okuma modunda dipnot */
-        .reader .rd-fn { display: inline-block; min-width: 1.35em; padding: 0 .3em; margin: 0 .1em; border-radius: 1em; font: 800 .62em/1.5 system-ui, sans-serif; vertical-align: super; text-align: center; color: #fff; background: #7a3b2e; cursor: pointer; }
+        .reader .rd-fn { text-indent: 0; display: inline-block; min-width: 1.35em; padding: 0 .3em; margin: 0 .1em; border-radius: 1em; font: 800 .62em/1.5 system-ui, sans-serif; vertical-align: super; text-align: center; color: #fff; background: #7a3b2e; cursor: pointer; }
         body.theme-dark .reader:not(.rd-th-light) .rd-fn, .reader.rd-th-dark .rd-fn { background: #b8644d; }
         .rd-fn-pop { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 9; width: min(560px, calc(100% - 28px)); max-height: 46%; overflow: auto;
             padding: 12px 14px; border-radius: 16px; background: var(--bg-card); color: var(--text-primary); box-shadow: 0 18px 50px rgba(0,0,0,.35), 0 0 0 1px var(--border-color); }
@@ -3820,25 +3820,25 @@ mark.kx { background: color-mix(in srgb, var(--kx) 26%, transparent); box-shadow
 .reader .rd-anote { margin: 4px 0 8px; padding: 5px 10px; border-inline-start: 3px solid var(--accent-gold); font: italic calc(13px * var(--rd-scale)) / 1.55 'Literata', Georgia, serif; color: var(--text-secondary); background: color-mix(in srgb, var(--accent-gold) 7%, transparent); border-radius: 0 8px 8px 0; break-inside: avoid; cursor: pointer; text-indent: 0; }
 .reader .rd-anote i { font-size: .8em; color: var(--accent-gold); font-style: normal; }
 .reader .rd-nmark { display: inline-block; margin: 0 3px; color: var(--accent-gold); font: 700 .8em/1 system-ui, sans-serif; cursor: pointer; vertical-align: super; }
-.reader .rd-mk { display: inline-block; margin: 0 6px 4px 0; padding: 2px 8px; border-radius: 99px; font: 700 10.5px/1.4 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .02em; color: var(--accent-gold); border: 1px solid color-mix(in srgb, var(--accent-gold) 55%, transparent); vertical-align: middle; text-indent: 0; }
-.reader div.rd-m > .rd-mk-j { display: block; width: max-content; margin: 6px auto 8px; }
+.reader .rd-mk { text-indent: 0; display: inline-block; margin: 0 6px 4px 0; padding: 2px 8px; border-radius: 99px; font: 700 10.5px/1.4 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .02em; color: var(--accent-gold); border: 1px solid color-mix(in srgb, var(--accent-gold) 55%, transparent); vertical-align: middle; text-indent: 0; }
+.reader :is(div.rd-m, div.rd-mkrow) > .rd-mk-j { display: block; width: max-content; margin: 6px auto 8px; }
 .reader .rd-mk-s { color: var(--accent-green); border-color: color-mix(in srgb, var(--accent-green) 50%, transparent); margin: 0 0 0 6px; }
-.reader div.rd-m > .rd-mk-s { display: block; width: max-content; margin: 2px 0 6px auto; }
+.reader :is(div.rd-m, div.rd-mkrow) > .rd-mk-s { display: block; width: max-content; margin: 2px 0 6px auto; }
 /* v2.47: cüz gülü (tezhipli madalyon) ve secde mihrabı */
 .reader .rd-mk em { font-style: normal; }
 .reader .rd-mk-j { border: 0; padding: 0; display: inline-flex; align-items: center; gap: 8px; color: var(--accent-gold); letter-spacing: .14em; text-transform: uppercase; font-size: 10px; }
-.reader div.rd-m > .rd-mk-j { display: flex; width: auto; justify-content: center; margin: 8px 0 10px; }
-.reader div.rd-m > .rd-mk-j::before, .reader div.rd-m > .rd-mk-j::after { content: ''; flex: 1; max-width: 90px; height: 9px; background: var(--accent-gold); opacity: .55;
+.reader :is(div.rd-m, div.rd-mkrow) > .rd-mk-j { display: flex; width: auto; justify-content: center; margin: 8px 0 10px; }
+.reader :is(div.rd-m, div.rd-mkrow) > .rd-mk-j::before, .reader :is(div.rd-m, div.rd-mkrow) > .rd-mk-j::after { content: ''; flex: 1; max-width: 90px; height: 9px; background: var(--accent-gold); opacity: .55;
     -webkit-mask: var(--om-zencerek) center / 30px 9px repeat-x; mask: var(--om-zencerek) center / 30px 9px repeat-x; }
 .reader .rd-gul { position: relative; display: grid; place-items: center; width: 34px; height: 34px; font: 800 12px/1 'Plus Jakarta Sans', system-ui, sans-serif; font-style: normal; letter-spacing: 0; color: #fffaf0; isolation: isolate; }
 .reader .rd-gul::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(135deg, #f1d98c, #c9a24a 55%, #9c7a2e);
     clip-path: polygon(50% 0%, 61% 15%, 79% 8%, 80% 27%, 100% 30%, 90% 47%, 100% 64%, 82% 70%, 79% 90%, 61% 85%, 50% 100%, 39% 85%, 21% 90%, 18% 70%, 0% 64%, 10% 47%, 0% 30%, 20% 27%, 21% 8%, 39% 15%); }
 .reader .rd-gul::after { content: ''; position: absolute; inset: 7px; z-index: -1; border-radius: 50%; background: var(--accent-green); box-shadow: inset 0 0 0 1px rgba(255,236,180,.6); }
 .reader .rd-mk-s { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 3px; }
-.reader div.rd-m > .rd-mk-s { display: flex; align-items: center; gap: 6px; border-radius: 99px; }
+.reader :is(div.rd-m, div.rd-mkrow) > .rd-mk-s { display: flex; align-items: center; gap: 6px; border-radius: 99px; }
 .reader .rd-mhr { display: grid; place-items: center; width: 20px; height: 22px; font-style: normal; font-size: 13px; color: #fffaf0; background: var(--accent-green);
     clip-path: path('M0,22 V9 C0,3.5 5,0 10,0 C15,0 20,3.5 20,9 V22 Z'); }
-body.orn-off .reader div.rd-m > .rd-mk-j::before, body.orn-off .reader div.rd-m > .rd-mk-j::after { display: none; }
+body.orn-off .reader :is(div.rd-m, div.rd-mkrow) > .rd-mk-j::before, body.orn-off .reader :is(div.rd-m, div.rd-mkrow) > .rd-mk-j::after { display: none; }
 
 .rd-aybar { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(66px + env(safe-area-inset-bottom)); z-index: 70; width: min(520px, calc(100% - 20px)); padding: 10px 12px 12px; border-radius: 16px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); box-shadow: 0 18px 40px -16px rgba(0,0,0,.55); font: 500 12.5px/1.4 'Plus Jakarta Sans', system-ui, sans-serif; }
 .reader.bars-off .rd-aybar { bottom: calc(14px + env(safe-area-inset-bottom)); }
@@ -3866,7 +3866,7 @@ body.orn-off .reader div.rd-m > .rd-mk-j::before, body.orn-off .reader div.rd-m 
 
 /* karşılıklı sayfa: meal solda, Arapça sağda; ortada sırt */
 .reader .rd-fc { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; align-items: start; break-inside: avoid; padding: 6px 0; }
-.reader .rd-fc > .rd-tr { margin: 0; text-indent: 0; }
+.reader .rd-fc > .rd-tr { margin: 0; text-indent: 0; text-align: start; hyphens: auto; }  /* v2.52: dar sütunda iki yana yaslama boşluk deliyordu */
 .reader .rd-fc > .rd-ar { margin: 0; }
 .reader .rd-fc > .rd-anote, .reader .rd-fc > .rd-mk { grid-column: 1 / -1; }
 .reader .rd-fc > .rd-mk-j { grid-column: 1 / -1; }
@@ -4040,6 +4040,7 @@ body.theme-dark { --tz-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 /* sure başında süslü ilk harf (okuma modunda, meal ve Arapça+meal düzeninde) */
 .reader .rd-dropcap { float: left; font: 700 calc(3.05em) / .82 'Literata', Georgia, serif; color: var(--accent-gold); margin: .07em .09em -.04em 0; padding: .06em .12em 0 0; text-shadow: 0 1px 0 color-mix(in srgb, var(--accent-gold) 30%, transparent); }
 .reader .rd-dropcap + * { text-indent: 0; }
+.reader p.rd-par:has(> .rd-has-dc) { text-indent: 0; }
 /* bölüm başlıkları: iki yanda ince altın çizgi */
 .reader .rd-sec { display: flex; align-items: center; gap: 8px; }
 .reader .rd-sec::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent-gold) 55%, transparent), transparent); }
@@ -6308,7 +6309,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             last: 'kameri_last_v2'
         };
 
-        const APP_VERSION = '2.51';
+        const APP_VERSION = '2.52';
         const RECITERS = {
             maher: { name: "Şeyh Mâhir el-Muaykılî", short: "Şeyh Mâhir", folders: ['MaherAlMuaiqly128kbps', 'Maher_AlMuaiqly_64kbps'] },
             huzeyfi: { name: "Şeyh Ali el-Huzeyfî", short: "Şeyh Huzeyfî", folders: ['Hudhaify_128kbps', 'Hudhaify_64kbps', 'Hudhaify_32kbps'] },
@@ -8826,8 +8827,9 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         /* ---------- v2.17: Neler yeni ---------- */
         const SEEN_VER_KEY = 'kameri_seen_ver_v1';
         const WHATS_NEW = {
-            v: '2.51',
+            v: '2.52',
             items: [
+                ['fa-wand-magic-sparkles', 'Okuma modu düzeltmeleri', 'Meal modunda süslü ilk harf ile cüz gülü artık üst üste binmiyor; cüz işareti paragrafın üstünde duruyor. Dipnot rozetleri uzayıp hap gibi görünmüyor. Kandil ışığı tabletlerde iz ve renkli bant bırakmıyor. Karşılıklı sayfada meal sütunu boşluksuz diziliyor.'],
                 ['fa-hand-pointer', 'Kelimeye dokun, tecvidini gör', 'Bir kelimeye basılı tutunca açılan balonda artık “Bu kelimede tecvid” bölümü var: kuralın adı, renkli harfi, kısa açıklaması ve tek dokunuşla o kuralın dersi.'],
                 ['fa-award', 'Tecvid yolu madalyası', '10 tecvid dersinin hepsini bitirince özel bir tamamlama ekranı açılır.'],
                 ['fa-book-quran', 'Tecvid: 10 ders', 'Yeni dersler: gunneli idgam, iklab, ihfa, sakin mim, gunne, kalkale, tabii med, muttasıl ve munfasıl med. Her derste öğren, dinle, ayette bul ve sına adımları var.'],
@@ -19287,6 +19289,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             const juzAt = {};
             (s.juzMarks || []).forEach(function (m, i) { if (i > 0 || m[0] > 1 || s.id === 1) juzAt[m[0]] = m[1]; });
             rdDropCap(leaf, s);
+            leaf.track.querySelectorAll('.rd-mkrow').forEach(function (x) { x.remove(); });
             leaf.track.querySelectorAll('.rd-m[data-a]').forEach(function (el) {
                 const a = Number(el.getAttribute('data-a')), h = all[s.id + ':' + a];
                 HL_COLORS.forEach(function (c) { el.classList.remove('hl-' + c[0]); });
@@ -19294,7 +19297,12 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 if (h) { if (h.c) el.classList.add('hl-' + h.c); if (h.u) el.classList.add('hl-u'); }
                 el.querySelectorAll('.rd-nmark, .rd-anote, .rd-mk').forEach(function (x) { x.remove(); });
                 if (marks && mode !== 'page') {
-                    if (juzAt[a]) el.insertAdjacentHTML('afterbegin', '<span class="rd-mk rd-mk-j" aria-label="' + juzAt[a] + '. cüz başlıyor"><i class="rd-gul" aria-hidden="true">' + juzAt[a] + '</i><em>cüz</em></span>');
+                    if (juzAt[a]) {
+                        const mk = '<span class="rd-mk rd-mk-j" aria-label="' + juzAt[a] + '. cüz başlıyor"><i class="rd-gul" aria-hidden="true">' + juzAt[a] + '</i><em>cüz</em></span>';
+                        /* v2.52: süslü ilk harfli paragrafta cüz gülü harfin önüne girmesin, paragrafın üstünde dursun */
+                        if (mode === 'meal' && el.classList.contains('rd-has-dc') && el.parentElement && el.parentElement.parentNode) el.parentElement.insertAdjacentHTML('beforebegin', '<div class="rd-mkrow">' + mk + '</div>');
+                        else el.insertAdjacentHTML('afterbegin', mk);
+                    }
                     if (s.sajdas && s.sajdas[a]) el.insertAdjacentHTML('beforeend', '<span class="rd-mk rd-mk-s" title="Secde ayeti"><i class="rd-mhr" aria-hidden="true">۩</i><em>secde</em></span>');
                 }
                 const n = state.ayahNotes[ayahNoteKey(s.id, a)];
