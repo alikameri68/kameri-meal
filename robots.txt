@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://alikameri68.github.io/kameri-meal/sitemap.xml
+Sitemap: https://yucekuranmeali.com.tr/sitemap.xml
