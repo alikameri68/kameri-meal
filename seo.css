@@ -77,5 +77,5 @@ body.show-elm .elm{display:block}
 .foot{position:relative;z-index:1;max-width:860px;margin:10px auto 0;padding:10px max(16px,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));color:var(--muted);font-size:13px;text-align:center}
 .foot .zen{height:12px;background:var(--om-zencerek, none) repeat-x center/auto 12px;opacity:.5;margin-bottom:12px}
 .src{max-width:70ch;margin:0 auto;line-height:1.6}
-@media (max-width:520px){.tnav a{display:none}.bt b{font-size:15.5px}.ay{padding:10px 14px 12px}.pn{grid-template-columns:1fr 1fr}.pn .all{display:none}}
+@media (max-width:520px){.tnav a:not(:first-child){display:none}.tnav{gap:8px}.bt b{font-size:15.5px}.ay{padding:10px 14px 12px}.pn{grid-template-columns:1fr 1fr}.pn .all{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sc{transition:none}}
