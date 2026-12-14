@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.52'));}catch(e){}</script>
+    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.53'));}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Kamerî Meali Şerif | Kur’an Meali, Arapçası, Tecvid ve Açıklamalar</title>
@@ -6310,7 +6310,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             last: 'kameri_last_v2'
         };
 
-        const APP_VERSION = '2.52';
+        const APP_VERSION = '2.53';
         const RECITERS = {
             maher: { name: "Şeyh Mâhir el-Muaykılî", short: "Şeyh Mâhir", folders: ['MaherAlMuaiqly128kbps', 'Maher_AlMuaiqly_64kbps'] },
             huzeyfi: { name: "Şeyh Ali el-Huzeyfî", short: "Şeyh Huzeyfî", folders: ['Hudhaify_128kbps', 'Hudhaify_64kbps', 'Hudhaify_32kbps'] },
@@ -8828,8 +8828,9 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         /* ---------- v2.17: Neler yeni ---------- */
         const SEEN_VER_KEY = 'kameri_seen_ver_v1';
         const WHATS_NEW = {
-            v: '2.52',
+            v: '2.53',
             items: [
+                ['fa-headphones', 'Yüce Kur\'an meali sesli: 7 sure', 'Bakara, Âl-i İmrân, Nisâ, Mâide, En‘âm ve A‘râf surelerinin pek çok bölümü Yüce Kur\'an mealinden sesli dinlenebilir (En‘âm tamamı). Okunan ayet parlar; kaydı olmayan ayetlerde telefon sesiyle devam eder, kayıtlı bölüme gelince kayda geçer. Ses internetten akar.'],
                 ['fa-wand-magic-sparkles', 'Okuma modu düzeltmeleri', 'Meal modunda süslü ilk harf ile cüz gülü artık üst üste binmiyor; cüz işareti paragrafın üstünde duruyor. Dipnot rozetleri uzayıp hap gibi görünmüyor. Kandil ışığı tabletlerde iz ve renkli bant bırakmıyor. Karşılıklı sayfada meal sütunu boşluksuz diziliyor.'],
                 ['fa-hand-pointer', 'Kelimeye dokun, tecvidini gör', 'Bir kelimeye basılı tutunca açılan balonda artık “Bu kelimede tecvid” bölümü var: kuralın adı, renkli harfi, kısa açıklaması ve tek dokunuşla o kuralın dersi.'],
                 ['fa-award', 'Tecvid yolu madalyası', '10 tecvid dersinin hepsini bitirince özel bir tamamlama ekranı açılır.'],
@@ -10066,7 +10067,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 const doneItem = player.queue[player.pos];
                 if (state.settings.mealAfter && !player.memo && (!document.hidden || !!(window.KameriShell && KameriShell.tts)) && doneItem && !doneItem.basmala && !player.mealSpoken) {
                     const s0 = findSurah(doneItem.s);
-                    const txt = s0 && s0.loaded ? (maHas(s0.id) ? 'kayıt' : mealForSpeech(s0, doneItem.a)) : '';
+                    const txt = s0 && s0.loaded ? (maHas(s0.id, doneItem.a) ? 'kayıt' : mealForSpeech(s0, doneItem.a)) : '';
                     if (txt) {
                         player.mealSpoken = true;
                         player.speakingMeal = true; updatePlayerUI();
@@ -10174,7 +10175,8 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             return state.lastAyah || 1;
         }
         function speakTurkishMeal(fromAyah) {
-            if (maHas(current().id) && current().loaded) {   /* v2.40: kayıtlı meal */
+            const _s0 = current(), _st0 = Math.max(1, Math.min(_s0.ayahs || 1, Number(fromAyah) || (state.settings.viewMode === 'ayah' ? ttsStartAyah() : 1)));
+            if (_s0.loaded && maHas(_s0.id, _st0)) {   /* v2.40: kayıtlı meal · v2.53: bölüm kaydı */
                 if (speech.active) { stopSpeech(); if (!fromAyah) return; }
                 stopRecitation();
                 const s = current(), sid = s.id;
@@ -10182,7 +10184,11 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 speech.token++; const token = speech.token;
                 speech.active = true; speech.sid = sid; speech.cur = start;
                 ttsMark(sid, start);
-                maStart(sid, start, 'all', function () { if (token !== speech.token) return; speech.active = false; ttsMark(0, 0); }, function (a) { if (token === speech.token) ttsMark(sid, a); });
+                maStart(sid, start, 'all', function () {
+                    if (token !== speech.token) return; speech.active = false; ttsMark(0, 0);
+                    const p = MEAL_AUDIO[sid] && MEAL_AUDIO[sid].part;   /* bölüm bitti: sonraki ayetten devam (kayıt ya da telefon sesi) */
+                    if (p && p.z < s.ayahs && current().id === sid) setTimeout(function () { if (token === speech.token && !speech.active) speakTurkishMeal(p.z + 1); }, 400);
+                }, function (a) { if (token === speech.token) ttsMark(sid, a); });
                 showToast('Meal kayıttan okunuyor · ' + MEAL_AUDIO[sid].who, 2600);
                 return;
             }
@@ -10196,8 +10202,9 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             if (!s.loaded) { showToast('Sure henüz yükleniyor, birazdan tekrar dene'); return; }
             const k = state.settings.mainMeal || 'yuce', f = MEAL_FIELD[k];
             const start = Math.max(1, Math.min(s.ayahs, Number(fromAyah) || (state.settings.viewMode === 'ayah' ? ttsStartAyah() : 1)));
-            const items = [];
+            const items = []; let recFrom = 0;
             for (let a = start; a <= s.ayahs; a++) {
+                if (a > start && k === 'yuce' && state.settings.mealRec !== false && mpFind(s.id, a)) { recFrom = a; break; }   /* v2.53 */
                 const g = s.groups && s.groups[f] ? s.groups[f][a - 1] : null;
                 if (g && g.end !== a) continue;            /* birlikte çevrilen ayetler grubun sonunda bir kez okunur */
                 const t = withPunct((s.tr[f] && s.tr[f][a - 1]) || '').trim();
@@ -10213,7 +10220,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 const u = new window.SpeechSynthesisUtterance(text);
                 u.lang = 'tr-TR'; if (voice) u.voice = voice; u.rate = ttsRate();
                 if (onstart) u.onstart = function () { if (token === speech.token) onstart(); };
-                if (last) u.onend = function () { if (token !== speech.token) return; speech.active = false; ttsMark(0, 0); };
+                if (last) u.onend = function () { if (token !== speech.token) return; speech.active = false; ttsMark(0, 0); if (recFrom && current().id === s.id) setTimeout(function () { if (token === speech.token && !speech.active) speakTurkishMeal(recFrom); }, 300); };
                 u.onerror = function (e) {
                     if (token !== speech.token) return;
                     if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
@@ -13026,10 +13033,26 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         /* ---------- v2.40: kayıtlı (insan sesi) meal ----------
            Bir sure için kayıt varsa "Meali dinle", "her ayetten sonra meal" ve okuma modundaki sesli meal telefonun
            yapay sesi yerine bu kaydı çalar. Ayet başlangıçları kayıttaki duraklamalardan ve altyazı metninden hizalandı. */
-        const MEAL_AUDIO = {"36":{"src":"data/ses/036.webm","who":"Yâsîn · Yüce Kur'an meali · yapay zekâ sesi","meal":"yuce","t":[3.94,9.2,14.26,19.84,22.92,29.56,38.38,45.1,52.62,63.96,69.16,83.4,104.28,112.68,125.14,137.32,142.66,146.92,157.84,170.24,180.3,185.52,192.42,204.4,209.64,217.8,227.58,232.42,242.56,249.86,257.9,265.28,272.06,286.58,293.2,302.06,313.7,321.9,332.54,342.16,351.36,356.78,364.38,374.56,384.26,393.06,399.96,415.88,423.86,432.18,438.18,444.04,459.2,468.9,475.68,479.14,483.26,489.96,496.2,502.84,510.96,516.14,521.58,524.58,528.44,536.28,548.18,556.16,566.72,578.62,587.08,593.16,599.1,608.54,612.98,621.06,630.78,638.28,646.78,654.6,661.6,675.62,680.58],"end":689.85},"3":{"src":"data/ses/003.webm","who":"Âl-i İmrân · insan sesi (uygulamadakilerden farklı bir meal)","meal":"*","t":[6.14,10.82,21.26,38.5,55.72,61.3,74.28,114.74,128.74,145.99,158.52,178.31,190.8,215.83,239.09,264.43,274.19,286.65,303.78,324.86,361.8,375.95,387.08,401.81,416.78,432.44,457.9,474.79,498.1,514.17,536.4,551.88,566.35,577.45,582.84,599.83,623.82,656.59,669.52,686.8,704.52,725.51,739.45,752.04,775.3,792.97,801.93,832.02,838.28,877.07,893.73,904.93,924.86,936.18,948.89,975.06,985.76,999.81,1008.27,1021.67,1028.92,1051.65,1063.76,1072.54,1101.37,1114.47,1127.79,1143.5,1157.24,1169.18,1176.69,1186.98,1199.09,1233.88,1242.63,1274.69,1286.18,1310.35,1333.5,1353.18,1367.93,1399.17,1406.99,1420.46,1449.25,1461.97,1481.47,1489.91,1499.63,1514.4,1531.39,1557.39,1571.81,1589.56,1598.48,1614.88,1624.73,1651.71,1665.68,1682.25,1697.02,1714.48,1725.46,1764.64,1777.83,1790.84,1811.85,1822.26,1836.65,1846.55,1876.09,1890.96,1923.68,1935.31,1951.99,1965.41,1984.89,2006.7,2034.67,2064.33,2085.8,2096.21,2109.59,2121.57,2131.2,2145.17,2161.54,2175.15,2187.5,2207.24,2216.52,2221.15,2227.29,2234.5,2249.67,2271.28,2287.81,2301.23,2314.82,2324.21,2345.84,2354.3,2368.1,2379.75,2406.55,2433.27,2453.75,2473.91,2486.89,2499.29,2506.89,2527.33,2569.46,2593.52,2669.73,2688.48,2716.8,2728.91,2737.86,2771.88,2790.14,2811.43,2824.37,2834.57,2856.09,2878.09,2889.92,2919.27,2934.54,2944.13,2961.99,2972.8,2988.99,3010.62,3029.81,3043.43,3061.54,3073.88,3092.03,3123.07,3155.51,3180.63,3186.93,3207.02,3219.52,3246.22,3275.53,3299.92,3314.77,3325.34,3338.23,3362.82,3373.84,3394.7,3409.42,3451.58,3456.21,3466.87,3487.48,3512.74],"end":3520.28}};
+        const MEAL_AUDIO = {"36":{"src":"data/ses/036.webm","who":"Yâsîn · Yüce Kur'an meali · yapay zekâ sesi","meal":"yuce","t":[3.94,9.2,14.26,19.84,22.92,29.56,38.38,45.1,52.62,63.96,69.16,83.4,104.28,112.68,125.14,137.32,142.66,146.92,157.84,170.24,180.3,185.52,192.42,204.4,209.64,217.8,227.58,232.42,242.56,249.86,257.9,265.28,272.06,286.58,293.2,302.06,313.7,321.9,332.54,342.16,351.36,356.78,364.38,374.56,384.26,393.06,399.96,415.88,423.86,432.18,438.18,444.04,459.2,468.9,475.68,479.14,483.26,489.96,496.2,502.84,510.96,516.14,521.58,524.58,528.44,536.28,548.18,556.16,566.72,578.62,587.08,593.16,599.1,608.54,612.98,621.06,630.78,638.28,646.78,654.6,661.6,675.62,680.58],"end":689.85}};
         const MA = { el: null, sid: 0, mode: '', stopAt: 0, done: null, onAyah: null, cur: 0, tok: 0 };
-        function maHas(sid) {
-            const m = MEAL_AUDIO[sid]; if (!m || state.settings.mealRec === false) return false;
+        /* v2.53: Yüce meali ses kayıtları bölüm bölüm (ör. Bakara 1–39) — siteden akış olarak çalar */
+        const MEAL_PARTS = {"2":[{"f":"002-01.m4a","a":1,"z":39,"t":[0.0,8.47,27.91,37.04,46.34,53.79,61.35,72.49,79.42,89.47,106.88,116.52,122.33,137.43,153.02,163.13,173.27,192.14,200.28,223.87,248.04,260.81,278.31,294.07,307.18,333.82,366.35,380.22,399.43,412.81,439.1,452.81,473.73,495.57,507.91,519.47,543.75,562.46,576.63],"end":585.77},{"f":"002-02.m4a","a":40,"z":79,"t":[0.23,16.53,34.19,41.35,49.8,60.6,73.85,81.79,89.11,99.61,118.07,125.05,142.42,147.63,154.88,187.1,201.59,207.83,220.37,246.17,256.11,277.31,334.17,359.55,375.28,383.95,400.65,411.93,425.73,444.14,459.34,475.0,494.03,506.09,528.7,554.76,573.08,597.27,603.24,616.42],"end":641.52},{"f":"002-03.m4a","a":80,"z":119,"t":[0.23,21.19,37.81,46.26,73.05,85.56,122.3,132.37,157.18,173.92,200.53,220.23,245.02,255.64,291.23,302.95,310.33,330.81,347.88,357.27,365.38,374.16,391.92,460.0,470.89,483.59,499.64,514.05,527.34,542.62,563.6,580.97,596.48,615.67,639.18,662.15,680.17,694.21,704.76,727.69],"end":746.46},{"f":"002-04.m4a","a":120,"z":159,"t":[0.22,23.68,35.63,42.89,59.82,80.31,103.28,129.23,146.66,168.88,189.64,200.38,209.88,222.83,242.84,256.51,274.14,297.06,320.86,338.38,358.51,379.93,392.91,407.92,452.04,482.93,503.31,518.57,525.35,544.16,555.57,586.15,602.36,610.66,624.19,632.56,644.53,651.46,660.46,685.61],"end":699.7},{"f":"002-05.m4a","a":160,"z":199,"t":[0.22,19.06,26.36,33.33,53.64,79.78,108.8,132.23,150.84,166.78,177.2,192.03,206.87,221.77,249.45,270.03,279.42,293.21,342.7,376.07,384.89,399.07,412.85,435.23,447.39,472.69,511.61,539.14,592.86,604.86,634.25,646.19,673.85,685.61,699.49,718.08,736.45,793.58,818.5,846.96],"end":871.69},{"f":"002-07.m4a","a":243,"z":286,"t":[0.23,23.8,36.24,57.39,88.92,123.28,147.48,193.78,205.4,235.21,244.2,285.77,301.73,346.15,369.76,386.8,418.9,475.48,514.83,539.15,556.46,574.12,611.74,637.6,664.92,694.65,716.59,736.46,752.16,771.79,794.45,816.95,829.41,883.48,900.69,913.87,923.32,941.01,953.63,965.02,1083.75,1125.65,1148.94,1170.46],"end":1202.85}],"3":[{"f":"003-01.m4a","a":1,"z":50,"t":[0.0,8.72,22.64,54.05,73.7,79.0,90.68,117.85,131.16,145.0,158.36,170.68,182.42,207.18,228.47,249.48,262.74,282.02,302.71,324.65,356.56,368.71,378.02,387.75,401.14,415.2,435.65,447.72,471.45,490.06,511.85,532.75,542.28,551.72,561.97,580.26,606.3,631.81,643.39,660.35,672.07,691.13,703.72,712.47,726.37,740.95,748.06,765.69,773.02,803.87],"end":822.66},{"f":"003-03.m4a","a":101,"z":150,"t":[0.23,14.14,26.66,52.19,64.3,77.62,94.22,103.04,115.16,123.79,148.72,161.85,187.6,199.74,207.6,218.6,231.43,254.68,284.41,312.0,339.29,354.44,367.49,381.82,390.4,404.4,418.78,430.43,443.54,459.08,474.57,478.15,482.74,500.19,518.06,536.28,550.05,562.67,577.34,588.25,616.72,623.87,633.9,648.49,678.03,701.04,719.41,736.9,749.29,760.03],"end":774.92},{"f":"003-04.m4a","a":151,"z":200,"t":[0.22,23.98,65.58,90.73,155.96,179.98,201.7,214.74,222.59,256.45,270.3,286.17,301.75,314.29,332.2,355.43,368.47,394.17,412.27,424.0,439.33,447.26,469.77,483.39,497.16,510.43,525.02,533.15,551.06,585.76,613.6,645.3,652.21,671.49,685.37,705.39,752.81,776.17,801.78,810.48,827.75,852.98,861.8,877.77,888.09,933.52,943.27,951.94,969.72,989.8],"end":1008.8}],"4":[{"f":"004-01.m4a","a":1,"z":44,"t":[0.0,39.64,55.11,84.71,95.6,111.63,145.49,165.09,178.14,194.67,205.09,270.18,338.54,352.72,365.24,380.19,398.26,420.06,432.64,460.13,474.57,487.96,497.63,546.1,584.46,650.99,671.95,683.66,694.4,720.1,732.81,749.87,774.23,788.7,844.63,870.51,896.55,910.62,922.48,935.93,949.23,962.83,973.51,1018.02],"end":1030.2},{"f":"004-03.m4a","a":89,"z":132,"t":[0.22,23.18,47.95,75.28,138.57,150.28,187.13,211.12,224.39,254.41,263.62,275.09,298.33,312.43,356.06,370.43,391.49,405.44,417.5,426.68,444.59,452.07,464.4,476.25,484.49,510.35,538.33,555.67,570.6,582.18,592.63,614.66,623.99,631.48,648.51,662.35,672.95,685.03,698.0,724.15,753.81,781.62,796.25,827.05],"end":836.99}],"5":[{"f":"005-02.m4a","a":41,"z":80,"t":[0.23,54.41,78.86,92.98,131.12,160.04,181.9,192.88,253.76,278.09,289.07,310.82,338.57,356.36,395.56,403.95,414.52,432.02,442.75,461.82,487.28,505.21,517.51,528.8,562.21,575.34,593.77,612.96,635.86,653.8,671.6,696.95,722.67,739.07,751.63,771.04,793.4,813.89,824.86,831.86],"end":846.53},{"f":"005-03.m4a","a":81,"z":120,"t":[0.22,13.34,35.19,53.0,61.56,74.4,78.95,91.49,102.74,150.53,160.75,171.9,185.6,216.52,242.63,286.66,312.1,341.4,356.23,367.75,388.77,423.15,432.93,454.0,468.79,487.52,536.59,560.25,588.29,609.8,662.34,673.18,691.49,706.9,724.29,738.38,770.32,786.44,803.99,825.56],"end":834.3}],"6":[{"f":"006-01.m4a","a":1,"z":55,"t":[0.0,17.44,28.68,40.69,46.85,59.37,80.61,92.74,108.62,117.41,128.07,136.24,167.28,184.62,205.2,212.79,221.75,234.78,246.7,280.55,294.19,307.4,317.97,326.28,336.15,364.5,376.14,388.72,412.55,420.09,436.94,460.28,476.06,489.72,515.58,541.98,553.92,573.8,596.12,612.49,627.69,639.06,653.51,666.13,683.8,693.07,714.35,724.86,735.89,741.68,761.72,779.1,802.03,815.54,850.26],"end":856.21},{"f":"006-02.m4a","a":56,"z":110,"t":[0.23,15.05,39.06,54.49,74.11,95.78,108.18,120.45,138.74,149.88,167.05,181.32,191.06,206.91,223.16,252.93,284.19,319.66,352.71,364.83,377.76,390.01,409.84,426.73,433.93,460.21,477.25,486.68,511.9,535.74,543.09,551.34,561.7,575.75,599.85,614.44,651.39,665.82,698.51,718.72,741.61,760.05,776.83,796.26,838.59,862.7,874.1,888.4,906.89,928.68,941.16,950.81,963.06,983.89,1001.74],"end":1021.06},{"f":"006-03.m4a","a":111,"z":165,"t":[0.35,16.41,37.49,49.53,70.59,93.44,107.86,114.4,123.38,147.71,158.41,181.41,198.18,219.7,240.22,264.79,275.12,285.98,330.59,339.37,367.02,374.46,382.06,396.19,403.7,421.84,444.34,462.51,496.6,534.38,550.42,576.08,601.08,622.3,657.1,693.87,714.86,729.79,760.81,770.24,793.15,826.99,864.3,880.86,897.13,909.41,916.6,948.03,979.2,996.43,1009.62,1023.0,1031.7,1042.33,1062.67],"end":1094.03}],"7":[{"f":"007-01.m4a","a":1,"z":52,"t":[0.0,8.3,26.22,37.24,48.18,59.47,73.35,83.42,93.19,102.18,112.33,129.57,143.69,152.72,157.03,161.92,173.42,185.5,195.03,208.04,223.31,228.61,247.66,258.42,274.5,281.15,308.23,330.22,348.87,368.43,380.32,397.08,422.41,452.53,463.53,480.05,490.29,524.76,554.58,564.52,578.73,587.67,597.66,618.61,637.48,654.72,671.9,679.28,703.04,721.25,734.5,743.58],"end":755.17},{"f":"007-02.m4a","a":53,"z":104,"t":[0.22,45.19,72.35,85.19,108.54,134.64,154.22,169.8,175.47,184.98,194.69,206.99,218.77,239.38,248.63,258.76,271.97,295.17,310.4,329.68,341.81,374.53,394.03,419.44,424.98,439.53,448.66,468.15,479.28,492.99,501.98,510.33,517.44,556.09,577.37,592.5,613.07,648.57,660.92,668.94,677.99,696.59,706.96,729.03,746.47,753.55,762.99,773.62,790.62,807.82,820.05,841.91],"end":848.72}]};
+        const MEAL_PARTS_BASE = 'https://yucekuranmeali.com.tr/ses/';
+        const MA_BUILTIN = Object.assign({}, MEAL_AUDIO);
+        function mpFind(sid, a) { const L = MEAL_PARTS[sid]; if (!L) return null; for (let i = 0; i < L.length; i++) if (a >= L[i].a && a <= L[i].z) return L[i]; return null; }
+        function mpUse(sid, p) {
+            const s = findSurah(sid), n = s ? s.ayahs : p.z, T = new Array(n);
+            for (let i = 0; i < n; i++) T[i] = i < p.a - 1 ? 0 : i < p.z ? p.t[i - p.a + 1] : p.end;
+            MEAL_AUDIO[sid] = { src: MEAL_PARTS_BASE + p.f, meal: 'yuce', t: T, end: p.end, part: p,
+                who: (s ? s.name.replace(/\s*Suresi$/, '') + ' ' : '') + p.a + '–' + p.z + ". ayetler · Yüce Kur'an meali · yapay zekâ sesi" };
+        }
+        function mpCovered(sid) { const L = MEAL_PARTS[sid]; return L ? L.reduce(function (t, p) { return t + p.z - p.a + 1; }, 0) : 0; }
+        function maHas(sid, a) {
+            if (state.settings.mealRec === false) return false;
+            const p = (state.settings.mainMeal || 'yuce') === 'yuce' ? mpFind(sid, a || 1) : null;
+            if (p) { if (!(MEAL_AUDIO[sid] && MEAL_AUDIO[sid].part === p)) mpUse(sid, p); return true; }
+            if (MEAL_AUDIO[sid] && MEAL_AUDIO[sid].part) { if (MA_BUILTIN[sid]) MEAL_AUDIO[sid] = MA_BUILTIN[sid]; else delete MEAL_AUDIO[sid]; }
+            const m = MEAL_AUDIO[sid]; if (!m) return false;
             /* v2.42: kayıt yalnız kendi mealinde çalar; başka meal seçiliyse ekrandaki metin telefon sesiyle okunur */
             return m.meal === '*' || m.meal === (state.settings.mainMeal || 'yuce');
         }
@@ -13052,7 +13075,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             e.addEventListener('error', function () {
                 if (!MA.mode) return;
                 const d = MA.done; MA.mode = ''; MA.done = null;
-                showToast('Kayıtlı meal sesi açılamadı', 2600);
+                showToast(MEAL_AUDIO[MA.sid] && MEAL_AUDIO[MA.sid].part ? (navigator.onLine === false ? 'Sesli meal için internet gerekli' : 'Meal sesi açılamadı · biraz sonra yeniden dene') : 'Kayıtlı meal sesi açılamadı', 2600);
                 if (d) d();
             });
             ['play', 'pause'].forEach(function (ev) { e.addEventListener(ev, function () { try { updatePlayerUI(); } catch (x) {} }); });
@@ -13094,7 +13117,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         function maFinish() { const d = MA.done; MA.mode = ''; MA.done = null; MA.onAyah = null; if (d) d(); }
         function maStop() { MA.tok++; MA.mode = ''; MA.done = null; MA.onAyah = null; if (MA.el) { try { MA.el.pause(); } catch (x) {} } }
         function maOn() { return !!(MA.mode && MA.el && !MA.el.paused); }
-        function mealSpeakFor(s, a, txt, done) { if (maHas(s.id)) maStart(s.id, a, 'one', done); else speakOnce(txt, done); }
+        function mealSpeakFor(s, a, txt, done) { if (maHas(s.id, a)) maStart(s.id, a, 'one', done); else speakOnce(txt, done); }
         /* ---------- v2.44: Sesli Yüce meali — sure sure indirilir, cihazda saklanır, internetsiz çalar ----------
            Uygulamaya gömülmez. Kaynak: herkese açık bir GitHub sürümü (liste.json + NNN.webm + NNN.json).
            Ayrı IndexedDB ('kameri_meal_ses') kullanılır; tilavet indirmeleri etkilenmez. */
@@ -13184,11 +13207,11 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         function masRenderDownloads() {
             const idx = MAS.idx, cat = MAS.cat || {};
             const have = Object.keys(idx).map(Number), haveB = have.reduce(function (t, k) { return t + (idx[k].bytes || 0); }, 0);
-            const ids = corpus.map(function (s) { return s.id; }).filter(function (id) { return cat[id] || idx[id] || (MEAL_AUDIO[id] && !MEAL_AUDIO[id].lazy && MEAL_AUDIO[id].meal === 'yuce'); });
+            const ids = corpus.map(function (s) { return s.id; }).filter(function (id) { return cat[id] || idx[id] || (MEAL_AUDIO[id] && !MEAL_AUDIO[id].lazy && !MEAL_AUDIO[id].part && MEAL_AUDIO[id].meal === 'yuce'); });
             const missing = Object.keys(cat).map(Number).filter(function (k) { return !idx[k] && !(MEAL_AUDIO[k] && !MEAL_AUDIO[k].lazy); });
             const missB = missing.reduce(function (t, k) { return t + (cat[k].bytes || 0); }, 0);
             const rows = ids.map(function (id) {
-                const s = findSurah(id), e = idx[id], c = cat[id], built = MEAL_AUDIO[id] && !MEAL_AUDIO[id].lazy;
+                const s = findSurah(id), e = idx[id], c = cat[id], built = MEAL_AUDIO[id] && !MEAL_AUDIO[id].lazy && !MEAL_AUDIO[id].part;
                 const busy = MAS.busy && MAS.busy.sid === id;
                 const st = built || e ? 'full' : 'none';
                 const sub = busy ? 'İndiriliyor…' + (MAS.busy.n > 1 ? ' · ' + MAS.busy.i + '/' + MAS.busy.n : '') : built ? '✓ uygulamada hazır' : e ? '✓ hazır · ' + fmtMB(e.bytes) : s.ayahs + ' ayet · ' + fmtMB(c.bytes);
@@ -13199,7 +13222,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             }).join('');
             const note = MAS.catErr ? '<p class="dl-note">' + escapeHtml(MAS.catErr) + '</p>' : '';
             $('dlHead').innerHTML = dlSelHtml() +
-                '<div class="dl-stats"><span><b>' + (have.length + Object.keys(MEAL_AUDIO).filter(function (k) { return !MEAL_AUDIO[k].lazy && MEAL_AUDIO[k].meal === 'yuce'; }).length) + '</b> sure hazır</span><span><b>' + fmtMB(haveB) + '</b></span><span>Yüce Kur\'an meali · yapay zekâ sesi</span></div>' + note +
+                '<div class="dl-stats"><span><b>' + (have.length + Object.keys(MEAL_AUDIO).filter(function (k) { return !MEAL_AUDIO[k].lazy && !MEAL_AUDIO[k].part && MEAL_AUDIO[k].meal === 'yuce'; }).length) + '</b> sure hazır</span><span><b>' + fmtMB(haveB) + '</b></span><span>Yüce Kur\'an meali · yapay zekâ sesi</span></div>' + note +
                 '<div class="dl-acts">' + (missing.length ? '<button type="button" class="chip chip-sky" data-masall="1"><i class="fa-solid fa-download"></i> Eksiklerin hepsini indir (~' + fmtMB(missB) + ')</button>' : '') + (have.length ? '<button type="button" class="chip" data-masdelall="1"><i class="fa-solid fa-trash"></i> Hepsini sil</button>' : '') + '</div>';
             const sc = $('dlList').scrollTop;
             $('dlList').innerHTML = rows || '<p class="empty-state">' + (MAS.catErr ? 'Liste alınamadı.' : 'Liste yükleniyor…') + '</p>';
@@ -19452,7 +19475,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         /* ---------- sesli meal okuma modunda: okunan ayet parlar, sayfa kendiliğinden çevrilir, sure bitince sonrakine geçer ---------- */
         const RT = { on: false, token: -1, sid: 0, a: 0 };
         function rdSpeak(sid, from) {
-            if (maHas(sid)) {   /* v2.40: kayıtlı meal okuma modunda da */
+            if (maHas(sid, from || 1)) {   /* v2.40: kayıtlı meal okuma modunda da · v2.53: bölüm kaydı */
                 try { stopSpeech(); } catch (e) {}
                 try { stopRecitation(); } catch (e) {}
                 loadSurahData(sid).then(function (s) {
@@ -19463,6 +19486,8 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                     maStart(sid, start, 'all', function () {
                         if (token !== speech.token) return;
                         speech.active = false; ttsMark(0, 0); rdTtsFollow(0, 0);
+                        const p = MEAL_AUDIO[sid] && MEAL_AUDIO[sid].part;
+                        if (p && p.z < s.ayahs) { if (rd.open && RT.on) setTimeout(function () { if (rd.open && RT.on && RT.token === token) rdSpeak(sid, p.z + 1); }, 400); return; }
                         const nx = rdNeighbor(sid, 1);
                         if (rd.open && RT.on && nx) setTimeout(function () { if (rd.open && RT.on && RT.token === token) rdSpeak(nx, 1); }, 700);
                         else RT.on = false;
@@ -19477,8 +19502,9 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             try { stopRecitation(); } catch (e) {}
             loadSurahData(sid).then(function (s) {
                 const k = rdSet().meal || state.settings.mainMeal || 'yuce', f = MEAL_FIELD[k];
-                const items = [];
+                const items = []; let recFrom = 0;
                 for (let a = Math.max(1, from || 1); a <= s.ayahs; a++) {
+                    if (a > Math.max(1, from || 1) && (state.settings.mainMeal || 'yuce') === 'yuce' && state.settings.mealRec !== false && mpFind(sid, a)) { recFrom = a; break; }   /* v2.53 */
                     const g = s.groups && s.groups[f] ? s.groups[f][a - 1] : null;
                     if (g && g.end !== a) continue;
                     const t = withPunct((s.tr[f] && s.tr[f][a - 1]) || '').trim();
@@ -19498,6 +19524,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                     if (i === items.length - 1) u.onend = function () {
                         if (token !== speech.token) return;
                         speech.active = false; ttsMark(0, 0); rdTtsFollow(0, 0);
+                        if (recFrom) { if (rd.open && RT.on) setTimeout(function () { if (rd.open && RT.on && RT.token === token) rdSpeak(sid, recFrom); }, 300); return; }
                         const nx = rdNeighbor(sid, 1);
                         if (rd.open && RT.on && nx) setTimeout(function () { if (rd.open && RT.on && RT.token === token) rdSpeak(nx, 1); }, 700);
                         else RT.on = false;
