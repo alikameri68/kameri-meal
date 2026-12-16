@@ -30,8 +30,9 @@
   var j=document.querySelector('[data-jump]'); if(j)j.addEventListener('change',function(){var n=Math.max(1,Math.min(total,+j.value||1));location.hash='#'+n});
   /* kaldığın yer */
   var ays=[].slice.call(document.querySelectorAll('.ay'));
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){LS.set('km_last',{href:'sure/'+location.pathname.split('/').pop()+'#'+x.target.id,name:name,a:x.target.id})}})},{rootMargin:'-40% 0px -55% 0px'});ays.forEach(function(a){io.observe(a)})}
-  function ayText(n){var li=document.getElementById(String(n));return name+' '+n+'. ayet\n'+li.querySelector('.ar').childNodes[0].textContent.trim()+'\n'+li.querySelector('.yuc').textContent+'\n(Yüce Kur’an ve Açıklamalı-Yorumlu Meali)\n'+location.href.split('#')[0]+'#'+n}
+  var isAy=body.classList.contains('pg-ayet');
+  if(!isAy&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){LS.set('km_last',{href:'sure/'+location.pathname.split('/').pop()+'#'+x.target.id,name:name,a:x.target.id})}})},{rootMargin:'-40% 0px -55% 0px'});ays.forEach(function(a){io.observe(a)})}
+  function ayText(n){var li=document.getElementById(String(n));return name+' '+n+'. ayet\n'+li.querySelector('.ar').childNodes[0].textContent.trim()+'\n'+li.querySelector('.yuc').textContent+'\n(Yüce Kur’an ve Açıklamalı-Yorumlu Meali)\n'+location.href.split('#')[0]+(body.classList.contains('pg-ayet')?'':'#'+n)}
   /* dinleme */
   var audio=new Audio(), cur=0, all=false, pl=document.querySelector('.player'), now=pl&&pl.querySelector('[data-now]'), pp=pl&&pl.querySelector('[data-pp]');
   function url(n){return 'https://everyayah.com/data/Alafasy_128kbps/'+String(sid).padStart(3,'0')+String(n).padStart(3,'0')+'.mp3'}

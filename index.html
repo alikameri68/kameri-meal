@@ -4770,6 +4770,8 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 </div>
                 <p id="audioStorageLabel" class="text-[11px] opacity-70"></p>
                 <button type="button" onclick="openDownloads()" class="chip chip-green-soft"><i class="fa-solid fa-hard-drive"></i> İndirilen sesleri yönet</button>
+                <p id="offlineTextLabel" class="text-[11px] opacity-70">İnternetsiz okuma: sureler açıldıkça cihaza kaydedilir.</p>
+                <button type="button" id="offlineTextBtn" onclick="kmOfflineToggle()" class="chip chip-green-soft"><i class="fa-solid fa-cloud-arrow-down"></i> <span id="offlineTextBtnLbl">Tüm sureleri internetsiz okumak için indir</span></button>
                 <p class="text-[11px] opacity-70">Bir surede 15 saniye kalınca otomatik "okundu" işaretlenir. Elle de değiştirebilirsin.</p>
                 <button type="button" onclick="clearReadProgress()" class="chip chip-amber">Okundu işaretlerini temizle</button>
             </div>
@@ -21049,6 +21051,68 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             try { const f = new File([vidBlob], name, { type: vidMime }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
             vidSave();
         }
+</script>
+<script>
+/* v2.60: tam çevrimdışı okuma — bütün sure verileri, kök/kelime verileri ve yazı tipleri
+   kalıcı "km-veri" önbelleğine indirilir (sw.js bu önbellekten sunar; site güncellense de silinmez). */
+(function () {
+    const CACHE = 'km-veri';
+    function liste() {
+        const L = [], p = function (n) { return String(n).padStart(3, '0'); };
+        for (let i = 1; i <= 114; i++) { L.push('data/s' + p(i) + '.js'); L.push('data/m' + p(i) + '.js'); }
+        ['concepts', 'esma', 'lemmastats', 'roots', 'rootstats', 'words', 'meals/index'].forEach(function (f) { L.push('data/' + f + '.js'); });
+        ['Amiri-Regular.ttf', 'AmiriQuran-Regular.ttf', 'Literata.ttf', 'NotoNaskhArabic.ttf', 'PlusJakartaSans.ttf', 'UthmanicHafs1Ver18.woff2', 'fa-solid-900.woff2'].forEach(function (f) { L.push('fonts/' + f); });
+        return L;
+    }
+    const st = { busy: false, stop: false };
+    function el(id) { return document.getElementById(id); }
+    function yaz(t, btn) { const a = el('offlineTextLabel'), b = el('offlineTextBtnLbl'); if (a) a.textContent = t; if (b && btn) b.textContent = btn; }
+    function destek() { return 'caches' in window && 'serviceWorker' in navigator && location.protocol === 'https:'; }
+    async function durum() {
+        if (!destek()) { yaz('İnternetsiz okuma bu tarayıcıda desteklenmiyor.'); return null; }
+        const c = await caches.open(CACHE), L = liste(); let n = 0;
+        for (const f of L) if (await c.match(f, { ignoreSearch: true })) n++;
+        return { n: n, t: L.length };
+    }
+    async function goster() {
+        if (st.busy) return;
+        try {
+            const d = await durum(); if (!d) return;
+            if (d.n >= d.t) yaz('✓ Bütün sureler cihazda · internetsiz okunur (tilavet sesleri hariç)', 'Yeniden indir');
+            else if (d.n > 0) yaz('Kısmen indirildi: ' + d.n + '/' + d.t + ' dosya', 'Eksikleri indir (~14 MB)');
+            else yaz('İnternetsiz okuma için bütün sureleri bir kez indir (~14 MB).', 'Tüm sureleri indir (~14 MB)');
+        } catch (e) {}
+    }
+    async function indir() {
+        if (!destek()) { showToast('Bu tarayıcı internetsiz okumayı desteklemiyor'); return; }
+        if (navigator.onLine === false) { showToast('İndirmek için internet gerekli'); return; }
+        st.busy = true; st.stop = false;
+        const c = await caches.open(CACHE), L = liste(), d0 = await durum();
+        const yeniden = d0 && d0.n >= d0.t;
+        let i = 0, ok = 0, hata = 0;
+        async function isci() {
+            while (i < L.length && !st.stop) {
+                const f = L[i++];
+                try {
+                    if (!yeniden && await c.match(f, { ignoreSearch: true })) { ok++; continue; }
+                    const r = await fetch(f, { cache: 'no-cache' });
+                    if (!r.ok) throw new Error(r.status);
+                    await c.put(f, r); ok++;
+                } catch (e) { hata++; }
+                yaz('İndiriliyor… ' + (ok + hata) + '/' + L.length, 'Durdur');
+            }
+        }
+        await Promise.all([isci(), isci(), isci(), isci()]);
+        st.busy = false;
+        if (st.stop) showToast('İndirme durduruldu · ' + ok + ' dosya kaydedildi');
+        else if (hata) showToast(hata + ' dosya indirilemedi · bağlantını kontrol edip yeniden dene', 3200);
+        else showToast('Bütün sureler indirildi · artık internetsiz okunur', 3200);
+        try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+        goster();
+    }
+    window.kmOfflineToggle = function () { if (st.busy) { st.stop = true; return; } indir(); };
+    if (document.readyState === 'complete') setTimeout(goster, 1500); else window.addEventListener('load', function () { setTimeout(goster, 1500); });
+})();
 </script>
 <script>/* web: adres çubuğundan sureye git — #36 ya da #36:5 */
 (function(){function go(){var m=(location.hash||'').match(/^#(\d{1,3})(?::(\d{1,3}))?$/);if(!m)return;var id=+m[1],a=+(m[2]||1);if(id<1||id>114)return;
