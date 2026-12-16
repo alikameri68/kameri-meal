@@ -79,3 +79,10 @@ body.show-elm .elm{display:block}
 .src{max-width:70ch;margin:0 auto;line-height:1.6}
 @media (max-width:520px){.tnav a:not(:first-child){display:none}.tnav{gap:8px}.bt b{font-size:15.5px}.ay{padding:10px 14px 12px}.pn{grid-template-columns:1fr 1fr}.pn .all{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sc{transition:none}}
+
+/* v2.60: ayet sayfasında tefsir */
+.tefsir{margin:1.4rem 0 0;padding:1.1rem 1.2rem;border:1px solid var(--line,rgba(0,0,0,.12));border-radius:14px;background:color-mix(in srgb,currentColor 3%,transparent)}
+.tefsir h2{font-size:1.02rem;margin:0 0 .6rem}
+.tefsir p{line-height:1.75;margin:.55rem 0}
+.tefsir .tf-kap{font-size:.85rem;opacity:.7;margin-top:0}
+.tefsir .tf-src{font-size:.78rem;opacity:.65;margin-top:.9rem}

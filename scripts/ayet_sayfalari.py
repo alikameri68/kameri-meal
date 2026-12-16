@@ -40,9 +40,44 @@ def sureleri_oku():
         meta = metin(re.search(r'<p class="sh-meta">(.*?)</p>', s).group(1))
         lis = [(int(m2.group(1)), m2.group(0).rstrip('\n')) for m2 in LI.finditer(s)]
         out.append({'no': int(m.group(1)), 'dosya': f, 'slug': m.group(2), 'ad': ad,
-                    'kisa': re.sub(r'\s*Suresi$', '', ad), 'meta': meta, 'html': s, 'ayetler': lis})
+                    'kisa': re.sub(r'\s*Suresi$', '', ad), 'meta': meta, 'html': s, 'ayetler': lis, 'tefsir': tefsir_oku(int(m.group(1)))})
     if len(out) != 114: sys.exit('114 sure sayfası bekleniyordu, %d bulundu' % len(out))
     return out
+
+
+TEFSIR_ADI = "Hak Dini Kur'an Dili"
+TEFSIR_YAZAR = 'Elmalılı Muhammed Hamdi Yazır (1878–1942)'
+
+
+def tefsir_oku(no):
+    """tefsir/NNN.txt → {ayet: (a, z, [paragraflar])}. Biçim için tefsir/BENIOKU.md"""
+    yol = os.path.join('tefsir', '%03d.txt' % no)
+    if not os.path.exists(yol): return {}
+    out, cur, buf = {}, None, []
+    def bitir():
+        if cur:
+            par = [re.sub(r'\s+', ' ', p).strip() for p in '\n'.join(buf).split('\n\n')]
+            par = [p for p in par if p]
+            for n in range(cur[0], cur[1] + 1): out[n] = (cur[0], cur[1], par)
+    for satir in open(yol, encoding='utf-8'):
+        m = re.match(r'^@\s*(\d+)(?:\s*-\s*(\d+))?\s*$', satir)
+        if m:
+            bitir(); a = int(m.group(1)); cur = (a, int(m.group(2) or a)); buf = []
+        elif cur is not None and not satir.startswith('#'):
+            buf.append(satir.rstrip('\n'))
+    bitir()
+    return out
+
+
+def tefsir_html(s, n):
+    t = s.get('tefsir', {}).get(n)
+    if not t: return ''
+    a, z, par = t
+    e = html.escape
+    kap = '' if a == z else '<p class="tf-kap">%d–%d. ayetlerin tefsiri</p>' % (a, z)
+    return ('<section class="tefsir" id="tefsir"><h2>Tefsir · <i>%s</i></h2>%s%s'
+            '<p class="tf-src">%s, <i>%s</i>. Özgün (1935–1938) baskının metni.</p></section>\n') % (
+        e(TEFSIR_ADI), kap, ''.join('<p>%s</p>' % e(p) for p in par), e(TEFSIR_YAZAR), e(TEFSIR_ADI))
 
 
 def ayet_url(s, n):
@@ -84,9 +119,9 @@ def sayfa(s, n, li, onceki, sonraki):
              '<div class="sh-acts"><a class="btn gold" href="../index.html#%d:%d">Uygulamada aç</a>'
              '<a class="btn ghost" href="../sure/%s#%d">Surede oku</a>'
              '<button type="button" class="btn ghost" data-elm-toggle aria-pressed="false">Elmalılı meali</button></div></section>\n'
-             '<ol class="ayahs">\n%s\n</ol>\n'
+             '<ol class="ayahs">\n%s\n</ol>\n%s'
              '<nav class="pn">%s<a href="../sure/%s" class="all">%s</a>%s</nav>\n') % (
-        s['dosya'], e(s['ad']), n, e(s['ad']), n, e(s['meta']), s['no'], n, s['dosya'], n, li, on, s['dosya'], e(s['kisa']), so)
+        s['dosya'], e(s['ad']), n, e(s['ad']), n, e(s['meta']), s['no'], n, s['dosya'], n, li, tefsir_html(s, n), on, s['dosya'], e(s['kisa']), so)
     return bas + ust + govde + alt
 
 
