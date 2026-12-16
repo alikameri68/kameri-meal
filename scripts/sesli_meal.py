@@ -177,7 +177,7 @@ def esit_bol(araliklar_harf, k):
 
 
 def plan():
-    """[(sid, parça_no, a, z)] — üretilmesi gereken parçalar, Mushaf sırasıyla"""
+    """[(sid, parça_no, a, z)] — üretilmesi gereken parçalar, nüzul (iniş) sırasıyla"""
     mp = parcalar_oku(); out = []
     for sid in range(1, 115):
         if sid in ATLA: continue
@@ -198,7 +198,14 @@ def plan():
             k = (i1 - i0 - 1) if i1 is not None else max(1, round((z - a + 1) / boy))
             if k < 1: k = 1
             for j, (pa, pz) in enumerate(esit_bol(harf(a, z), k)): out.append((sid, i0 + 1 + j, pa, pz))
-    return out
+    nuzul = nuzul_sirasi()
+    return sorted(out, key=lambda t: (nuzul.get(t[0], 999), t[1]))
+
+
+def nuzul_sirasi():
+    """{sure_no: nüzul (iniş) sırası} — index.html'deki SURAH_META'dan"""
+    s = open(os.path.join(KOK, 'index.html'), encoding='utf-8').read()
+    return {int(a): int(b) for a, b in re.findall(r'\{"id":(\d+),"name":"[^"]*","ayahs":\d+,"nuzulOrder":(\d+)', s)}
 
 
 def gruplar(metinler):
