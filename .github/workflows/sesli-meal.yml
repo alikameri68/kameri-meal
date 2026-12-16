@@ -17,6 +17,9 @@ on:
       ses:
         description: 'Ses adı (boş = MEAL_SES değişkeni ya da Charon)'
         default: ''
+      deneme:
+        description: 'Ses denemesi: virgüllü ses adları (doluysa yalnız Fâtiha bu seslerle üretilir)'
+        default: ''
 permissions:
   contents: write
   actions: write
@@ -46,7 +49,8 @@ jobs:
           SES: ${{ github.event.inputs.ses || vars.MEAL_SES || 'Charon' }}
           EN_COK: ${{ github.event.inputs.en_cok || '0' }}
           SURELER: ${{ github.event.inputs.sureler || '' }}
-        run: python scripts/sesli_meal.py --ses "$SES" --en-cok "$EN_COK" --sureler "$SURELER"
+          DENEME: ${{ github.event.inputs.deneme || '' }}
+        run: python scripts/sesli_meal.py --ses "$SES" --en-cok "$EN_COK" --sureler "$SURELER" --deneme "$DENEME"
       - name: Yarım kalan istekleri sakla
         if: always()
         uses: actions/cache/save@v4
@@ -57,7 +61,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add ses/v2 index.html
+          git add ses/v2 ses/deneme index.html 2>/dev/null || git add ses/v2 index.html
           if git diff --cached --quiet; then echo "Yeni parça yok."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
