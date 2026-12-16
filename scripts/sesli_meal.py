@@ -233,7 +233,7 @@ def kaydet(pcm, cikis, bitrate):
     tmp = cikis + '.wav'; open(tmp, 'wb').write(pcm_to_wav(pcm))
     # ton eşitleme (loudnorm), sibilans azaltma (deesser), konuşma için AAC
     subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', tmp,
-                    '-af', 'highpass=f=70,deesser=i=0.4,loudnorm=I=-18:TP=-1.5:LRA=11',
+                    '-af', 'highpass=f=70,deesser=i=0.4,loudnorm=I=-16:TP=-1.5:LRA=11',
                     '-ac', '1', '-ar', '24000', '-c:a', 'aac', '-b:a', bitrate, '-movflags', '+faststart', cikis], check=True)
     os.remove(tmp)
 
@@ -247,6 +247,7 @@ def main():
     ap.add_argument('--sureler', default='', help='yalnız bu sureler, ör. 14-20,67')
     ap.add_argument('--bitrate', default='48k')
     ap.add_argument('--plan', action='store_true', help='yalnız eksik parçaları listele')
+    ap.add_argument('--deneme', default='', help='virgüllü ses adları: Fâtiha bu seslerle ses/deneme/ altına üretilir')
     a = ap.parse_args()
     liste = plan()
     if a.sureler:
@@ -264,6 +265,26 @@ def main():
     if not anahtar and os.environ.get('MOCK') != '1':
         sys.exit('GEMINI_API_KEY yok: Settings → Secrets and variables → Actions → GEMINI_API_KEY ekle')
     gecici = os.path.join(KOK, 'parca'); os.makedirs(gecici, exist_ok=True)
+    if a.deneme:
+        d = os.path.join(KOK, 'ses', 'deneme'); os.makedirs(d, exist_ok=True)
+        metinler = [hazirla(t) for t in sure_verisi(1)['yuc']]
+        sesler = [x.strip() for x in a.deneme.split(',') if x.strip()]
+        try:
+            for ses in sesler:
+                print('Deneme sesi:', ses, flush=True)
+                pcm, _, _ = parca_seslendir(1, 0, metinler, ses, a.uslup, a.model, anahtar, gecici)
+                kaydet(pcm, os.path.join(d, ses + '.m4a'), a.bitrate)
+        except GunlukHakBitti as e:
+            print('GÜNLÜK HAK BİTTİ:', str(e)[:200])
+        hazir = sorted(f[:-4] for f in os.listdir(d) if f.endswith('.m4a'))
+        satir = ''.join('<div style="margin:18px 0"><b style="font-size:20px">%s</b><br><audio controls preload="none" src="%s.m4a" style="width:100%%"></audio></div>' % (x, x) for x in hazir)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
+            '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta name="robots" content="noindex"><title>Ses denemesi</title><body style="font-family:sans-serif;padding:16px;max-width:600px;margin:auto">'
+            '<h1 style="font-size:22px">Fâtiha · ses denemesi</h1><p>Eski parçalara en çok benzeyen sesin adını seç.</p>'
+            '<div style="margin:18px 0"><b style="font-size:20px">Eski ses (Bakara 1–39)</b><br><audio controls preload="none" src="../v2/002-01.m4a" style="width:100%%"></audio></div>'
+            + satir + '</body>')
+        return
     os.makedirs(os.path.join(KOK, 'ses', 'v2'), exist_ok=True)
     biten = 0
     try:
