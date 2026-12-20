@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.56'));}catch(e){}</script>
+    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.57'));}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Kamerî Meali Şerif | Kur’an Meali, Arapçası, Tecvid ve Açıklamalar</title>
@@ -4169,7 +4169,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         body.sade .hdr-trio, body.sade #continueBtn, body.sade .tabs-card, body.sade #dailyCard, body.sade #mealChips .mc-extras, body.sade #synthChip,
         body.sade .gesture-hint, body.sade .surah-head-bottom .seg, body.sade #mealChips .mc-diff, body.sade #mealChips .mc-edit, body.sade #nuzulBadge, body.sade #juzBadge, body.sade #pageBadge, body.sade #viewMushafBtn, body.sade #viewAyahBtn,
         body.sade #readerBtn, body.sade #readToggleBtn, body.sade #surahIntro, body.sade #shelfContainer, body.sade #audioMoreBtn,
-        body.sade .tab-bar [data-tb="study"], body.sade .tab-bar [data-tb="notes"], body.sade #tabInd, body.sade #mottoBar { display: none !important; }
+        body.sade .tab-bar [data-tb="study"], body.sade .tab-bar [data-tb="notes"], body.sade .tab-bar [data-tb="ezber"], body.sade #tabInd, body.sade #mottoBar { display: none !important; }
         body.sade .tab-bar { justify-content: center; gap: 14px; }
         body.sade .tab-bar button { flex: 0 1 220px; min-height: 58px; font-size: 15px; }
         body.sade .ayah-row, body.sade .ayah-card { padding-block: 18px; }
@@ -4263,6 +4263,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         <button type="button" data-tb="read" onclick="openHub('read')" aria-label="Oku"><i class="fa-solid fa-book-open"></i><span>Oku</span></button>
         <button type="button" data-tb="listen" class="tb-play" onclick="togglePlayPause()" aria-label="Dinle"><i id="mobilePlayIcon" class="fa-solid fa-play"></i><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="mobilePlayLabel">Tilavet Dinle</span><span class="sleep-ind" aria-hidden="true"><i class="fa-solid fa-moon"></i><span id="sleepBadge"></span></span></button>
         <button type="button" data-tb="study" onclick="openHub('study')" aria-label="Çalış"><i class="fa-solid fa-graduation-cap"></i><span>Çalış</span></button>
+        <button type="button" data-tb="ezber" onclick="openEzberim()" aria-label="Ezberim"><i class="fa-solid fa-brain"></i><span>Ezberim</span></button>
         <button type="button" data-tb="notes" onclick="openHub('notes')" aria-label="Notlarım"><i class="fa-solid fa-bookmark"></i><span>Notlarım</span></button>
         <span id="tabInd" class="tb-ind" aria-hidden="true"></span>
     </nav>
@@ -5047,7 +5048,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 <div class="am-group"><h4>Dinle ve ezberle</h4><div class="am-grid">
                     <button type="button" data-am="repeat"><i class="fa-solid fa-repeat"></i> Dinle, tekrar et</button>
                     <button type="button" data-am="tts" class="tts-only"><i class="fa-solid fa-headphones"></i> Mealini buradan sesli oku</button>
-                    <button type="button" data-am="hifzs"><i class="fa-solid fa-brain"></i> Ezber çalışması</button>
+                    <button type="button" data-am="hifzs"><i class="fa-solid fa-route"></i> Ezber Yolu</button>
                     <button type="button" data-am="hifz"><i class="fa-solid fa-list-check"></i> Ezberden sına</button>
                 </div></div>
                 <div class="am-group"><h4>Kaydet ve paylaş</h4><div class="am-grid">
@@ -6312,7 +6313,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             last: 'kameri_last_v2'
         };
 
-        const APP_VERSION = '2.56';
+        const APP_VERSION = '2.57';
         const RECITERS = {
             maher: { name: "Şeyh Mâhir el-Muaykılî", short: "Şeyh Mâhir", folders: ['MaherAlMuaiqly128kbps', 'Maher_AlMuaiqly_64kbps'] },
             huzeyfi: { name: "Şeyh Ali el-Huzeyfî", short: "Şeyh Huzeyfî", folders: ['Hudhaify_128kbps', 'Hudhaify_64kbps', 'Hudhaify_32kbps'] },
@@ -8613,6 +8614,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 tags: store.get(TAGS_KEY, {}),
                 hifz: store.get(HIFZ_KEY, []),
                 hifz2: store.get(HZ2_KEY, null),
+                ezber3: store.get('kameri_ezber_v3', null),
                 rootCards: store.get(RC_KEY, {}),
                 konu: store.get(KONU_KEY, {}),
                 konuPlan: store.get(PLAN_KEY, null),
@@ -8830,8 +8832,11 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         /* ---------- v2.17: Neler yeni ---------- */
         const SEEN_VER_KEY = 'kameri_seen_ver_v1';
         const WHATS_NEW = {
-            v: '2.56',
+            v: '2.57',
             items: [
+                ['fa-route', 'Ezber Yolu', 'Bir ayeti adım adım ezberle: kâriden dinle, anlamını ve kitaptaki açıklamasını oku, kelimeler yavaş yavaş silinirken tekrar et, sonra ezberden oku ve önceki ayetlerle zincirle. Uzun ayetler parça parça çalışılır.'],
+                ['fa-brain', 'Ezberim sekmesi', 'Alt çubukta yeni Ezberim sekmesi: günlük hedef halkası, seri, başarı oranı, bugünkü süre, zorlandığın ayetler ve hazır planlar (Namaz sureleri, Amme cüzü, Yâsîn, Mülk).'],
+                ['fa-rotate', 'Daha akıllı tekrar', 'Hatırladım, Takıldım ya da Unuttum: yeni ayet 1 saat sonra, sonra 1, 3, 7, 15 ve 30 gün arayla yeniden sorulur. Takıldığın ayetler daha sık gelir. Eski ezber kayıtların olduğu gibi duruyor.'],
                 ['fa-wave-square', 'Sesli mealde ayet araları netleşti', 'Bütün sesli meal kayıtlarında her ayetin sonunda belirgin bir duraklama var, ayet içindeki gereksiz uzun boşluklar kısaldı. Parlayan ayet, sesle tam aynı anda geçiyor.'],
                 ['fa-wave-square', 'Sesli mealde ayet takibi düzeldi', 'Meal okunurken parlayan ayet artık sesle daha uyumlu gidiyor: ayet zamanları sesin hecelerine göre yeniden hesaplandı.'],
                 ['fa-headphones', 'Sesli meale 6 sure daha', 'Enfâl, Tevbe, Yûnus, Hûd, Yûsuf ve Ra‘d surelerinin Yüce Kur\'an meali baştan sona sesli. Toplam 13 surede sesli meal var.'],
@@ -8976,6 +8981,14 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                         const hz2 = Object.assign({}, store.get(HZ2_KEY, null) || {}, (data.hifz2 && typeof data.hifz2 === 'object' && !Array.isArray(data.hifz2)) ? data.hifz2 : {});
                         hifzSet().forEach(function (k) { if (!hz2[k] || hz2[k].st !== 'known') hz2[k] = { st: 'known', b: 1, d: addDays(getTodayKey(), 1) }; });
                         store.set(HZ2_KEY, hz2);
+                    }
+                    if (data.ezber3 && typeof data.ezber3 === 'object' && !Array.isArray(data.ezber3)) {   /* v2.57: Ezber Yolu günlüğü, plan, hedef */
+                        const e3 = store.get('kameri_ezber_v3', null) || {}, inL = data.ezber3.log && typeof data.ezber3.log === 'object' ? data.ezber3.log : {};
+                        e3.log = e3.log && typeof e3.log === 'object' ? e3.log : {};
+                        Object.keys(inL).forEach(function (d) { const a = e3.log[d] || {}, b = inL[d] || {}; e3.log[d] = { sec: Math.max(a.sec || 0, b.sec || 0), n: Math.max(a.n || 0, b.n || 0), ok: Math.max(a.ok || 0, b.ok || 0), hard: Math.max(a.hard || 0, b.hard || 0), miss: Math.max(a.miss || 0, b.miss || 0) }; });
+                        if (!e3.plan && data.ezber3.plan) e3.plan = data.ezber3.plan;
+                        if (!e3.goal && data.ezber3.goal) e3.goal = data.ezber3.goal;
+                        store.set('kameri_ezber_v3', e3);
                     }
                     if (data.rootCards && typeof data.rootCards === 'object') store.set(RC_KEY, Object.assign({}, store.get(RC_KEY, {}) || {}, data.rootCards));
                     if (data.konu && typeof data.konu === 'object' && !Array.isArray(data.konu)) store.set(KONU_KEY, Object.assign({}, konuDone(), data.konu));
@@ -11481,7 +11494,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             else if (act === 'copy') copyAyah(a);
             else if (act === 'tag') openTagPicker(a);
             else if (act === 'hifz') openHifz(a);
-            else if (act === 'hifzs') openHifzStudio(current().id, a);
+            else if (act === 'hifzs') eyStart(current().id, a);   /* v2.57: rehberli Ezber Yolu (serbest çalışma içinden açılır) */
             else if (act === 'note') openAyahNoteModal(current().id, a);
             else if (act === 'mean') openMeaning(current().id, a);
             else if (act === 'repeat') repeatAyah(current().id, a);
@@ -12481,7 +12494,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
            Kayıt: kameri_hifz_v2 → { "sid:a": { st: 'learn'|'review'|'known', b: kutu, d: 'YYYY-AA-GG' } }
            "Ezberledim" olanlar eski ezber kümesiyle (kameri_hifz_v1) eşit tutulur: harita, istatistik, yedek bozulmaz.
            ===================================================================== */
-        const HZ2_KEY = 'kameri_hifz_v2', HZ_OPT_KEY = 'kameri_hz_opts_v1', HZ_INT = [1, 3, 7, 16, 35];
+        const HZ2_KEY = 'kameri_hifz_v2', HZ_OPT_KEY = 'kameri_hz_opts_v1', HZ_INT = [1, 3, 7, 15, 30];
         const HZ_MODES = [
             ['read', 'Oku', 'fa-book-open', 'Arapça, okunuş ve meal açık. Önce birkaç kez dinleyip oku.'],
             ['hide', 'Gizli', 'fa-eye-slash', 'Ayet gizli; içinden ya da sesli tekrar et. Basılı tutunca görünür.'],
@@ -12529,7 +12542,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         }
         function hzDue() {
             const all = hzAll(), t = getTodayKey();
-            return Object.keys(all).filter(function (k) { const r = all[k]; return r && (r.st === 'known' || r.st === 'review') && r.d && r.d <= t && findSurah(Number(k.split(':')[0])); })
+            return Object.keys(all).filter(function (k) { const r = all[k]; return r && (r.st === 'known' || r.st === 'review') && r.d && r.d <= t && (!r.h || r.h <= Date.now()) && findSurah(Number(k.split(':')[0])); })
                 .sort(function (x, y) { return (all[x].d < all[y].d ? -1 : all[x].d > all[y].d ? 1 : 0) || (x < y ? -1 : 1); });
         }
         function hzOpts() { const o = store.get(HZ_OPT_KEY, null) || {}; return { mode: HZ_MODES.some(function (m) { return m[0] === o.mode; }) ? o.mode : 'read', rep: [1, 3, 5, 10, 0].indexOf(o.rep) !== -1 ? o.rep : 3, gap: [0, 2, 4, -1].indexOf(o.gap) !== -1 ? o.gap : -1 }; }
@@ -21124,5 +21137,598 @@ function w(n,f){var o=window[n];if(typeof o!=='function')return;window[n]=functi
 var iv=setInterval(function(){if(typeof jumpTo==='function'&&typeof openReader==='function'){clearInterval(iv);
 w('jumpTo',function(id){c('/uygulama/sure/'+id,'Sure '+id);});w('openReader',function(id){c('/uygulama/okuma/'+id,'Okuma modu '+id);});}},500);setTimeout(function(){clearInterval(iv);},30000);})();</script>
 <script data-goatcounter="https://yucekuranmeali.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style id="eyCss">
+/* v2.57: Ezber Yolu — rehberli ezber, silinerek azalan ayet, ezber paneli */
+.ey-dash { display: grid; gap: 12px; margin-bottom: 14px; }
+.ey-hero { position: relative; overflow: hidden; border-radius: 22px; padding: 16px; color: #f6f1e6;
+  background: radial-gradient(120% 140% at 100% 0%, #2f7a62 0%, #1b4d3e 45%, #12352b 100%);
+  box-shadow: 0 10px 30px -14px rgba(18,53,43,.7), inset 0 1px 0 rgba(255,255,255,.08); display: grid; grid-template-columns: auto minmax(0,1fr); gap: 14px; align-items: center; }
+.ey-hero::after { content: ""; position: absolute; inset: -40% -20% auto auto; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,55,.28), transparent 65%); pointer-events: none; animation: eyGlow 6s ease-in-out infinite alternate; }
+@keyframes eyGlow { from { transform: translate(0,0) scale(1); opacity: .7; } to { transform: translate(-18px,14px) scale(1.12); opacity: 1; } }
+.ey-ring { position: relative; width: 92px; height: 92px; }
+.ey-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ey-ring circle { fill: none; stroke-width: 9; }
+.ey-ring .bg { stroke: rgba(255,255,255,.14); }
+.ey-ring .fg { stroke: #e3c565; stroke-linecap: round; transition: stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 0 6px rgba(227,197,101,.55)); }
+.ey-ring b { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-size: 22px; line-height: 1; font-weight: 800; }
+.ey-ring b small { display: block; font-size: 10px; font-weight: 600; opacity: .8; margin-top: 3px; }
+.ey-hero h4 { margin: 0 0 2px; font-size: 16px; font-weight: 800; letter-spacing: .01em; }
+.ey-hero p { margin: 0 0 10px; font-size: 12px; opacity: .85; line-height: 1.45; }
+.ey-hero .ey-go { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 14px; font-weight: 800; font-size: 13px;
+  color: #12352b; background: linear-gradient(180deg, #f3dc8b, #d9b44a); box-shadow: 0 6px 16px -6px rgba(217,180,74,.8); transition: transform .15s var(--ease-out); }
+.ey-hero .ey-go:active { transform: scale(.95); }
+.ey-hero .ey-go2 { position: relative; z-index: 1; margin-left: 6px; display: inline-flex; align-items: center; gap: 6px; padding: 9px 12px; border-radius: 12px; font-weight: 700; font-size: 12px; color: #f6f1e6; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); }
+.ey-tiles { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.ey-tile { border-radius: 16px; padding: 10px 8px; text-align: center; background: var(--bg-card); border: 1px solid var(--border-color); animation: eyUp .5s var(--ease-out) both; }
+.ey-tile:nth-child(2) { animation-delay: .05s; } .ey-tile:nth-child(3) { animation-delay: .1s; } .ey-tile:nth-child(4) { animation-delay: .15s; } .ey-tile:nth-child(5) { animation-delay: .2s; } .ey-tile:nth-child(6) { animation-delay: .25s; }
+.ey-tile b { display: block; font-size: 20px; font-weight: 800; color: var(--accent-green); font-variant-numeric: tabular-nums; }
+.ey-tile span { font-size: 10.5px; color: var(--text-secondary); font-weight: 600; }
+.ey-tile i { font-size: 11px; margin-right: 3px; opacity: .8; }
+@keyframes eyUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.ey-sec { border-radius: 18px; padding: 12px; background: var(--bg-card); border: 1px solid var(--border-color); }
+.ey-sec h5 { margin: 0 0 8px; font-size: 12px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .06em; display: flex; align-items: center; gap: 6px; }
+.ey-plans { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.ey-plan { position: relative; text-align: left; border-radius: 14px; padding: 10px 11px; background: var(--bg-muted); border: 1.5px solid transparent; transition: border-color .2s, transform .15s; }
+.ey-plan:active { transform: scale(.97); }
+.ey-plan.is-on { border-color: var(--accent-green); background: var(--accent-green-soft, var(--bg-muted)); }
+.ey-plan b { display: block; font-size: 13px; }
+.ey-plan small { display: block; font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+.ey-plan .ey-pbar { display: block; margin-top: 7px; height: 5px; border-radius: 9px; background: color-mix(in srgb, var(--text-secondary) 18%, transparent); overflow: hidden; }
+.ey-plan .ey-pbar i { display: block; height: 100%; background: var(--accent-green); border-radius: 9px; transition: width .9s var(--ease-out); }
+.ey-goal { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; font-weight: 700; }
+.ey-hard { display: grid; gap: 6px; }
+.ey-hard button { display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 10px; border-radius: 12px; background: var(--bg-muted); font-size: 12px; }
+.ey-hard button .ar { flex: 1; min-width: 0; font-family: var(--arabic-font, 'Amiri Quran', serif); font-size: 17px; direction: rtl; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ey-hard button em { font-style: normal; font-size: 10.5px; color: #b45309; font-weight: 700; white-space: nowrap; }
+
+/* ---- oturum ---- */
+.ey { display: grid; gap: 12px; }
+.ey-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+.ey-head b { color: var(--text-primary); }
+.ey-rbar { height: 4px; border-radius: 9px; background: var(--bg-muted); overflow: hidden; }
+.ey-rbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-green), #d9b44a); transition: width .6s var(--ease-out); }
+.ey-steps { display: flex; justify-content: space-between; gap: 4px; padding: 0 2px; }
+.ey-step { flex: 1; display: grid; justify-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; color: var(--text-secondary); opacity: .55; transition: opacity .3s; }
+.ey-step i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-content: center; font-size: 12px; background: var(--bg-muted); transition: background .35s, color .35s, transform .35s var(--ease-pop), box-shadow .35s; }
+.ey-step.is-done { opacity: .9; } .ey-step.is-done i { background: var(--accent-green); color: #fff; }
+.ey-step.is-cur { opacity: 1; color: var(--accent-green); } .ey-step.is-cur i { background: #d9b44a; color: #12352b; transform: scale(1.12); box-shadow: 0 0 0 5px color-mix(in srgb, #d9b44a 25%, transparent); }
+.ey-card { position: relative; border-radius: 22px; padding: 14px 14px 16px; background: var(--paper, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--accent-gold, #c9a227) 38%, var(--border-color));
+  box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--accent-gold, #c9a227) 7%, transparent), 0 12px 28px -20px rgba(0,0,0,.45); animation: eyIn .45s var(--ease-out) both; }
+@keyframes eyIn { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+.ey-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; margin-bottom: 2px; }
+.ey-title i { color: #c9a227; }
+.ey-sub { font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin: 0 0 6px; }
+.ey-ar { font-family: var(--arabic-font, 'Amiri Quran', serif); font-size: clamp(27px, 7.6vw, 36px); line-height: 2.3; direction: rtl; text-align: right; color: var(--text-primary); margin: 6px 0 2px; user-select: none; -webkit-user-select: none; }
+.ey-ar .ey-w { position: relative; display: inline; border-radius: 8px; transition: color .55s ease, text-shadow .55s ease, filter .55s ease, background-color .55s ease, opacity .55s ease; }
+.ey-ar .ey-w.is-ghost { color: transparent; text-shadow: none; background-color: color-mix(in srgb, var(--text-secondary) 13%, transparent); filter: blur(1.5px); }
+.ey-ar .ey-w .ey-cue { display: none; }
+.ey-ar .ey-w.is-cue { color: transparent; background-color: color-mix(in srgb, var(--text-secondary) 10%, transparent); }
+.ey-ar .ey-w.is-cue .ey-cue { display: inline; position: absolute; right: 0; top: 0; color: var(--accent-green); opacity: .9; }
+.ey-ar .ey-w.is-ctx { opacity: .38; }
+.ey-ar .is-gone { display: none; }
+.ey-ar .ey-dots { color: var(--text-secondary); opacity: .6; font-size: .7em; }
+.ey-ar .ey-w.is-hit { animation: eyHit .7s var(--ease-out) both; }
+@keyframes eyHit { 0% { color: transparent; filter: blur(4px); transform: translateY(-4px); } 60% { color: var(--accent-green); } 100% { filter: none; transform: none; } }
+.ey-ar .ey-mk { font-size: .62em; color: #c9a227; }
+.ey-ar .ey-num { font-size: .7em; color: #c9a227; }
+.ey-ar.is-peek .ey-w.is-ghost, .ey-ar.is-peek .ey-w.is-cue { color: color-mix(in srgb, var(--text-primary) 70%, transparent); filter: none; }
+.ey-ar.is-peek .ey-w.is-cue .ey-cue { display: none; }
+.ey-prev { display: block; font-size: .86em; opacity: .92; }
+.ey-prev small { font-family: var(--font-ui, sans-serif); font-size: 11px; color: var(--text-secondary); margin-left: 4px; }
+.ey-oku { font-size: 13px; color: var(--text-secondary); font-style: italic; margin: 0 0 4px; }
+.ey-meal { font-size: 14.5px; line-height: 1.65; margin: 8px 0 0; }
+.ey-meal.is-cue { padding: 10px 12px; border-radius: 12px; background: var(--bg-muted); }
+.ey-note { margin-top: 8px; border-radius: 12px; background: var(--bg-muted); padding: 2px 10px; font-size: 12.5px; line-height: 1.6; }
+.ey-note summary { cursor: pointer; font-weight: 700; padding: 6px 0; color: var(--accent-green); }
+.ey-words { display: flex; flex-wrap: wrap; flex-direction: row-reverse; gap: 6px; margin-top: 10px; }
+.ey-words button { display: grid; justify-items: center; gap: 2px; padding: 6px 9px; border-radius: 12px; background: var(--bg-muted); border: 1px solid var(--border-color); animation: eyUp .4s var(--ease-out) both; }
+.ey-words button span { font-family: var(--arabic-font, 'Amiri Quran', serif); font-size: 20px; line-height: 1.5; }
+.ey-words button small { font-size: 10.5px; color: var(--text-secondary); max-width: 110px; }
+.ey-fadebar { display: flex; gap: 5px; justify-content: center; margin: 10px 0 2px; }
+.ey-fadebar i { width: 26px; height: 5px; border-radius: 9px; background: var(--bg-muted); transition: background .4s; }
+.ey-fadebar i.is-on { background: linear-gradient(90deg, var(--accent-green), #d9b44a); }
+.ey-acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+.ey-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 14px; font-weight: 800; font-size: 13.5px; color: #fff; background: linear-gradient(180deg, #24604d, #1b4d3e); box-shadow: 0 8px 18px -10px rgba(27,77,62,.9); transition: transform .15s var(--ease-out); }
+body.theme-dark .ey-btn { background: linear-gradient(180deg, #49c9a2, #34a985); color: #0f1312; }
+.ey-btn:active { transform: scale(.95); }
+.ey-btn.is-soft { color: var(--text-primary); background: var(--bg-muted); box-shadow: none; }
+.ey-grades { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+.ey-grade { display: grid; justify-items: center; gap: 3px; padding: 11px 6px; border-radius: 16px; font-weight: 800; font-size: 13px; border: 1.5px solid transparent; transition: transform .15s var(--ease-out); animation: eyUp .4s var(--ease-out) both; }
+.ey-grade:active { transform: scale(.94); }
+.ey-grade i { font-size: 18px; }
+.ey-grade small { font-size: 10.5px; font-weight: 600; opacity: .8; }
+.ey-grade.g-ok { color: #14532d; background: #dcfce7; border-color: #86efac; }
+.ey-grade.g-hard { color: #78350f; background: #fef3c7; border-color: #fcd34d; animation-delay: .05s; }
+.ey-grade.g-miss { color: #881337; background: #ffe4e6; border-color: #fda4af; animation-delay: .1s; }
+body.theme-dark .ey-grade.g-ok { color: #bbf7d0; background: #14532d55; border-color: #22c55e66; }
+body.theme-dark .ey-grade.g-hard { color: #fde68a; background: #78350f55; border-color: #f59e0b66; }
+body.theme-dark .ey-grade.g-miss { color: #fecdd3; background: #88133755; border-color: #f43f5e66; }
+.ey-audio { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 8px 10px; border-radius: 14px; background: var(--bg-muted); }
+.ey-play { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-content: center; color: #fff; background: var(--accent-green); font-size: 15px; position: relative; }
+body.theme-dark .ey-play { color: #0f1312; }
+.ey-play.is-on::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--accent-green); animation: eyPulse 1.4s ease-out infinite; }
+@keyframes eyPulse { from { transform: scale(.9); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+.ey-audio .chip-strip { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+.ey-tip { font-size: 11.5px; color: var(--text-secondary); text-align: center; margin: 8px 0 0; }
+.ey-tip i { color: #c9a227; }
+.ey-done { text-align: center; padding: 18px 8px; }
+.ey-done .ey-medal { width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-content: center; font-size: 34px; color: #12352b;
+  background: radial-gradient(circle at 30% 30%, #fbe7a1, #d9b44a 70%); box-shadow: 0 10px 30px -8px rgba(217,180,74,.8); animation: eyPop .7s var(--ease-pop) both; }
+@keyframes eyPop { from { transform: scale(.3) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.ey-done h4 { font-size: 18px; font-weight: 800; margin: 0 0 4px; }
+.ey-done p { font-size: 13px; color: var(--text-secondary); margin: 0 0 12px; }
+.ey-burst { position: absolute; left: 50%; top: 40%; width: 0; height: 0; pointer-events: none; z-index: 3; }
+.ey-burst i { position: absolute; width: 7px; height: 7px; border-radius: 2px; background: #d9b44a; animation: eyBurst .9s ease-out forwards; }
+.ey-burst i:nth-child(3n) { background: #34a985; } .ey-burst i:nth-child(3n+1) { background: #f3dc8b; border-radius: 50%; }
+@keyframes eyBurst { from { transform: translate(0,0) rotate(0); opacity: 1; } to { transform: translate(var(--x), var(--y)) rotate(220deg); opacity: 0; } }
+.ey-free { display: flex; justify-content: center; }
+.ey-free button { font-size: 12px; color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+#tabBar [data-tb="ezber"] i { transition: transform .3s var(--ease-pop); }
+#tabBar [data-tb="ezber"].has-due::after { content: ""; position: absolute; top: 6px; right: calc(50% - 17px); width: 8px; height: 8px; border-radius: 50%; background: #d9b44a; box-shadow: 0 0 0 2px var(--bg-card); }
+#tabBar [data-tb="ezber"] { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  .ey-hero::after, .ey-play.is-on::before { animation: none; }
+  .ey-card, .ey-tile, .ey-grade, .ey-words button, .ey-done .ey-medal { animation: none; }
+  .ey-ar .ey-w { transition: none; }
+  .ey-burst { display: none; }
+}
+.ey-hero .ey-go { white-space: nowrap; }
+@media (max-width: 380px) {
+  .ey-hero { padding: 13px; gap: 11px; }
+  .ey-ring { width: 72px; height: 72px; }
+  .ey-ring b { font-size: 18px; } .ey-ring b small { font-size: 9px; }
+  .ey-hero h4 { font-size: 15px; } .ey-hero p { font-size: 11.5px; }
+  .ey-hero .ey-go { padding: 9px 12px; font-size: 12.5px; }
+  .ey-tile { padding: 8px 4px; } .ey-tile b { font-size: 17px; } .ey-tile span { font-size: 10px; } .ey-tile i { display: block; margin: 0 auto 2px; }
+}
+</style>
+<script>
+/* =====================================================================
+   v2.57: EZBER YOLU — rehberli ezber (Dinle → Anla → Sil → Ezberden → Zincir),
+   üç dereceli değerlendirme, ezber paneli, hazır planlar, günlük hedef ve seri.
+   Ayet kayıtları eskisi gibi kameri_hifz_v2'de durur (aynı biçim + isteğe bağlı h: saat, x: zorluk);
+   oturum günlüğü, plan ve hedef kameri_ezber_v3'te. Arapça metin, meal ve dipnotlar olduğu gibi gösterilir.
+   ===================================================================== */
+const EY_KEY = 'kameri_ezber_v3';
+const EY_INT = [1, 3, 7, 15, 30];            /* gün: 1 saatlik ilk tekrardan sonra */
+const EY_STEPS = [['dinle', 'Dinle', 'fa-headphones'], ['anla', 'Anla', 'fa-lightbulb'], ['sil', 'Sil', 'fa-eraser'], ['ezber', 'Ezberden', 'fa-brain'], ['zincir', 'Zincir', 'fa-link']];
+const EY_PLANS = [
+    { id: 'namaz', name: 'Namaz sureleri', sub: 'Fâtiha ve kısa sureler', list: [1, 112, 113, 114, 108, 103, 105, 106, 107, 109, 110, 111] },
+    { id: 'amme', name: 'Amme cüzü', sub: 'Nâs\'tan Nebe\'ye, kısadan uzuna', list: Array.from({ length: 37 }, function (_, i) { return 114 - i; }) },
+    { id: 'yasin', name: 'Yâsîn', sub: '83 ayet', list: [36] },
+    { id: 'mulk', name: 'Mülk', sub: '30 ayet', list: [67] }
+];
+let ey = null, eyTick = 0, eyDirty = 0;
+
+function eyData() {
+    let d = store.get(EY_KEY, null);
+    if (!d || typeof d !== 'object' || Array.isArray(d)) d = {};
+    if (!d.log || typeof d.log !== 'object') d.log = {};
+    if (![1, 2, 3, 5, 7, 10].includes(d.goal)) d.goal = 3;
+    return d;
+}
+function eySave(d) { store.set(EY_KEY, d); }
+function eyLog(fn) { const d = eyData(), t = getTodayKey(); const L = d.log[t] || (d.log[t] = { sec: 0, n: 0, ok: 0, hard: 0, miss: 0 }); fn(L, d); eySave(d); }
+function eyPlanOf(id) { return EY_PLANS.filter(function (p) { return p.id === id; })[0] || null; }
+function eyPlanList(d) {
+    if (!d.plan) return null;
+    if (d.plan.id === 'sure') return { id: 'sure', name: (findSurah(d.plan.sid) || {}).name || 'Sure', list: [d.plan.sid] };
+    return eyPlanOf(d.plan.id);
+}
+/* plan ilerlemesi: ezberlenen / toplam ayet ve sıradaki ezberlenmemiş ayet */
+function eyPlanProgress(p) {
+    let tot = 0, known = 0, next = null;
+    const all = hzAll();
+    p.list.forEach(function (sid) {
+        const s = findSurah(sid); if (!s) return;
+        for (let a = 1; a <= s.ayahs; a++) {
+            tot++;
+            const r = all[ayahKey(sid, a)];
+            if (r && (r.st === 'known' || r.st === 'review')) known++;
+            else if (!next) next = { sid: sid, a: a };
+        }
+    });
+    return { tot: tot, known: known, next: next, pct: tot ? Math.round(known / tot * 100) : 0 };
+}
+function eyStats() {
+    const all = hzAll(), d = eyData(), t = getTodayKey();
+    let known = 0; const per = {};
+    Object.keys(all).forEach(function (k) { const r = all[k]; if (r && r.st === 'known') { known++; const sid = Number(k.split(':')[0]); per[sid] = (per[sid] || 0) + 1; } });
+    let suras = 0; Object.keys(per).forEach(function (sid) { const s = findSurah(Number(sid)); if (s && per[sid] >= s.ayahs) suras++; });
+    let streak = 0, day = d.log[t] && (d.log[t].n || d.log[t].ok || d.log[t].hard || d.log[t].miss) ? t : addDays(t, -1);
+    while (d.log[day] && (d.log[day].n || d.log[day].ok || d.log[day].hard || d.log[day].miss)) { streak++; day = addDays(day, -1); }
+    let ok = 0, all3 = 0;
+    for (let i = 0; i < 30; i++) { const L = d.log[addDays(t, -i)]; if (L) { ok += L.ok || 0; all3 += (L.ok || 0) + (L.hard || 0) + (L.miss || 0); } }
+    const L = d.log[t] || {};
+    return { known: known, suras: suras, streak: streak, rate: all3 ? Math.round(ok / all3 * 100) : null, min: Math.round((L.sec || 0) / 60), today: L.n || 0, goal: d.goal, due: hzDue().length };
+}
+function eyHardList() {
+    const all = hzAll();
+    return Object.keys(all).filter(function (k) { const r = all[k]; return r && ((r.x || 0) >= 2 || (r.st === 'review' && (r.x || 0) >= 1)) && findSurah(Number(k.split(':')[0])); })
+        .sort(function (a, b) { return (all[b].x || 0) - (all[a].x || 0); }).slice(0, 6);
+}
+/* üç dereceli değerlendirme */
+function eyGrade(sid, a, g) {
+    const t = getTodayKey(), now = Date.now(), cur = hzGet(sid, a), x = (cur && cur.x) || 0;
+    const wasKnown = !!(cur && (cur.st === 'known' || cur.st === 'review'));
+    let rec, when;
+    if (g === 'ok') {
+        if (!cur || cur.st === 'learn') { rec = { st: 'known', b: 0, d: t, h: now + 3600e3 }; when = '1 saat sonra'; }
+        else { const b = Math.min(EY_INT.length, (cur.b || 0) + 1); rec = { st: 'known', b: b, d: addDays(t, EY_INT[b - 1]) }; when = EY_INT[b - 1] === 1 ? 'yarın' : EY_INT[b - 1] + ' gün sonra'; }
+        if (x) rec.x = Math.max(0, x - 1);
+    } else if (g === 'hard') { rec = { st: 'review', b: Math.max(0, (cur && cur.b) || 0), d: addDays(t, 1), x: x + 1 }; when = 'yarın'; }
+    else { rec = { st: 'review', b: 0, d: t, h: now + 600e3, x: x + 2 }; when = '10 dakika sonra'; }
+    hzPut(sid, a, rec);
+    eyLog(function (L) { L[g] = (L[g] || 0) + 1; if (g === 'ok' && !wasKnown) L.n = (L.n || 0) + 1; });
+    return when;
+}
+
+/* ---------- panel (ezber sayfasının üstü) ---------- */
+function eyDashHtml() {
+    const S = eyStats(), d = eyData(), P = eyPlanList(d), pr = P ? eyPlanProgress(P) : null;
+    const C = 2 * Math.PI * 40, pct = Math.min(1, S.today / Math.max(1, S.goal));
+    const last = d.last && findSurah(d.last.sid) ? d.last : null;
+    let head, sub, go;
+    if (S.due) { head = 'Tekrar zamanı'; sub = S.due + ' ayet seni bekliyor. Önce tekrar, sonra yeni ayet: ezber böyle kalıcı olur.'; go = '<button type="button" class="ey-go" data-ey="rev"><i class="fa-solid fa-rotate"></i> Tekrara başla</button>'; }
+    else if (pr && pr.next) { const s = findSurah(pr.next.sid); head = P.name; sub = 'Sıradaki: ' + s.name.replace(/\s*Suresi$/, '') + ' ' + pr.next.a + '. ayet · bugün ' + S.today + '/' + S.goal + ' yeni ayet'; go = '<button type="button" class="ey-go" data-ey="plan"><i class="fa-solid fa-play"></i> Ezbere başla</button>'; }
+    else if (last) { const s = findSurah(last.sid); head = 'Kaldığın yer'; sub = s.name.replace(/\s*Suresi$/, '') + ' ' + last.a + '. ayet'; go = '<button type="button" class="ey-go" data-ey="last"><i class="fa-solid fa-play"></i> Devam et</button>'; }
+    else { head = 'Ezber Yolu'; sub = 'Dinle, anla, yavaş yavaş sil, ezberden oku ve zincirle. Aşağıdan bir plan seç ya da bu sureden başla.'; go = '<button type="button" class="ey-go" data-ey="here"><i class="fa-solid fa-play"></i> Bu sureden başla</button>'; }
+    const tiles = [
+        ['fa-book-quran', S.known, 'ayet ezberde'], ['fa-layer-group', S.suras, 'sure tamam'], ['fa-fire', S.streak, 'gün seri'],
+        ['fa-bullseye', S.rate == null ? '–' : S.rate + '%', 'başarı'], ['fa-clock', S.min, 'dk bugün'], ['fa-rotate', S.due, 'tekrar bekliyor']
+    ].map(function (x) { return '<div class="ey-tile"><b>' + x[1] + '</b><span><i class="fa-solid ' + x[0] + '"></i>' + x[2] + '</span></div>'; }).join('');
+    const plans = EY_PLANS.map(function (p) {
+        const q = eyPlanProgress(p);
+        return '<button type="button" class="ey-plan' + (d.plan && d.plan.id === p.id ? ' is-on' : '') + '" data-eyplan="' + p.id + '"><b>' + escapeHtml(p.name) + '</b><small>' + escapeHtml(p.sub) + ' · ' + q.known + '/' + q.tot + '</small><span class="ey-pbar"><i style="width:' + q.pct + '%"></i></span></button>';
+    }).join('');
+    const cs = current();
+    const goal = [1, 3, 5, 10].map(function (n) { return '<button type="button" class="chip' + (d.goal === n ? ' chip-active' : '') + '" data-eygoal="' + n + '">' + n + '</button>'; }).join('');
+    const hard = eyHardList(), all = hzAll();
+    const hardHtml = hard.length ? '<div class="ey-sec"><h5><i class="fa-solid fa-triangle-exclamation"></i> Zorlandığın ayetler</h5><div class="ey-hard">' + hard.map(function (k) {
+        const p = k.split(':'), s = findSurah(Number(p[0])), ar = s.loaded ? escapeHtml(s.ar[Number(p[1]) - 1]) : '';
+        return '<button type="button" data-eyhard="' + k + '"><span>' + escapeHtml(s.name.replace(/\s*Suresi$/, '')) + ' ' + p[1] + '</span><span class="ar" lang="ar">' + ar + '</span><em>' + (all[k].x || 0) + ' kez zorlandın</em></button>';
+    }).join('') + '</div></div>' : '';
+    return '<div class="ey-dash">' +
+        '<div class="ey-hero"><div class="ey-ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="40"/><circle class="fg" cx="50" cy="50" r="40" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-eyring="' + (C * (1 - pct)).toFixed(1) + '"/></svg><b>' + S.today + '<small>/ ' + S.goal + ' bugün</small></b></div>' +
+        '<div><h4>' + escapeHtml(head) + '</h4><p>' + escapeHtml(sub) + '</p>' + go + (S.due && pr && pr.next ? '<button type="button" class="ey-go2" data-ey="plan">Yeni ayet</button>' : '') + '</div></div>' +
+        '<div class="ey-tiles">' + tiles + '</div>' +
+        '<div class="ey-sec"><h5><i class="fa-solid fa-route"></i> Ezber planı</h5><div class="ey-plans">' + plans +
+        '<button type="button" class="ey-plan' + (d.plan && d.plan.id === 'sure' && d.plan.sid === cs.id ? ' is-on' : '') + '" data-eyplan="sure"><b>' + escapeHtml(cs.name) + '</b><small>Şu an açık sure · ' + cs.ayahs + ' ayet</small><span class="ey-pbar"><i style="width:' + eyPlanProgress({ list: [cs.id] }).pct + '%"></i></span></button></div>' +
+        '<div class="ey-goal"><span>Günlük yeni ayet hedefi:</span>' + goal + '</div></div>' + hardHtml + '</div>';
+}
+function eyAnimateDash(root) {
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+        (root || document).querySelectorAll('[data-eyring]').forEach(function (c) { c.style.strokeDashoffset = c.getAttribute('data-eyring'); });
+    }); });
+}
+
+/* ---------- oturum ---------- */
+function eyTokens(s, a) {
+    const toks = String(s.ar[a - 1] || '').split(' ');
+    let k = 0;
+    return toks.map(function (t) {
+        if (!t) return null;
+        if (WORD_MARKS.test(t)) return { mk: t };
+        const m = t.match(/^(.*?)([\u06D6-\u06DC]+)$/);   /* durak işareti kelimeye yapışık gelir */
+        return m && m[1] ? { w: m[1], mk2: m[2], k: k++ } : { w: t, k: k++ };
+    }).filter(Boolean);
+}
+/* uzun ayeti durak işaretlerinden (yoksa ~11 kelimede) parçalara böl */
+function eySegments(toks) {
+    const ws = toks.filter(function (t) { return t.w; }), n = ws.length;
+    if (n <= 13) return [[0, n - 1]];
+    const out = []; let st = 0;
+    ws.forEach(function (t) {
+        const cnt = t.k - st + 1, left = n - t.k - 1;
+        if (left < 4) return;
+        if ((t.mk2 && cnt >= 5) || cnt >= 12) { out.push([st, t.k]); st = t.k + 1; }
+    });
+    out.push([st, n - 1]);
+    return out.length > 1 ? out : [[0, n - 1]];
+}
+function eyCue(w) { const m = String(w).match(/^.[\u064B-\u065F\u0670\u0610-\u061A\u06D6-\u06ED]*/); return m ? m[0] + 'ـ' : ''; }
+/* kelime sınıfı: mode = full | ghost | cue ; fade düzeyi 0–3 */
+function eyArHtml(s, a, cls) {
+    return eyTokens(s, a).map(function (t) {
+        if (t.mk) return '<span class="ey-mk">' + escapeHtml(t.mk) + '</span>';
+        const c = cls ? cls(t.k) : '';
+        if (/is-gone/.test(c)) return '<span class="ey-w is-gone" data-k="' + t.k + '"></span>';
+        return '<span class="ey-w' + (c ? ' ' + c : '') + '" data-k="' + t.k + '">' + escapeHtml(t.w) + '<span class="ey-cue" aria-hidden="true">' + escapeHtml(eyCue(t.w)) + '</span></span>' + (t.mk2 ? '<span class="ey-mk' + (/is-gone/.test(c) ? ' is-gone' : '') + '">' + escapeHtml(t.mk2) + '</span>' : '');
+    }).join(' ') + ' <span class="ey-num">﴿' + toArabicDigits(a) + '﴾</span>';
+}
+function eyFadeClass(k, lvl, seed) {
+    if (lvl <= 0) return '';
+    if (lvl === 1) return ((k + seed) % 3 === 1) ? 'is-ghost' : '';
+    if (lvl === 2) return k === 0 ? '' : ((k + seed) % 2 === 0 ? 'is-cue' : 'is-ghost');
+    if (lvl === 3) return 'is-cue';
+    return 'is-ghost';
+}
+function eyMeal(s, a) { const mk = state.settings.mainMeal, f = MEAL_FIELD[mk] || 'yuc'; return { text: withPunct((s.tr[f] || [])[a - 1] || s.tr.yuc[a - 1] || ''), yuce: f === 'yuc' }; }
+
+function eyStart(sid, a, o) {
+    const s = findSurah(sid); if (!s) return;
+    o = o || {};
+    if (typeof hifzQ !== 'undefined') hifzQ = null;
+    hz = null;
+    if (!isModalOpen('hifzModal')) openModal('hifzModal');
+    $('hifzBody').innerHTML = skel(2);
+    Promise.all([loadSurahData(sid), wbwGet(sid)]).then(function () {
+        const from = clampNumber(o.from || a, 1, s.ayahs, 1), to = clampNumber(o.to || a, from, s.ayahs, from);
+        ey = { sid: sid, a: clampNumber(a, from, to, from), from: from, to: to, step: o.step || 'dinle', fade: 0, seg: 0, shown: false, plan: !!o.plan, review: o.review || null, done: 0, t0: Date.now() };
+        eyPrep();
+        eyRender();
+        eyTimer(true);
+    });
+}
+function eyPrep() {
+    const s = findSurah(ey.sid);
+    ey.toks = eyTokens(s, ey.a); ey.segs = eySegments(ey.toks); ey.seg = 0; ey.fade = 0; ey.shown = false; ey.seed = (ey.a * 7) % 3;
+    const d = eyData(); d.last = { sid: ey.sid, a: ey.a }; eySave(d);
+}
+function eySegCount() { return ey.segs.length > 1 ? ey.segs.length + 1 : 1; }   /* parçalar + bütün ayet */
+function eySegRange() { return ey.seg < ey.segs.length && ey.segs.length > 1 ? ey.segs[ey.seg] : null; }
+function eyStepsHtml() {
+    const order = EY_STEPS.map(function (x) { return x[0]; }), cur = order.indexOf(ey.step);
+    return '<div class="ey-steps" aria-hidden="true">' + EY_STEPS.map(function (x, i) {
+        const skip = x[0] === 'zincir' && ey.a <= ey.from;
+        return '<span class="ey-step' + (i < cur ? ' is-done' : i === cur ? ' is-cur' : '') + '"' + (skip ? ' style="visibility:hidden"' : '') + '><i class="fa-solid ' + x[2] + '"></i>' + x[1] + '</span>';
+    }).join('') + '</div>';
+}
+function eyPlaying() { return player.active && player.memo && player.memo.single && (player.queue[0] || {}).s === ey.sid && (player.queue[0] || {}).a === ey.a; }
+function eyAudioHtml() {
+    const o = hzOpts(), on = eyPlaying();
+    return '<div class="ey-audio"><button type="button" class="ey-play' + (on ? ' is-on' : '') + '" data-ey="play" aria-label="' + (on ? 'Durdur' : 'Kâriden dinle') + '"><i class="fa-solid ' + (on ? 'fa-stop' : 'fa-play') + '"></i></button>' +
+        '<div class="chip-strip"><span>Tekrar</span>' + [3, 5, 10].map(function (n) { return '<button type="button" class="chip' + (o.rep === n ? ' chip-active' : '') + '" data-eyrep="' + n + '">' + n + '×</button>'; }).join('') +
+        '<button type="button" class="chip" data-ey="words"><i class="fa-solid fa-spell-check"></i> Kelime kelime</button></div></div>';
+}
+function eyGradesHtml() {
+    return '<div class="ey-grades"><button type="button" class="ey-grade g-ok" data-eyg="ok"><i class="fa-solid fa-circle-check"></i>Hatırladım<small>akıcı okudum</small></button>' +
+        '<button type="button" class="ey-grade g-hard" data-eyg="hard"><i class="fa-solid fa-hand"></i>Takıldım<small>biraz zorlandım</small></button>' +
+        '<button type="button" class="ey-grade g-miss" data-eyg="miss"><i class="fa-solid fa-rotate-left"></i>Unuttum<small>yeniden çalışayım</small></button></div>';
+}
+function eyRender() {
+    if (!ey) return;
+    const s = findSurah(ey.sid), a = ey.a, name = s.name.replace(/\s*Suresi$/, ''), M = eyMeal(s, a);
+    $('hifzTitle').innerHTML = '<i class="fa-solid fa-route"></i> Ezber Yolu · ' + escapeHtml(name) + ' ' + ey.sid + ':' + a;
+    $('hifzBack').classList.remove('hidden');
+    let head, body = '', acts = '';
+    const rng = ey.review ? (ey.review.k / ey.review.list.length) : ((a - ey.from) / (ey.to - ey.from + 1));
+    head = '<div class="ey-head"><span><b>' + escapeHtml(name) + '</b> · ' + a + '. ayet' + (ey.review ? ' · tekrar ' + (ey.review.k + 1) + '/' + ey.review.list.length : (ey.to > ey.from ? ' · ' + (a - ey.from + 1) + '/' + (ey.to - ey.from + 1) : '')) + '</span><span>' + (eySegCount() > 1 && (ey.step === 'sil' || ey.step === 'ezber') ? (eySegRange() ? 'parça ' + (ey.seg + 1) + '/' + ey.segs.length : 'bütün ayet') : '') + '</span></div>' +
+        '<div class="ey-rbar"><i style="width:' + Math.round(rng * 100) + '%"></i></div>';
+    const seg = eySegRange();
+    const inSeg = function (k) { return !seg || (k >= seg[0] && k <= seg[1]); };
+    /* uzun ayet: parçanın dışı gizli; önceki parçanın son 3 kelimesi soluk bağlam olarak kalır */
+    const ctx = function (k) { return k < seg[0] ? (k >= seg[0] - 3 ? 'is-ctx' : 'is-gone') : 'is-gone'; };
+    if (ey.review) {
+        body = '<div class="ey-title"><i class="fa-solid fa-rotate"></i> Ezberden oku</div><p class="ey-sub">İlk kelime ipucu. Ayetin tamamını ezberden söyle, sonra "Göster"e bas. Basılı tutarsan bir an görünür.</p>' +
+            '<div class="ey-ar" lang="ar" dir="rtl" data-eypeek="1">' + eyArHtml(s, a, function (k) { return ey.shown ? '' : (k === 0 ? '' : 'is-ghost'); }) + '</div>' +
+            (ey.shown ? '<p class="ey-meal">' + escapeHtml(M.text) + '</p>' : '<p class="ey-meal is-cue"><small style="opacity:.7">Meal ipucu:</small> ' + escapeHtml(M.text) + '</p>');
+        acts = ey.shown ? eyGradesHtml() : '<div class="ey-acts"><button type="button" class="ey-btn" data-ey="show"><i class="fa-solid fa-eye"></i> Göster</button></div>';
+    } else if (ey.step === 'dinle') {
+        body = '<div class="ey-title"><i class="fa-solid fa-headphones"></i> Dinle ve takip et</div><p class="ey-sub">Kâriyi dinlerken gözünle kelimeleri takip et. Her okumadan sonra bırakılan boşlukta sen de tekrar et.</p>' +
+            '<div class="ey-ar" lang="ar" dir="rtl">' + eyArHtml(s, a) + '</div>' +
+            (s.oku && s.oku[a - 1] ? '<p class="ey-oku">' + okuHtml(s.oku[a - 1]) + '</p>' : '') + eyAudioHtml();
+        acts = '<div class="ey-acts"><button type="button" class="ey-btn" data-ey="next"><i class="fa-solid fa-arrow-right"></i> Anlamına geç</button></div>';
+    } else if (ey.step === 'anla') {
+        const notes = M.yuce ? yucNotes(s, a - 1) : [];
+        const ws = ey.toks.filter(function (t) { return t.w; });
+        body = '<div class="ey-title"><i class="fa-solid fa-lightbulb"></i> Anlamını kavra</div><p class="ey-sub">Ne dediğini bilerek ezberlenen ayet daha kalıcıdır. Kelimeye dokununca anlamı ve kökü açılır.</p>' +
+            '<div class="ey-ar" lang="ar" dir="rtl">' + eyArHtml(s, a) + '</div>' +
+            '<p class="ey-meal">' + escapeHtml(M.text) + '</p>' +
+            (notes.length ? '<details class="ey-note"><summary><i class="fa-solid fa-book-open"></i> Kitaptaki açıklama</summary>' + notes.map(function (n) { return '<p>' + escapeHtml(n[1]) + '</p>'; }).join('') + '</details>' : '') +
+            '<div class="ey-words">' + ws.map(function (t, i) { const m = wbwWord(ey.sid, a, t.k); return '<button type="button" data-eyw="' + t.k + '" style="animation-delay:' + (i * 0.03).toFixed(2) + 's"><span lang="ar">' + escapeHtml(t.w) + '</span>' + (m ? '<small>' + escapeHtml(m) + '</small>' : '') + '</button>'; }).join('') + '</div>';
+        acts = '<div class="ey-acts"><button type="button" class="ey-btn is-soft" data-ey="prev"><i class="fa-solid fa-arrow-left"></i></button><button type="button" class="ey-btn" data-ey="next"><i class="fa-solid fa-eraser"></i> Silerek ezberle</button></div>';
+    } else if (ey.step === 'sil') {
+        const lv = ey.fade;
+        body = '<div class="ey-title"><i class="fa-solid fa-eraser"></i> Yavaş yavaş sil</div><p class="ey-sub">' + (lv === 0 ? 'Ayeti bir kez sesli oku. Sonra "Biraz sil"e bas; her turda kelimeler kaybolur, sen yine tamamını okursun.' : lv < 4 ? 'Kaybolan yerleri ezberden söyleyerek ayeti baştan sona oku. Takılırsan ayete basılı tut.' : 'Hepsi silindi. Ezberden okuyabildiysen bir sonraki adıma geç.') + '</p>' +
+            '<div class="ey-ar" lang="ar" dir="rtl" data-eypeek="1">' + eyArHtml(s, a, function (k) { return inSeg(k) ? eyFadeClass(k - (seg ? seg[0] : 0), lv, ey.seed) : ctx(k); }) + '</div>' +
+            '<div class="ey-fadebar">' + [1, 2, 3, 4].map(function (n) { return '<i class="' + (lv >= n ? 'is-on' : '') + '"></i>'; }).join('') + '</div>';
+        acts = '<div class="ey-acts">' + (lv < 4 ? '<button type="button" class="ey-btn" data-ey="fade"><i class="fa-solid fa-eraser"></i> Biraz sil</button>' : '') +
+            (lv > 0 ? '<button type="button" class="ey-btn is-soft" data-ey="unfade"><i class="fa-solid fa-rotate-left"></i> Geri getir</button>' : '') +
+            (lv >= 2 ? '<button type="button" class="ey-btn' + (lv >= 4 ? '' : ' is-soft') + '" data-ey="next"><i class="fa-solid fa-brain"></i> Ezberden oku</button>' : '') + '</div>';
+    } else if (ey.step === 'ezber') {
+        body = '<div class="ey-title"><i class="fa-solid fa-brain"></i> Ezberden oku</div><p class="ey-sub">' + (seg ? 'Bu parçayı' : 'Ayetin tamamını') + ' ezberden, sesli oku. Bitince "Kontrol et"e bas ve dürüstçe değerlendir.</p>' +
+            '<div class="ey-ar" lang="ar" dir="rtl" data-eypeek="1">' + eyArHtml(s, a, function (k) { return !inSeg(k) ? ctx(k) : (ey.shown ? '' : 'is-ghost'); }) + '</div>' +
+            (ey.shown ? '' : '<p class="ey-meal is-cue"><small style="opacity:.7">Meal ipucu:</small> ' + escapeHtml(M.text) + '</p>');
+        acts = ey.shown ? eyGradesHtml() : '<div class="ey-acts"><button type="button" class="ey-btn" data-ey="show"><i class="fa-solid fa-eye"></i> Kontrol et</button></div>';
+    } else if (ey.step === 'zincir') {
+        const p0 = Math.max(ey.from, a - 3);
+        let ar = '';
+        for (let p = p0; p < a; p++) ar += '<span class="ey-prev">' + eyArHtml(s, p, function (k) { return ey.shown || k === 0 ? '' : 'is-ghost'; }) + '</span> ';
+        ar += eyArHtml(s, a, function (k) { return ey.shown || k === 0 ? '' : 'is-ghost'; });
+        body = '<div class="ey-title"><i class="fa-solid fa-link"></i> Zincirle</div><p class="ey-sub">' + p0 + '–' + a + '. ayetleri art arda, durmadan ezberden oku. Her ayetin yalnız ilk kelimesi görünüyor.</p>' +
+            '<div class="ey-ar" lang="ar" dir="rtl" data-eypeek="1">' + ar + '</div>';
+        acts = ey.shown ? '<div class="ey-grades" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" class="ey-grade g-ok" data-eyz="ok"><i class="fa-solid fa-link"></i>Akıcı okudum<small>zincir sağlam</small></button><button type="button" class="ey-grade g-hard" data-eyz="hard"><i class="fa-solid fa-link-slash"></i>Takıldım<small>önceki ayetler tekrara girer</small></button></div>'
+            : '<div class="ey-acts"><button type="button" class="ey-btn" data-ey="show"><i class="fa-solid fa-eye"></i> Kontrol et</button></div>';
+    }
+    $('hifzBody').innerHTML = '<div class="ey">' + head + (ey.review ? '' : eyStepsHtml()) +
+        '<div class="ey-card" data-eycard="1">' + body + acts + '</div>' +
+        (ey.review ? '' : '<p class="ey-tip"><i class="fa-solid fa-hand-pointer"></i> Silinen yerleri görmek için ayete basılı tut.</p><div class="ey-free"><button type="button" data-ey="studio">Serbest çalışma (8 yöntem)</button></div>') + '</div>';
+}
+/* silme düzeyini yeniden çizmeden, kelime kelime canlandırarak değiştir */
+function eyApplyFade(lv) {
+    const seg = eySegRange(), box = document.querySelector('#hifzBody .ey-ar'); if (!box) return eyRender();
+    const ws = box.querySelectorAll('.ey-w'), order = [];
+    ws.forEach(function (el) { const k = Number(el.getAttribute('data-k')); if (!seg || (k >= seg[0] && k <= seg[1])) order.push(el); });
+    order.forEach(function (el, i) {
+        const k = Number(el.getAttribute('data-k')) - (seg ? seg[0] : 0), c = eyFadeClass(k, lv, ey.seed);
+        el.style.transitionDelay = (i * 0.045).toFixed(3) + 's';
+        el.classList.toggle('is-ghost', c === 'is-ghost'); el.classList.toggle('is-cue', c === 'is-cue');
+    });
+    ey.fade = lv;
+    const bar = document.querySelectorAll('#hifzBody .ey-fadebar i'); bar.forEach(function (b, n) { b.classList.toggle('is-on', lv >= n + 1); });
+    setTimeout(function () { if (ey && ey.step === 'sil' && ey.fade === lv) eyRender(); }, 60 + order.length * 45 + 560);
+}
+function eyReveal() {
+    const box = document.querySelector('#hifzBody .ey-ar'); if (!box) return;
+    const hidden = Array.from(box.querySelectorAll('.ey-w.is-ghost:not(.is-ctx)'));
+    hidden.forEach(function (el, i) { setTimeout(function () { el.classList.remove('is-ghost'); el.classList.add('is-hit'); }, i * 70); });
+    ey.shown = true;
+    setTimeout(function () { if (ey && ey.shown) eyRender(); }, hidden.length * 70 + 650);
+}
+function eyBurst() {
+    const card = document.querySelector('#hifzBody [data-eycard]'); if (!card || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const b = document.createElement('div'); b.className = 'ey-burst';
+    for (let i = 0; i < 18; i++) { const an = Math.PI * 2 * i / 18, r = 70 + Math.random() * 60; const p = document.createElement('i'); p.style.setProperty('--x', Math.round(Math.cos(an) * r) + 'px'); p.style.setProperty('--y', Math.round(Math.sin(an) * r - 20) + 'px'); b.appendChild(p); }
+    card.appendChild(b); setTimeout(function () { b.remove(); }, 1000);
+}
+function eyGo(step) { ey.step = step; ey.shown = false; ey.fade = 0; ey.seg = 0; eyRender(); }
+function eyNext() {
+    const order = EY_STEPS.map(function (x) { return x[0]; }), i = order.indexOf(ey.step);
+    if (ey.step === 'sil') { ey.step = 'ezber'; ey.shown = false; return eyRender(); }
+    if (i >= 0 && i < order.length - 1) eyGo(order[i + 1]);
+}
+function eyAfterAyah() {
+    ey.done++;
+    const s = findSurah(ey.sid);
+    if (ey.a < ey.to) { ey.a++; eyPrep(); ey.step = 'dinle'; return setTimeout(eyRender, 450); }
+    setTimeout(function () { eyFinish(s); }, 450);
+}
+function eyFinish(s) {
+    const d = eyData(), P = eyPlanList(d), pr = P ? eyPlanProgress(P) : null, S = eyStats();
+    const more = ey.to < s.ayahs ? { sid: ey.sid, a: ey.to + 1 } : (ey.plan && pr && pr.next ? pr.next : null);
+    const r = ey.from === ey.to ? ey.from + '. ayet' : ey.from + '–' + ey.to + '. ayetler';
+    eyTimer(false);
+    $('hifzBody').innerHTML = '<div class="ey-done"><div class="ey-medal"><i class="fa-solid fa-award"></i></div><h4>Mâşallah, tamamlandı</h4><p>' + escapeHtml(s.name) + ' · ' + r + '<br>Bugün ' + S.today + '/' + S.goal + ' yeni ayet · ' + S.streak + ' gün seri</p>' +
+        '<div class="ey-acts">' + (more ? '<button type="button" class="ey-btn" data-eymore="' + more.sid + ':' + more.a + '"><i class="fa-solid fa-arrow-right"></i> Sıradaki ayet</button>' : '') + '<button type="button" class="ey-btn is-soft" data-ey="home">Ezber sayfası</button></div>' +
+        '<p class="ey-tip"><i class="fa-solid fa-clock"></i> Yeni ayetler 1 saat sonra, sonra 1, 3, 7, 15 ve 30 gün arayla tekrar sorulur.</p></div>';
+    ey = null;
+}
+function eyStartPlan() {
+    const d = eyData(); let P = eyPlanList(d);
+    if (!P) { d.plan = { id: 'sure', sid: current().id }; eySave(d); P = eyPlanList(d); }
+    const pr = eyPlanProgress(P);
+    if (!pr.next) { showToast('Bu planın bütün ayetleri ezberde. Mâşallah! Tekrarlarla koru.', 3000); return; }
+    const s = findSurah(pr.next.sid), left = eyData().goal - eyStats().today;
+    let to = pr.next.a, n = 1;
+    const all = hzAll();
+    while (to < s.ayahs && n < Math.max(1, left)) { const r = all[ayahKey(s.id, to + 1)]; if (r && r.st !== 'learn') break; to++; n++; }
+    eyStart(pr.next.sid, pr.next.a, { from: pr.next.a, to: to, plan: true });
+}
+function eyStartReview() {
+    const list = hzDue().slice(0, 30);
+    if (!list.length) { showToast('Bugün tekrar edilecek ayet yok'); return; }
+    const p = list[0].split(':');
+    eyStart(Number(p[0]), Number(p[1]), { review: { list: list, k: 0, ok: 0 } });
+}
+function eyReviewNext(g) {
+    const R = ey.review; if (g === 'ok') R.ok++;
+    R.k++;
+    if (R.k >= R.list.length) {
+        eyTimer(false);
+        $('hifzBody').innerHTML = '<div class="ey-done"><div class="ey-medal"><i class="fa-solid fa-rotate"></i></div><h4>Tekrar bitti</h4><p>' + R.ok + '/' + R.list.length + ' ayeti akıcı okudun. Zorlandıkların daha sık gelecek.</p><div class="ey-acts"><button type="button" class="ey-btn" data-ey="plan"><i class="fa-solid fa-plus"></i> Yeni ayet ezberle</button><button type="button" class="ey-btn is-soft" data-ey="home">Ezber sayfası</button></div></div>';
+        ey = null; return;
+    }
+    const p = R.list[R.k].split(':');
+    ey.sid = Number(p[0]); ey.a = Number(p[1]); ey.from = ey.to = ey.a;
+    loadSurahData(ey.sid).then(function () { eyPrep(); ey.shown = false; eyRender(); });
+}
+function eyTimer(on) {
+    clearInterval(eyTick); eyTick = 0;
+    if (eyDirty) { const n = eyDirty; eyDirty = 0; eyLog(function (L) { L.sec = (L.sec || 0) + n; }); }
+    if (!on) return;
+    eyTick = setInterval(function () {
+        if (!ey || !isModalOpen('hifzModal')) { eyTimer(false); return; }
+        if (!document.hidden) eyDirty += 2;
+        if (eyDirty >= 30) { const n = eyDirty; eyDirty = 0; eyLog(function (L) { L.sec = (L.sec || 0) + n; }); }
+        const pb = document.querySelector('#hifzBody .ey-play'); if (pb) { const on2 = eyPlaying(); if (pb.classList.contains('is-on') !== on2) { pb.classList.toggle('is-on', on2); pb.innerHTML = '<i class="fa-solid ' + (on2 ? 'fa-stop' : 'fa-play') + '"></i>'; } }
+    }, 2000);
+}
+function eyClick(e) {
+    const t = function (sel) { return e.target.closest(sel); };
+    let b;
+    if ((b = t('[data-eyplan]'))) {
+        const id = b.getAttribute('data-eyplan'), d = eyData();
+        d.plan = id === 'sure' ? { id: 'sure', sid: current().id } : { id: id }; eySave(d);
+        renderHifzHome(); showToast('Plan seçildi · ' + (eyPlanList(d) || {}).name, 1600); return true;
+    }
+    if ((b = t('[data-eygoal]'))) { const d = eyData(); d.goal = Number(b.getAttribute('data-eygoal')); eySave(d); renderHifzHome(); return true; }
+    if ((b = t('[data-eyhard]'))) { const p = b.getAttribute('data-eyhard').split(':'); eyStart(Number(p[0]), Number(p[1]), { step: 'sil' }); return true; }
+    if ((b = t('[data-eymore]'))) { const p = b.getAttribute('data-eymore').split(':'); eyStart(Number(p[0]), Number(p[1]), { plan: true }); return true; }
+    if ((b = t('[data-eyrep]'))) { hzSaveOpts({ rep: Number(b.getAttribute('data-eyrep')) }); eyRender(); return true; }
+    if ((b = t('[data-eyw]'))) { openMeaning(ey.sid, ey.a, Number(b.getAttribute('data-eyw'))); return true; }
+    if ((b = t('[data-eyg]'))) {
+        const g = b.getAttribute('data-eyg');
+        if (ey.review) { const w = eyGrade(ey.sid, ey.a, g); if (g === 'ok') eyBurst(); showToast(g === 'ok' ? 'Güzel · ' + w + ' yeniden' : g === 'hard' ? 'Yarın yeniden sorulacak' : '10 dakika sonra yeniden', 1500); setTimeout(function () { eyReviewNext(g); }, g === 'ok' ? 600 : 200); return true; }
+        if (eySegRange()) {   /* parça bitti */
+            if (g === 'miss') { ey.step = 'sil'; ey.fade = 0; ey.shown = false; eyRender(); return true; }
+            ey.seg++; ey.shown = false; ey.step = 'sil'; ey.fade = 0; eyRender(); return true;
+        }
+        if (g === 'miss') { eyGrade(ey.sid, ey.a, g); showToast('Sorun değil · yeniden sil ve oku', 1600); ey.seg = 0; ey.step = 'sil'; ey.fade = 1; ey.shown = false; eyRender(); return true; }
+        const w = eyGrade(ey.sid, ey.a, g);
+        if (g === 'ok') eyBurst();
+        showToast(g === 'ok' ? 'Ezberde · ' + w + ' tekrar' : 'Kaydedildi · yarın tekrar', 1600);
+        setTimeout(function () { if (!ey) return; if (ey.a > ey.from) eyGo('zincir'); else eyAfterAyah(); }, g === 'ok' ? 650 : 250);
+        return true;
+    }
+    if ((b = t('[data-eyz]'))) {
+        const g = b.getAttribute('data-eyz');
+        if (g === 'hard') for (let p = Math.max(ey.from, ey.a - 3); p < ey.a; p++) { const r = hzGet(ey.sid, p); if (r && r.st === 'known') hzPut(ey.sid, p, Object.assign({}, r, { st: 'review', d: addDays(getTodayKey(), 1), x: (r.x || 0) + 1 })); }
+        else eyBurst();
+        eyAfterAyah(); return true;
+    }
+    if ((b = t('[data-ey]'))) {
+        const k = b.getAttribute('data-ey');
+        if (k === 'rev') eyStartReview();
+        else if (k === 'plan') eyStartPlan();
+        else if (k === 'here') { const d = eyData(); d.plan = { id: 'sure', sid: current().id }; eySave(d); eyStartPlan(); }
+        else if (k === 'last') { const d = eyData(); eyStart(d.last.sid, d.last.a); }
+        else if (k === 'home') renderHifzHome();
+        else if (k === 'next') eyNext();
+        else if (k === 'prev') eyGo('dinle');
+        else if (k === 'fade') eyApplyFade(Math.min(4, ey.fade + 1));
+        else if (k === 'unfade') eyApplyFade(Math.max(0, ey.fade - 1));
+        else if (k === 'show') eyReveal();
+        else if (k === 'studio') { const x = ey; ey = null; eyTimer(false); openHifzStudio(x.sid, x.a); }
+        else if (k === 'words') { stopRecitation(); playWordsOfAyah(ey.sid, ey.a, 0); showToast('Kelime kelime dinleniyor', 1500); }
+        else if (k === 'play') {
+            if (eyPlaying()) { stopRecitation(); eyRender(); return true; }
+            const o = hzOpts(), rep = [3, 5, 10].indexOf(o.rep) !== -1 ? o.rep : 3;
+            playOne(ey.sid, ey.a, { rep: rep, gap: -1, repeat: true });
+            showToast(rep + ' kez dinle · her okumadan sonra sen tekrar et', 2200);
+            setTimeout(eyRender, 80);
+        }
+        return true;
+    }
+    return false;
+}
+(function eyInit() {
+    const body = $('hifzBody');
+    body.addEventListener('click', function (e) {
+        if (!e.target.closest('.ey, .ey-dash, .ey-done')) return;
+        if (eyClick(e)) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
+    const peek = function (on) { return function (e) { const el = on ? e.target.closest('[data-eypeek]') : document.querySelector('#hifzBody [data-eypeek].is-peek'); if (el) el.classList.toggle('is-peek', on); }; };
+    body.addEventListener('pointerdown', peek(true));
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { body.addEventListener(ev, peek(false)); });
+    $('hifzBack').addEventListener('click', function () { if (ey) { ey = null; eyTimer(false); } }, true);
+    /* ezber sayfası: panel en üstte */
+    const base = renderHifzHome;
+    renderHifzHome = function () {
+        if (ey) { ey = null; eyTimer(false); }
+        base.apply(this, arguments);
+        const b = $('hifzBody'); b.insertAdjacentHTML('afterbegin', eyDashHtml()); eyAnimateDash(b);
+        const s = eyStats(); $('hifzTitle').innerHTML = '<i class="fa-solid fa-brain"></i> Ezberim';
+        eyTabDot(s.due);
+        const hard = eyHardList(); hard.forEach(function (k) { const sid = Number(k.split(':')[0]); const x = findSurah(sid); if (x && !x.loaded) loadSurahData(sid).then(function () { if (!ey && !hz && isModalOpen('hifzModal') && document.querySelector('#hifzBody .ey-dash')) { const d = document.querySelector('#hifzBody .ey-dash'); const t = document.createElement('div'); t.innerHTML = eyDashHtml(); d.replaceWith(t.firstElementChild); eyAnimateDash(); } }); });
+    };
+    /* kapanınca oturum süresini yaz */
+    const baseClose = closeModal;
+    closeModal = function (id) {
+        if (id === 'hifzModal') { if (ey) eyTimer(false); const tb = document.querySelector('#tabBar [data-tb="ezber"].is-active'); if (tb) { tb.classList.remove('is-active'); moveTabIndicator('read'); } }
+        return baseClose.apply(this, arguments);
+    };
+    hzStartReview = eyStartReview;   /* eski "Tekrar zamanı" kartları da üç dereceli tekrara gider */
+    setTimeout(function () { try { eyTabDot(hzDue().length); } catch (e) {} }, 1500);
+})();
+function eyTabDot(n) { const b = document.querySelector('#tabBar [data-tb="ezber"]'); if (b) b.classList.toggle('has-due', n > 0); }
+function openEzberim() {
+    document.querySelectorAll('#tabBar [data-tb]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tb') === 'ezber'); });
+    moveTabIndicator('ezber');
+    openHifz();
+}
+</script>
 </body>
 </html>
