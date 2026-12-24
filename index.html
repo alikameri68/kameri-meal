@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.57'));}catch(e){}</script>
+    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.58'));}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Kamerî Meali Şerif | Kur’an Meali, Arapçası, Tecvid ve Açıklamalar</title>
@@ -6109,6 +6109,534 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 { e: '📖', p: 'فِى بُيُوتٍ (Nûr 36) · بُيُوتٌ’in tekili?', o: ['بَيْتٌ', 'بَابٌ'], a: 0, x: 'beytun (ev) olur buyûtun (evler).' },
                 { e: '📖', p: 'أُو۟لَٰٓئِكَ عَلَىٰ هُدًى · أُولَئِكَ ne demek?', o: ['onlar', 'bunlar', 'biz'], a: 0, x: 'أُولَئِكَ = şunlar, onlar.' }
             ]
+        }, {
+            /* v2.58: مُسْلِمَاتٌ · Dişil çoğul */
+            id: 'h11', t: 'مُسْلِمَاتٌ · Dişil çoğul', sub: 'Dişil düzenli çoğul · ـَاتٌ', d: 'ـَاتٌ ile çoğul · هَؤُلَاءِ (kadınlar için de) · eşya çoğulu',
+            sec: [
+                { k: 'hero', ar: 'ـَاتٌ', ok: '-âtun', tr: 'dişil çoğul eki', p: ['Dişil isimlerin düzenli çoğulu kolaydır: sondaki ة düşer, yerine ـَاتٌ (-âtun) gelir.', 'مُسْلِمَةٌ (bir müslüman kadın) olur مُسْلِمَاتٌ (müslüman kadınlar). طَالِبَةٌ olur طَالِبَاتٌ.', 'Kadınlar için de “bunlar” هَؤُلَاءِ, “şunlar” أُولَئِكَ denir: هَؤُلَاءِ طَالِبَاتٌ = Bunlar (kız) öğrenciler.'] },
+                { k: 'cards', pre: '', preOk: '', h: 'Kadınlar · ـَاتٌ', n: 'Tekili parantezde. Hoparlöre basınca çoğul ayetten okunur (Kur’an’daki hâli ـَاتِ ya da ـَاتٍ olabilir).', items: [
+                    ['🧕', 'مُسْلِمَاتٌ', 'muslimâtun', 'müslüman kadınlar (مُسْلِمَةٌ)', '33:35:2', 'وَٱلْمُسْلِمَٰتِ', 'Ahzâb 35'],
+                    ['🤲', 'مُؤْمِنَاتٌ', 'mu’minâtun', 'mü’min kadınlar (مُؤْمِنَةٌ)', '33:35:4', 'وَٱلْمُؤْمِنَٰتِ', 'Ahzâb 35'],
+                    ['👩‍🎓', 'طَالِبَاتٌ', 'tâlibâtun', '(kız) öğrenciler (طَالِبَةٌ)'],
+                    ['👩‍🏫', 'مُدَرِّسَاتٌ', 'muderrisâtun', 'kadın öğretmenler (مُدَرِّسَةٌ)'],
+                    ['👩‍⚕️', 'طَبِيبَاتٌ', 'tabîbâtun', 'kadın doktorlar (طَبِيبَةٌ)']
+                ] },
+                { k: 'cards', pre: '', preOk: '', h: 'Eşyalar · ـَاتٌ', n: 'Bazı eşya isimleri de ـَاتٌ ile çoğul olur.', items: [
+                    ['🚗', 'سَيَّارَاتٌ', 'seyyârâtun', 'arabalar (سَيَّارَةٌ)'],
+                    ['🌳', 'جَنَّاتٌ', 'cennâtun', 'bahçeler, cennetler (جَنَّةٌ)', '2:25:7', 'جَنَّٰتٍۢ', 'Bakara 25'],
+                    ['🌌', 'سَمَاوَاتٌ', 'semâvâtun', 'gökler (سَمَاءٌ)', '2:29:14', 'سَمَٰوَٰتٍۢ', 'Bakara 29'],
+                    ['📜', 'آيَاتٌ', 'âyâtun', 'ayetler, işaretler (آيَةٌ)', '3:7:6', 'ءَايَٰتٌۭ', 'Âl-i İmrân 7'],
+                    ['🪟', 'نَافِذَاتٌ', 'nâfizâtun', 'pencereler (نَافِذَةٌ)']
+                ] },
+                { k: 'rule', ic: 'fa-venus', h: 'Kural: ة düşer, ـَاتٌ gelir', p: ['مُدَرِّسَةٌ → مُدَرِّسَاتٌ · سَيَّارَةٌ → سَيَّارَاتٌ.', 'İnsan çoğulu için هَؤُلَاءِ: هَؤُلَاءِ مُدَرِّسَاتٌ = Bunlar (kadın) öğretmenler.', 'Eşya çoğulu dişil tekil gibi davranır (10. ders): هَذِهِ سَيَّارَاتٌ = Bunlar arabalar.', 'Kadınlar için “onlar” هُنَّ (hunne): هُنَّ طَالِبَاتٌ = Onlar (kız) öğrenciler.'] },
+                { k: 'dlg', h: 'Bunlar kim? · مَنْ هَؤُلَاءِ؟', p: 'Kadınlar ve eşyalar için çoğul sorular.', lines: [
+                    ['👩‍🎓', 'مَنْ هَؤُلَاءِ؟', 'men hâulâi?', 'Bunlar kim?'],
+                    ['', 'هَؤُلَاءِ طَالِبَاتٌ.', 'hâulâi tâlibâtun.', 'Bunlar (kız) öğrenciler.'],
+                    ['👩‍🏫', 'أَهُنَّ مُدَرِّسَاتٌ؟', 'e-hunne muderrisâtun?', 'Onlar öğretmen mi?'],
+                    ['', 'لَا، هُنَّ طَبِيبَاتٌ.', 'lâ, hunne tabîbâtun.', 'Hayır, onlar doktor.'],
+                    ['🚗', 'مَا هَذِهِ؟', 'mâ hâzihî?', 'Bunlar ne?'],
+                    ['', 'هَذِهِ سَيَّارَاتٌ.', 'hâzihî seyyârâtun.', 'Bunlar arabalar.']
+                ] },
+                { k: 'quran', h: 'Kur’an’da ـَاتٌ', n: 'Yalnızca kalıbın geçtiği parçanın kelime karşılığı verilir.', items: [
+                    ['ٱلْمُسْلِمِينَ وَٱلْمُسْلِمَٰتِ', 'müslüman erkekler ve müslüman kadınlar · ـِينَ erkek, ـَاتِ dişil çoğul', 'Ahzâb 35', '33:35:1,2'],
+                    ['جَنَّٰتٍۢ', 'bahçeler, cennetler · جَنَّةٌ’in çoğulu', 'Bakara 25', '2:25:7'],
+                    ['سَبْعَ سَمَٰوَٰتٍۢ', 'yedi gök · سَمَاءٌ’in çoğulu', 'Bakara 29', '2:29:13,14'],
+                    ['ءَايَٰتٌۭ مُّحْكَمَٰتٌ', 'muhkem ayetler · iki kelime de ـَاتٌ ile çoğul', 'Âl-i İmrân 7', '3:7:6,7']
+                ] },
+                { k: 'sum', h: 'Akılda kalsın', items: [
+                    ['ـَاتٌ', 'Dişil düzenli çoğul: مُسْلِمَةٌ → مُسْلِمَاتٌ.'],
+                    ['ة', 'Çoğul yapılırken düşer.'],
+                    ['هُنَّ', '“Onlar” · kadınlar için.'],
+                    ['هَذِهِ سَيَّارَاتٌ', 'Eşya çoğulu dişil tekil gibi.']
+                ] }
+            ],
+            q: [
+                { e: '👩‍🎓', p: 'طَالِبَةٌ’nin çoğulu?', o: ['طَالِبَاتٌ', 'طُلَّابٌ', 'طَالِبُونَ'], a: 0, x: 'Dişil çoğul: ة düşer, ـَاتٌ gelir.' },
+                { e: '🧕', p: 'مُسْلِمَاتٌ ne demek?', o: ['müslüman kadınlar', 'müslüman erkekler', 'bir müslüman kadın'], a: 0, x: 'ـَاتٌ dişil çoğul ekidir.' },
+                { e: '👩‍🏫', p: '“Bunlar (kadın) öğretmenler.”', o: ['هَؤُلَاءِ مُدَرِّسَاتٌ', 'هَذِهِ مُدَرِّسَةٌ', 'هَذَا مُدَرِّسٌ'], a: 0, x: 'İnsan çoğulu için هَؤُلَاءِ.' },
+                { e: '🚗', p: '“Bunlar arabalar.”', o: ['هَؤُلَاءِ سَيَّارَاتٌ', 'هَذِهِ سَيَّارَاتٌ'], a: 1, x: 'Eşya çoğulu dişil tekil gibi: هَذِهِ.' },
+                { e: '👭', p: 'Kadınlar için “onlar”?', o: ['هُنَّ', 'هُمْ', 'هِيَ'], a: 0, x: 'هُنَّ (hunne) = onlar (kadınlar).' },
+                { e: '🌳', p: 'جَنَّةٌ’in çoğulu?', o: ['جَنَّاتٌ', 'جَنَّتُونَ'], a: 0, x: 'جَنَّةٌ → جَنَّاتٌ.' },
+                { e: '🪟', p: 'نَافِذَاتٌ’ın tekili?', o: ['نَافِذَةٌ', 'نَافِذٌ'], a: 0, x: 'ـَاتٌ’ı kaldır, ة’yi geri koy.' },
+                { e: '👩‍⚕️', p: '“Onlar doktor (kadınlar).”', o: ['هُنَّ طَبِيبَاتٌ', 'هُمْ طَبِيبَاتٌ'], a: 0, x: 'Kadınlar için هُنَّ.' },
+                { e: '📖', p: 'سَبْعَ سَمَٰوَٰتٍ (Bakara 29) · سَمَٰوَٰتٍ ne?', o: ['gökler', 'bir gök', 'yıldızlar'], a: 0, x: 'سَمَاءٌ’in çoğulu, ـَاتٌ ile.' },
+                { e: '📖', p: 'وَٱلْمُسْلِمِينَ وَٱلْمُسْلِمَٰتِ · hangisi kadınlar?', o: ['ٱلْمُسْلِمَٰتِ', 'ٱلْمُسْلِمِينَ'], a: 0, x: 'ـَاتِ dişil, ـِينَ erkek çoğul.' }
+            ]
+        }, {
+            /* v2.58: ذَهَبْتُ · Gittim */
+            id: 'h12', t: 'ذَهَبْتُ · Gittim', sub: 'Geçmiş zaman (mâzî) · tekil kişiler', d: 'ذَهَبَ · ذَهَبَتْ · ذَهَبْتَ · ذَهَبْتِ · ذَهَبْتُ',
+            sec: [
+                { k: 'hero', ar: 'ذَهَبْتُ', ok: 'zehebtu', tr: 'gittim', p: ['9. derste ذَهَبَ (zehebe) = “gitti” kelimesini öğrendin. Arapçada fiilin sonuna eklenen küçük parçalar kimin yaptığını söyler.', 'ذَهَبَ = o (erkek) gitti · ذَهَبَتْ = o (kadın) gitti · ذَهَبْتَ = sen (erkek) gittin · ذَهَبْتِ = sen (kadın) gittin · ذَهَبْتُ = ben gittim.', 'Fiil çoğunlukla cümlenin başındadır: ذَهَبَ ٱلْوَلَدُ = Çocuk gitti.'] },
+                { k: 'cards', pre: '', preOk: '', h: 'Gitmek · ذَهَبَ', n: 'Sondaki harekeye dikkat: ـتُ ben, ـتَ sen (erkek), ـتِ sen (kadın), ـتْ o (kadın).', items: [
+                    ['👨', 'ذَهَبَ', 'zehebe', 'o (erkek) gitti', '2:17:9', 'ذَهَبَ', 'Bakara 17'],
+                    ['👩', 'ذَهَبَتْ', 'zehebet', 'o (kadın) gitti'],
+                    ['👉', 'ذَهَبْتَ', 'zehebte', 'sen (erkek) gittin'],
+                    ['👉', 'ذَهَبْتِ', 'zehebti', 'sen (kadın) gittin'],
+                    ['🙋', 'ذَهَبْتُ', 'zehebtu', 'ben gittim']
+                ] },
+                { k: 'cards', pre: '', preOk: '', h: 'Kur’an’dan başka fiiller', n: 'Aynı ekler bütün geçmiş zaman fiillerinde kullanılır.', items: [
+                    ['✍️', 'خَلَقَ', 'halaka', 'yarattı', '96:1:4', 'خَلَقَ', '‘Alak 1'],
+                    ['🗣️', 'قَالَتْ', 'kâlet', '(kadın) dedi', '3:35:1', 'قَالَتِ', 'Âl-i İmrân 35 · قَالَ’in dişili'],
+                    ['🛠️', 'خَلَقْتَ', 'halakte', 'sen yarattın', '3:191:14', 'خَلَقْتَ', 'Âl-i İmrân 191'],
+                    ['💬', 'قُلْتُ', 'kultu', 'ben dedim', '5:117:1', 'قُلْتُ', 'Mâide 117 · قَالَ’den'],
+                    ['📝', 'كَتَبَ', 'ketebe', 'yazdı', '6:12:8', 'كَتَبَ', 'En’âm 12'],
+                    ['🚪', 'دَخَلْتُ', 'dahaltu', 'ben girdim']
+                ] },
+                { k: 'rule', ic: 'fa-clock-rotate-left', h: 'Geçmiş zamanın ekleri', p: ['Kök: ذَهَبَ (o gitti). Diğer kişiler buna ek alarak yapılır.', 'ـَتْ (-et) o (kadın) · ـْتَ (-te) sen (erkek) · ـْتِ (-ti) sen (kadın) · ـْتُ (-tu) ben.', 'Ben, sen, o ekleri hep ت harfiyle; farkı yalnızca hareke gösterir. Okurken dikkat!', 'Özne isim olunca fiil başta durur: ذَهَبَ ٱلْوَلَدُ = Çocuk gitti · ذَهَبَتِ ٱلْبِنْتُ = Kız gitti.'] },
+                { k: 'dlg', h: 'Nereye gittin? · أَيْنَ ذَهَبْتَ؟', p: 'Soru “sen”, cevap “ben” ile.', lines: [
+                    ['🕌', 'أَيْنَ ذَهَبْتَ يَا مُحَمَّدُ؟', 'eyne zehebte yâ muhammedu?', 'Nereye gittin, Muhammed?'],
+                    ['', 'ذَهَبْتُ إِلَى ٱلْمَسْجِدِ.', 'zehebtu ile’l-mescidi.', 'Mescide gittim.'],
+                    ['🏫', 'أَيْنَ ذَهَبْتِ يَا فَاطِمَةُ؟', 'eyne zehebti yâ fâtımetu?', 'Nereye gittin, Fâtıma?'],
+                    ['', 'ذَهَبْتُ إِلَى ٱلْمَدْرَسَةِ.', 'zehebtu ile’l-medreseti.', 'Okula gittim.'],
+                    ['👩', 'وَأَيْنَ ذَهَبَتْ عَائِشَةُ؟', 've eyne zehebet ‘âişetu?', 'Ya Âişe nereye gitti?'],
+                    ['', 'ذَهَبَتْ إِلَى ٱلْبَيْتِ.', 'zehebet ile’l-beyti.', 'Eve gitti.']
+                ] },
+                { k: 'quran', h: 'Kur’an’da geçmiş zaman', n: 'Yalnızca kalıbın geçtiği parçanın kelime karşılığı verilir.', items: [
+                    ['ذَهَبَ ٱللَّهُ بِنُورِهِمْ', 'Allah onların ışığını götürdü · ذَهَبَ بِـ = götürdü', 'Bakara 17', '2:17:9,10,11'],
+                    ['ٱلَّذِى خَلَقَ', 'yaratan (o ki yarattı) · خَلَقَ = yarattı', '‘Alak 1', '96:1:3,4'],
+                    ['مَا خَلَقْتَ هَٰذَا بَٰطِلًۭا', 'bunu boşuna yaratmadın · ـتَ = sen', 'Âl-i İmrân 191', '3:191:13,14,15,16'],
+                    ['مَا قُلْتُ لَهُمْ', 'onlara demedim · ـتُ = ben', 'Mâide 117', '5:117:0,1,2']
+                ] },
+                { k: 'sum', h: 'Akılda kalsın', items: [
+                    ['ذَهَبَ', 'o (erkek) gitti'],
+                    ['ذَهَبَتْ', 'o (kadın) gitti'],
+                    ['ذَهَبْتَ · ذَهَبْتِ', 'sen gittin (erkek · kadın)'],
+                    ['ذَهَبْتُ', 'ben gittim']
+                ] }
+            ],
+            q: [
+                { e: '🙋', p: '“Ben gittim.”', o: ['ذَهَبْتُ', 'ذَهَبْتَ', 'ذَهَبَ'], a: 0, x: 'ـتُ = ben.' },
+                { e: '👩', p: '“O (kadın) gitti.”', o: ['ذَهَبَتْ', 'ذَهَبْتِ', 'ذَهَبَ'], a: 0, x: 'ـَتْ = o (kadın).' },
+                { e: '👉', p: 'ذَهَبْتَ ne demek?', o: ['sen (erkek) gittin', 'ben gittim', 'o gitti'], a: 0, x: 'ـتَ = sen (erkek).' },
+                { e: '👉', p: 'Bir kıza “gittin” derken?', o: ['ذَهَبْتِ', 'ذَهَبْتَ'], a: 0, x: 'ـتِ = sen (kadın).' },
+                { e: '✍️', p: 'خَلَقَ ne demek?', o: ['yarattı', 'yazdı', 'girdi'], a: 0, x: 'خَلَقَ = yarattı.' },
+                { e: '📝', p: '“Yazdım.”', o: ['كَتَبْتُ', 'كَتَبَ', 'كَتَبَتْ'], a: 0, x: 'كَتَبَ + ـتُ.' },
+                { e: '🕌', p: '“Nereye gittin?” (erkeğe)', o: ['أَيْنَ ذَهَبْتَ؟', 'أَيْنَ ذَهَبْتُ؟'], a: 0, x: 'Soru “sen”: ذَهَبْتَ.' },
+                { e: '🏠', p: '“Eve gittim.”', o: ['ذَهَبْتُ إِلَى ٱلْبَيْتِ', 'ذَهَبْتُ مِنَ ٱلْبَيْتِ'], a: 0, x: 'إِلَى = -e.' },
+                { e: '📖', p: 'مَا قُلْتُ لَهُمْ (Mâide 117) · قُلْتُ kim?', o: ['ben', 'sen', 'o'], a: 0, x: 'ـتُ = ben: dedim.' },
+                { e: '📖', p: 'مَا خَلَقْتَ هَٰذَا (Âl-i İmrân 191) · خَلَقْتَ kim?', o: ['sen', 'ben', 'o (kadın)'], a: 0, x: 'ـتَ = sen: yarattın.' }
+            ]
+        }, {
+            /* v2.58: ذَهَبُوا · Gittiler */
+            id: 'h13', t: 'ذَهَبُوا · Gittiler', sub: 'Geçmiş zaman · çoğul kişiler', d: 'ذَهَبُوا · ذَهَبْنَ · ذَهَبْتُمْ · ذَهَبْنَا',
+            sec: [
+                { k: 'hero', ar: 'ذَهَبْنَا', ok: 'zehebnâ', tr: 'gittik', p: ['Geçmiş zamanın çoğul ekleri: ـُوا (-û) onlar (erkek), ـْنَ (-ne) onlar (kadın), ـْتُمْ (-tum) siz, ـْنَا (-nâ) biz.', 'ذَهَبُوا (zehebû) sonundaki ا yazılır ama okunmaz.', 'Kur’an’da en sık geçen kalıplardan biri: ٱلَّذِينَ آمَنُوا = iman edenler (iman ettiler).'] },
+                { k: 'cards', pre: '', preOk: '', h: 'Gitmek · çoğul', n: 'ـنَا biz, ـتُمْ siz, ـُوا onlar.', items: [
+                    ['👨‍👨‍👦', 'ذَهَبُوا', 'zehebû', 'onlar (erkek) gittiler'],
+                    ['👭', 'ذَهَبْنَ', 'zehebne', 'onlar (kadın) gittiler'],
+                    ['🫵', 'ذَهَبْتُمْ', 'zehebtum', 'siz gittiniz'],
+                    ['🙌', 'ذَهَبْنَا', 'zehebnâ', 'biz gittik']
+                ] },
+                { k: 'cards', pre: '', preOk: '', h: 'Kur’an’dan çoğul fiiller', n: 'Hoparlöre basınca fiil ayetten okunur.', items: [
+                    ['🤲', 'آمَنُوا', 'âmenû', 'iman ettiler', '2:25:2', 'ءَامَنُوا۟', 'Bakara 25'],
+                    ['🗣️', 'قَالُوا', 'kâlû', 'dediler', '2:11:7', 'قَالُوٓا۟', 'Bakara 11'],
+                    ['👂', 'سَمِعْنَا', 'semi‘nâ', 'işittik', '2:285:21', 'سَمِعْنَا', 'Bakara 285'],
+                    ['✅', 'أَطَعْنَا', 'eta‘nâ', 'itaat ettik', '2:285:22', 'وَأَطَعْنَا', 'Bakara 285'],
+                    ['🚶', 'خَرَجُوا', 'haracû', 'çıktılar', '2:243:4', 'خَرَجُوا۟', 'Bakara 243'],
+                    ['🫵', 'كُنْتُمْ', 'kuntum', 'siz idiniz', '3:110:0', 'كُنتُمْ', 'Âl-i İmrân 110']
+                ] },
+                { k: 'rule', ic: 'fa-people-group', h: 'Bütün tablo', p: ['Tekil: ذَهَبَ o · ذَهَبَتْ o (kadın) · ذَهَبْتَ sen · ذَهَبْتِ sen (kadın) · ذَهَبْتُ ben.', 'Çoğul: ذَهَبُوا onlar · ذَهَبْنَ onlar (kadın) · ذَهَبْتُمْ siz · ذَهَبْنَا biz.', 'ـُوا’daki elif okunmaz: ذَهَبُوا = zehebû.', 'Cümlede özne çoğul isimse fiil yine tekil kalır: ذَهَبَ ٱلرِّجَالُ = Adamlar gitti. Önce gelen fiil çoğalmaz.'] },
+                { k: 'dlg', h: 'Nereye gittiniz? · أَيْنَ ذَهَبْتُمْ؟', p: 'Soru “siz”, cevap “biz” ile.', lines: [
+                    ['🕌', 'أَيْنَ ذَهَبْتُمْ؟', 'eyne zehebtum?', 'Nereye gittiniz?'],
+                    ['', 'ذَهَبْنَا إِلَى ٱلْمَسْجِدِ.', 'zehebnâ ile’l-mescidi.', 'Mescide gittik.'],
+                    ['🧑‍🎓', 'وَأَيْنَ ٱلطُّلَّابُ؟', 've eyne’t-tullâbu?', 'Ya öğrenciler nerede?'],
+                    ['', 'خَرَجُوا مِنَ ٱلْفَصْلِ.', 'haracû mine’l-fasli.', 'Sınıftan çıktılar.'],
+                    ['👩‍🎓', 'وَٱلطَّالِبَاتُ؟', 've’t-tâlibâtu?', 'Ya kız öğrenciler?'],
+                    ['', 'ذَهَبْنَ إِلَى ٱلْمَكْتَبَةِ.', 'zehebne ile’l-mektebeti.', 'Kütüphaneye gittiler.']
+                ] },
+                { k: 'quran', h: 'Kur’an’da çoğul geçmiş zaman', n: 'Yalnızca kalıbın geçtiği parçanın kelime karşılığı verilir.', items: [
+                    ['سَمِعْنَا وَأَطَعْنَا', 'işittik ve itaat ettik · ـنَا = biz', 'Bakara 285', '2:285:21,22'],
+                    ['ٱلَّذِينَ ءَامَنُوا۟', 'iman edenler · ـُوا = onlar', 'Bakara 25', '2:25:1,2'],
+                    ['قَالُوٓا۟ إِنَّمَا', 'dediler ki: ancak … · قَالُوا = dediler', 'Bakara 11', '2:11:7,8'],
+                    ['كُنتُمْ خَيْرَ أُمَّةٍ', 'en hayırlı ümmet idiniz · ـتُمْ = siz', 'Âl-i İmrân 110', '3:110:0,1,2']
+                ] },
+                { k: 'sum', h: 'Akılda kalsın', items: [
+                    ['ذَهَبُوا', 'onlar gittiler · ا okunmaz'],
+                    ['ذَهَبْنَ', 'onlar (kadınlar) gittiler'],
+                    ['ذَهَبْتُمْ', 'siz gittiniz'],
+                    ['ذَهَبْنَا', 'biz gittik']
+                ] }
+            ],
+            q: [
+                { e: '🙌', p: '“Biz gittik.”', o: ['ذَهَبْنَا', 'ذَهَبُوا', 'ذَهَبْتُمْ'], a: 0, x: 'ـنَا = biz.' },
+                { e: '🫵', p: '“Siz gittiniz.”', o: ['ذَهَبْتُمْ', 'ذَهَبْنَا', 'ذَهَبْتُ'], a: 0, x: 'ـتُمْ = siz.' },
+                { e: '👨‍👨‍👦', p: 'ذَهَبُوا nasıl okunur?', o: ['zehebû', 'zehebûâ'], a: 0, x: 'Sondaki elif okunmaz.' },
+                { e: '👭', p: 'ذَهَبْنَ kim?', o: ['onlar (kadınlar)', 'biz', 'siz'], a: 0, x: 'ـْنَ = onlar (kadın).' },
+                { e: '👂', p: 'سَمِعْنَا ne demek?', o: ['işittik', 'işittiler', 'işittin'], a: 0, x: 'سَمِعَ + ـنَا.' },
+                { e: '🤲', p: 'آمَنُوا ne demek?', o: ['iman ettiler', 'iman ettik', 'iman etti'], a: 0, x: 'ـُوا = onlar.' },
+                { e: '🚶', p: '“Adamlar gitti.” (fiil başta)', o: ['ذَهَبَ ٱلرِّجَالُ', 'ذَهَبُوا ٱلرِّجَالُ'], a: 0, x: 'Önce gelen fiil tekil kalır.' },
+                { e: '🕌', p: '“Nereye gittiniz?”', o: ['أَيْنَ ذَهَبْتُمْ؟', 'أَيْنَ ذَهَبْنَا؟'], a: 0, x: 'Siz: ذَهَبْتُمْ.' },
+                { e: '📖', p: 'سَمِعْنَا وَأَطَعْنَا (Bakara 285) · kim?', o: ['biz', 'onlar', 'siz'], a: 0, x: 'ـنَا = biz: işittik ve itaat ettik.' },
+                { e: '📖', p: 'كُنتُمْ خَيْرَ أُمَّةٍ (Âl-i İmrân 110) · كُنتُمْ kim?', o: ['siz', 'biz', 'onlar'], a: 0, x: 'ـتُمْ = siz: idiniz.' }
+            ]
+        }, {
+            /* v2.58: يَذْهَبُ · Gidiyor */
+            id: 'h14', t: 'يَذْهَبُ · Gidiyor', sub: 'Şimdiki ve geniş zaman (muzâri)', d: 'يَذْهَبُ · تَذْهَبُ · أَذْهَبُ · نَذْهَبُ · يَذْهَبُونَ',
+            sec: [
+                { k: 'hero', ar: 'يَذْهَبُ', ok: 'yezhebu', tr: 'gidiyor, gider', p: ['Muzâri fiil hem “gidiyor” hem “gider” demektir. Başına gelen harf kimin yaptığını söyler.', 'يَـ (ye) o (erkek) · تَـ (te) o (kadın) ve sen · أَ (e) ben · نَـ (ne) biz.', 'Fâtiha’da her gün okuduğun نَعْبُدُ (na‘budu) “kulluk ederiz” demektir; baştaki نَـ “biz”dir.'] },
+                { k: 'cards', pre: '', preOk: '', h: 'Gitmek · يَذْهَبُ', n: 'Kökü ذهب; baştaki harf kişiyi gösterir.', items: [
+                    ['👨', 'يَذْهَبُ', 'yezhebu', 'o (erkek) gidiyor'],
+                    ['👩', 'تَذْهَبُ', 'tezhebu', 'o (kadın) gidiyor · sen gidiyorsun'],
+                    ['🙋', 'أَذْهَبُ', 'ezhebu', 'ben gidiyorum'],
+                    ['🙌', 'نَذْهَبُ', 'nezhebu', 'biz gidiyoruz'],
+                    ['👨‍👨‍👦', 'يَذْهَبُونَ', 'yezhebûne', 'onlar gidiyorlar'],
+                    ['🫵', 'تَذْهَبُونَ', 'tezhebûne', 'siz gidiyorsunuz', '81:26:1', 'تَذْهَبُونَ', 'Tekvîr 26']
+                ] },
+                { k: 'cards', pre: '', preOk: '', h: 'Kur’an’dan muzâri fiiller', n: 'Hoparlöre basınca fiil ayetten okunur.', items: [
+                    ['🤲', 'نَعْبُدُ', 'na‘budu', 'kulluk ederiz', '1:5:1', 'نَعْبُدُ', 'Fâtiha 5'],
+                    ['🙏', 'نَسْتَعِينُ', 'neste‘înu', 'yardım dileriz', '1:5:3', 'نَسْتَعِينُ', 'Fâtiha 5'],
+                    ['💡', 'أَعْلَمُ', 'a‘lemu', '(ben) bilirim', '2:30:24', 'أَعْلَمُ', 'Bakara 30'],
+                    ['👁️', 'يَعْلَمُ', 'ya‘lemu', '(o) bilir', '2:77:4', 'يَعْلَمُ', 'Bakara 77'],
+                    ['🫵', 'تَعْلَمُونَ', 'ta‘lemûne', 'bilirsiniz', '2:22:22', 'تَعْلَمُونَ', 'Bakara 22'],
+                    ['🤝', 'يُؤْمِنُونَ', 'yu’minûne', 'iman ederler', '2:3:1', 'يُؤْمِنُونَ', 'Bakara 3']
+                ] },
+                { k: 'rule', ic: 'fa-forward', h: 'Muzâri nasıl yapılır?', p: ['Baş harf: يَـ o · تَـ o (kadın), sen · أَ ben · نَـ biz.', 'Çoğulda sona ـُونَ gelir: يَذْهَبُونَ onlar · تَذْهَبُونَ siz.', 'Geçmiş zaman sonuna ek alır (ذَهَبْتُ), muzâri başına (أَذْهَبُ). Bu, ikisini ayırmanın kolay yoludur.', 'Olumsuzu لَا ile: لَا أَعْلَمُ = bilmiyorum.'] },
+                { k: 'dlg', h: 'Nereye gidiyorsun? · إِلَى أَيْنَ تَذْهَبُ؟', p: 'Soru “sen”, cevap “ben” ve “biz” ile.', lines: [
+                    ['🏫', 'إِلَى أَيْنَ تَذْهَبُ؟', 'ilâ eyne tezhebu?', 'Nereye gidiyorsun?'],
+                    ['', 'أَذْهَبُ إِلَى ٱلْمَدْرَسَةِ.', 'ezhebu ile’l-medreseti.', 'Okula gidiyorum.'],
+                    ['🕌', 'وَأَيْنَ يَذْهَبُ أَبُوكَ؟', 've eyne yezhebu ebûke?', 'Ya baban nereye gidiyor?'],
+                    ['', 'يَذْهَبُ إِلَى ٱلْمَسْجِدِ.', 'yezhebu ile’l-mescidi.', 'Mescide gidiyor.'],
+                    ['🤔', 'أَتَعْرِفُ هَذَا ٱلرَّجُلَ؟', 'e-ta‘rifu hâze’r-racule?', 'Bu adamı tanıyor musun?'],
+                    ['', 'لَا، لَا أَعْرِفُهُ.', 'lâ, lâ a‘rifuhû.', 'Hayır, onu tanımıyorum.']
+                ] },
+                { k: 'quran', h: 'Kur’an’da muzâri', n: 'Yalnızca kalıbın geçtiği parçanın kelime karşılığı verilir.', items: [
+                    ['إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ', 'yalnız sana kulluk ederiz ve yalnız senden yardım dileriz · نَـ = biz', 'Fâtiha 5', '1:5:0,1,2,3'],
+                    ['إِنِّىٓ أَعْلَمُ', 'ben bilirim · أَ = ben', 'Bakara 30', '2:30:23,24'],
+                    ['فَأَيْنَ تَذْهَبُونَ', 'nereye gidiyorsunuz? · تَـ…ـُونَ = siz', 'Tekvîr 26', '81:26:0,1'],
+                    ['يُؤْمِنُونَ بِٱلْغَيْبِ', 'gayba iman ederler · يُـ…ـُونَ = onlar', 'Bakara 3', '2:3:1,2']
+                ] },
+                { k: 'sum', h: 'Akılda kalsın', items: [
+                    ['يَـ', 'o (erkek): يَذْهَبُ'],
+                    ['تَـ', 'o (kadın), sen: تَذْهَبُ'],
+                    ['أَ', 'ben: أَذْهَبُ'],
+                    ['نَـ', 'biz: نَذْهَبُ · نَعْبُدُ']
+                ] }
+            ],
+            q: [
+                { e: '🙋', p: '“Ben gidiyorum.”', o: ['أَذْهَبُ', 'يَذْهَبُ', 'نَذْهَبُ'], a: 0, x: 'أَ = ben.' },
+                { e: '🙌', p: 'نَذْهَبُ kim?', o: ['biz', 'ben', 'onlar'], a: 0, x: 'نَـ = biz.' },
+                { e: '👨', p: '“O gidiyor.” (erkek)', o: ['يَذْهَبُ', 'تَذْهَبُ', 'ذَهَبَ'], a: 0, x: 'يَـ = o (erkek).' },
+                { e: '👨‍👨‍👦', p: 'يَذْهَبُونَ ne demek?', o: ['onlar gidiyorlar', 'siz gidiyorsunuz', 'biz gidiyoruz'], a: 0, x: 'يَـ…ـُونَ = onlar.' },
+                { e: '⏳', p: 'Hangisi geçmiş zaman?', o: ['ذَهَبْتُ', 'أَذْهَبُ'], a: 0, x: 'Geçmiş zaman sonuna ek alır.' },
+                { e: '🤷', p: '“Bilmiyorum.”', o: ['لَا أَعْلَمُ', 'لَا يَعْلَمُ'], a: 0, x: 'لَا + أَعْلَمُ.' },
+                { e: '🏫', p: '“Nereye gidiyorsun?”', o: ['إِلَى أَيْنَ تَذْهَبُ؟', 'إِلَى أَيْنَ أَذْهَبُ؟'], a: 0, x: 'Sen: تَذْهَبُ.' },
+                { e: '🫵', p: 'تَعْلَمُونَ kim?', o: ['siz', 'onlar', 'biz'], a: 0, x: 'تَـ…ـُونَ = siz.' },
+                { e: '📖', p: 'إِيَّاكَ نَعْبُدُ (Fâtiha 5) · نَعْبُدُ ne demek?', o: ['kulluk ederiz', 'kulluk ettik', 'kulluk eder'], a: 0, x: 'نَـ = biz, muzâri: kulluk ederiz.' },
+                { e: '📖', p: 'إِنِّىٓ أَعْلَمُ (Bakara 30) · أَعْلَمُ kim?', o: ['ben', 'o', 'sen'], a: 0, x: 'أَ = ben: bilirim.' }
+            ]
+        }, {
+            /* v2.58: ٱقْرَأْ · Oku! */
+            id: 'h15', t: 'ٱقْرَأْ · Oku!', sub: 'Emir ve yasak (emir, nehiy)', d: 'اُكْتُبْ · اِذْهَبْ · قُلْ · لَا تَذْهَبْ · كُلُوا',
+            sec: [
+                { k: 'hero', ar: 'ٱقْرَأْ', ok: 'ikra’', tr: 'oku!', p: ['Kur’an’ın ilk inen kelimesi bir emirdir: ٱقْرَأْ (ikra’) = oku!', 'Emir, muzâriden yapılır: تَذْهَبُ (gidiyorsun) → baştaki تَـ düşer, sonu cezm olur, başa okunuş için ا gelir: اِذْهَبْ (izheb) = git!', 'Yasak için لَا + muzâri, sonu cezmli: لَا تَذْهَبْ (lâ tezheb) = gitme!'] },
+                { k: 'cards', pre: '', preOk: '', h: 'Emirler', n: 'Bir kişiye (erkek) emir.', items: [
+                    ['📖', 'ٱقْرَأْ', 'ikra’', 'oku!', '96:1:0', 'ٱقْرَأْ', '‘Alak 1'],
+                    ['🗣️', 'قُلْ', 'kul', 'de!, söyle!', '112:1:0', 'قُلْ', 'İhlâs 1'],
+                    ['🚶', 'اِذْهَبْ', 'izheb', 'git!', '20:24:0', 'ٱذْهَبْ', 'Tâhâ 24'],
+                    ['🙇', 'اُسْجُدْ', 'uscud', 'secde et!', '96:19:3', 'وَٱسْجُدْ', '‘Alak 19'],
+                    ['✍️', 'اُكْتُبْ', 'uktub', 'yaz!'],
+                    ['🪑', 'اِجْلِسْ', 'iclis', 'otur!'],
+                    ['🚪', 'اِفْتَحْ', 'iftah', 'aç!']
+                ] },
+                { k: 'cards', pre: '', preOk: '', h: 'Çoğul emir ve yasak', n: 'Birden çok kişiye emirde sona ـُوا gelir.', items: [
+                    ['🍽️', 'كُلُوا', 'kulû', 'yiyin!', '2:60:18', 'كُلُوا۟', 'Bakara 60'],
+                    ['🥤', 'اِشْرَبُوا', 'işrabû', 'için!', '2:60:19', 'وَٱشْرَبُوا۟', 'Bakara 60'],
+                    ['🤲', 'اُعْبُدُوا', 'u‘budû', 'kulluk edin!', '2:21:2', 'ٱعْبُدُوا۟', 'Bakara 21'],
+                    ['😟', 'لَا تَحْزَنْ', 'lâ tahzen', 'üzülme!', '9:40:19', 'تَحْزَنْ', 'Tevbe 40'],
+                    ['✋', 'لَا تَذْهَبْ', 'lâ tezheb', 'gitme!']
+                ] },
+                { k: 'rule', ic: 'fa-hand-point-right', h: 'Emir nasıl yapılır?', p: ['1. Muzâriyi al: تَكْتُبُ (yazıyorsun). 2. Baştaki تَـ’yi at: كْتُبُ. 3. Sonu cezm: كْتُبْ. 4. Başa okunsun diye ا: اُكْتُبْ.', 'Ortadaki hareke ötre ise baştaki elif ötreli okunur (اُكْتُبْ uktub), değilse esreli (اِذْهَبْ izheb, اِجْلِسْ iclis).', 'Bazı fiiller kısalır: تَقُولُ → قُلْ (kul) = de!', 'Yasak: لَا تَكْتُبْ = yazma! · لَا تَحْزَنْ = üzülme!'] },
+                { k: 'dlg', h: 'Sınıfta', p: 'Öğretmen emir verir, öğrenci yapar.', lines: [
+                    ['👩‍🏫', 'اِجْلِسْ يَا عَلِيُّ.', 'iclis yâ ‘aliyyu.', 'Otur, Ali.'],
+                    ['', 'نَعَمْ، يَا أُسْتَاذُ.', 'ne‘am, yâ ustâzu.', 'Peki, hocam.'],
+                    ['📖', 'اِفْتَحِ ٱلْكِتَابَ وَٱقْرَأْ.', 'iftahi’l-kitâbe ve’kra’.', 'Kitabı aç ve oku.'],
+                    ['', 'هَلْ أَكْتُبُ أَيْضًا؟', 'hel ektubu eydan?', 'Yazayım mı da?'],
+                    ['✋', 'لَا، لَا تَكْتُبْ، اِسْمَعْ فَقَطْ.', 'lâ, lâ tektub, isma‘ fakat.', 'Hayır, yazma, sadece dinle.']
+                ] },
+                { k: 'quran', h: 'Kur’an’da emir ve yasak', n: 'Yalnızca kalıbın geçtiği parçanın kelime karşılığı verilir.', items: [
+                    ['ٱقْرَأْ بِٱسْمِ رَبِّكَ', 'Rabbinin adıyla oku · ٱقْرَأْ = oku!', '‘Alak 1', '96:1:0,1,2'],
+                    ['قُلْ هُوَ ٱللَّهُ أَحَدٌ', 'de ki: O Allah birdir · قُلْ = de!', 'İhlâs 1', '112:1:0,1,2,3'],
+                    ['كُلُوا۟ وَٱشْرَبُوا۟', 'yiyin ve için · çoğul emir ـُوا', 'Bakara 60', '2:60:18,19'],
+                    ['لَا تَحْزَنْ إِنَّ ٱللَّهَ مَعَنَا', 'üzülme, Allah bizimle · لَا تَحْزَنْ = üzülme', 'Tevbe 40', '9:40:18,19,20,21,22']
+                ] },
+                { k: 'sum', h: 'Akılda kalsın', items: [
+                    ['اِذْهَبْ', 'git! · muzâriden: تَذْهَبُ'],
+                    ['قُلْ', 'de! · kısalmış emir'],
+                    ['ـُوا', 'çoğul emir: كُلُوا, اُعْبُدُوا'],
+                    ['لَا تَفْعَلْ', 'yasak: لَا + cezmli muzâri']
+                ] }
+            ],
+            q: [
+                { e: '📖', p: 'ٱقْرَأْ ne demek?', o: ['oku!', 'okudu', 'okuyor'], a: 0, x: 'İlk inen emir: oku!' },
+                { e: '🚶', p: '“Git!”', o: ['اِذْهَبْ', 'ذَهَبَ', 'يَذْهَبُ'], a: 0, x: 'تَذْهَبُ → اِذْهَبْ.' },
+                { e: '✋', p: '“Gitme!”', o: ['لَا تَذْهَبْ', 'مَا ذَهَبَ', 'لَا يَذْهَبُ'], a: 0, x: 'Yasak: لَا + cezmli muzâri.' },
+                { e: '✍️', p: 'اُكْتُبْ nasıl okunur?', o: ['uktub', 'iktub', 'aktub'], a: 0, x: 'Ortası ötre → baştaki elif ötreli.' },
+                { e: '🍽️', p: 'كُلُوا kime söylenir?', o: ['birden çok kişiye', 'bir kişiye'], a: 0, x: 'ـُوا çoğul emir.' },
+                { e: '🗣️', p: 'قُلْ hangi fiilden?', o: ['قَالَ (dedi)', 'قَرَأَ (okudu)'], a: 0, x: 'تَقُولُ → قُلْ.' },
+                { e: '🪑', p: '“Otur!”', o: ['اِجْلِسْ', 'جَلَسَ', 'يَجْلِسُ'], a: 0, x: 'تَجْلِسُ → اِجْلِسْ.' },
+                { e: '😟', p: 'لَا تَحْزَنْ ne demek?', o: ['üzülme!', 'üzüldü', 'üzülüyor'], a: 0, x: 'Yasak: üzülme.' },
+                { e: '📖', p: 'كُلُوا۟ وَٱشْرَبُوا۟ (Bakara 60) · ne demek?', o: ['yiyin ve için', 'yediler ve içtiler', 'yemeyin, içmeyin'], a: 0, x: 'İki çoğul emir.' },
+                { e: '📖', p: 'قُلْ هُوَ ٱللَّهُ أَحَدٌ · قُلْ ne?', o: ['de!', 'dedi', 'diyor'], a: 0, x: 'قُلْ = de (emir).' }
+            ]
+        }, {
+            /* v2.58: وَاحِدٌ · Sayılar 1–10 */
+            id: 'h16', t: 'وَاحِدٌ · Sayılar 1–10', sub: 'Bir, iki, üç … on', d: 'وَاحِدٌ · اِثْنَانِ · ثَلَاثَةٌ … عَشَرَةٌ · كَمْ؟',
+            sec: [
+                { k: 'hero', ar: 'وَاحِدٌ', ok: 'vâhidun', tr: 'bir', p: ['Arap rakamları: ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ١٠. Sayılar soldan sağa yazılır, metin sağdan sola.', 'كَمْ (kem) = kaç? Ardından gelen isim tekil ve üstünlü olur: كَمْ كِتَابًا؟ = Kaç kitap?', '3’ten 10’a kadar sayılar sayılan şeyin cinsiyetinin tersini alır: ثَلَاثَةُ رِجَالٍ (üç adam) ama ثَلَاثُ بَنَاتٍ (üç kız). Şimdilik ezbere sayman yeterli.'] },
+                { k: 'cards', pre: '', preOk: '', h: 'Bir’den beşe', n: 'Hoparlöre basınca sayı ayetten okunur (ayetteki hâli farklı ek alabilir).', items: [
+                    ['1️⃣', 'وَاحِدٌ', 'vâhidun', 'bir · ١', '2:163:2', 'وَٰحِدٌۭ', 'Bakara 163'],
+                    ['2️⃣', 'اِثْنَانِ', 'isnâni', 'iki · ٢', '9:40:10', 'ٱثْنَيْنِ', 'Tevbe 40 · ٱثْنَيْنِ'],
+                    ['3️⃣', 'ثَلَاثَةٌ', 'selâsetun', 'üç · ٣', '2:196:48', 'ثَلَٰثَةِ', 'Bakara 196'],
+                    ['4️⃣', 'أَرْبَعَةٌ', 'erba‘atun', 'dört · ٤', '9:36:16', 'أَرْبَعَةٌ', 'Tevbe 36'],
+                    ['5️⃣', 'خَمْسَةٌ', 'hamsetun', 'beş · ٥', '18:22:5', 'خَمْسَةٌۭ', 'Kehf 22']
+                ] },
+                { k: 'cards', pre: '', preOk: '', h: 'Altı’dan on’a', n: 'Hoparlöre basınca sayı ayetten okunur.', items: [
+                    ['6️⃣', 'سِتَّةٌ', 'sittetun', 'altı · ٦', '7:54:8', 'سِتَّةِ', 'A‘râf 54'],
+                    ['7️⃣', 'سَبْعَةٌ', 'seb‘atun', 'yedi · ٧', '2:29:13', 'سَبْعَ', 'Bakara 29 · سَبْعَ'],
+                    ['8️⃣', 'ثَمَانِيَةٌ', 'semâniyetun', 'sekiz · ٨', '69:17:8', 'ثَمَٰنِيَةٌۭ', 'Hâkka 17'],
+                    ['9️⃣', 'تِسْعَةٌ', 'tis‘atun', 'dokuz · ٩', '74:30:1', 'تِسْعَةَ', 'Müddessir 30'],
+                    ['🔟', 'عَشَرَةٌ', '‘aşeratun', 'on · ١٠', '2:196:56', 'عَشَرَةٌۭ', 'Bakara 196']
+                ] },
+                { k: 'rule', ic: 'fa-hashtag', h: 'Sayarken', p: ['Saymak için: وَاحِدٌ، اِثْنَانِ، ثَلَاثَةٌ، أَرْبَعَةٌ، خَمْسَةٌ، سِتَّةٌ، سَبْعَةٌ، ثَمَانِيَةٌ، تِسْعَةٌ، عَشَرَةٌ.', '1 ve 2 isimden sonra gelir, sıfat gibi: كِتَابٌ وَاحِدٌ = bir kitap · كِتَابَانِ اِثْنَانِ = iki kitap.', '3–10 isimden önce gelir, isim çoğul ve esreli olur: ثَلَاثَةُ كُتُبٍ = üç kitap.', 'كَمْ = kaç? → كَمْ طَالِبًا فِي ٱلْفَصْلِ؟ = Sınıfta kaç öğrenci var?'] },
+                { k: 'dlg', h: 'Kaç tane? · كَمْ؟', p: 'كَمْ ile sor, sayıyla cevap ver.', lines: [
+                    ['📚', 'كَمْ كِتَابًا عِنْدَكَ؟', 'kem kitâben ‘indeke?', 'Kaç kitabın var?'],
+                    ['', 'عِنْدِي خَمْسَةُ كُتُبٍ.', '‘indî hamsetu kutubin.', 'Beş kitabım var.'],
+                    ['🧑‍🎓', 'كَمْ طَالِبًا فِي ٱلْفَصْلِ؟', 'kem tâliben fi’l-fasli?', 'Sınıfta kaç öğrenci var?'],
+                    ['', 'فِي ٱلْفَصْلِ عَشَرَةُ طُلَّابٍ.', 'fi’l-fasli ‘aşeratu tullâbin.', 'Sınıfta on öğrenci var.'],
+                    ['🗓️', 'كَمْ يَوْمًا فِي ٱلْأُسْبُوعِ؟', 'kem yevmen fi’l-usbû‘i?', 'Haftada kaç gün var?'],
+                    ['', 'سَبْعَةُ أَيَّامٍ.', 'seb‘atu eyyâmin.', 'Yedi gün.']
+                ] },
+                { k: 'quran', h: 'Kur’an’da sayılar', n: 'Yalnızca kalıbın geçtiği parçanın kelime karşılığı verilir.', items: [
+                    ['إِلَٰهٌۭ وَٰحِدٌۭ', 'bir ilah · وَاحِدٌ isimden sonra', 'Bakara 163', '2:163:1,2'],
+                    ['ثَلَٰثَةِ أَيَّامٍۢ', 'üç gün · ثَلَاثَةُ isimden önce', 'Bakara 196', '2:196:48,49'],
+                    ['فِى سِتَّةِ أَيَّامٍۢ', 'altı günde · سِتَّةِ', 'A‘râf 54', '7:54:7,8,9'],
+                    ['تِسْعَةَ عَشَرَ', 'on dokuz · تِسْعَةَ عَشَرَ', 'Müddessir 30', '74:30:1,2']
+                ] },
+                { k: 'sum', h: 'Akılda kalsın', items: [
+                    ['وَاحِدٌ · اِثْنَانِ', 'bir · iki (isimden sonra)'],
+                    ['ثَلَاثَةٌ … عَشَرَةٌ', 'üç … on (isimden önce)'],
+                    ['كَمْ', 'kaç? · ardından tekil, üstünlü isim'],
+                    ['١ ٢ ٣', 'Arap rakamları']
+                ] }
+            ],
+            q: [
+                { e: '3️⃣', p: 'ثَلَاثَةٌ kaç?', o: ['üç', 'sekiz', 'on'], a: 0, x: 'ثَلَاثَةٌ = 3.' },
+                { e: '7️⃣', p: '“Yedi”', o: ['سَبْعَةٌ', 'تِسْعَةٌ', 'سِتَّةٌ'], a: 0, x: 'سَبْعَةٌ = 7.' },
+                { e: '🔢', p: '٥ hangi sayı?', o: ['5', '4', '6'], a: 0, x: '٥ = 5.' },
+                { e: '❓', p: 'كَمْ ne demek?', o: ['kaç?', 'nerede?', 'ne zaman?'], a: 0, x: 'كَمْ = kaç.' },
+                { e: '📚', p: '“Bir kitap”', o: ['كِتَابٌ وَاحِدٌ', 'وَاحِدٌ كِتَابٌ'], a: 0, x: '1 isimden sonra gelir.' },
+                { e: '📚', p: '“Üç kitap”', o: ['ثَلَاثَةُ كُتُبٍ', 'كُتُبٌ ثَلَاثَةٌ'], a: 0, x: '3–10 isimden önce, isim çoğul.' },
+                { e: '🔟', p: 'عَشَرَةٌ kaç?', o: ['on', 'iki', 'dokuz'], a: 0, x: 'عَشَرَةٌ = 10.' },
+                { e: '🧑‍🎓', p: '“Kaç öğrenci?”', o: ['كَمْ طَالِبًا؟', 'كَمْ طُلَّابٌ؟'], a: 0, x: 'كَمْ’den sonra tekil, üstünlü.' },
+                { e: '📖', p: 'إِلَٰهٌ وَٰحِدٌ (Bakara 163) · ne demek?', o: ['bir ilah', 'iki ilah', 'ilahlar'], a: 0, x: 'وَاحِدٌ = bir.' },
+                { e: '📖', p: 'ثَلَٰثَةِ أَيَّامٍ (Bakara 196) · kaç gün?', o: ['üç', 'yedi', 'on'], a: 0, x: 'ثَلَاثَةُ = üç.' }
+            ]
+        }, {
+            /* v2.58: كِتَابَانِ · İki kitap */
+            id: 'h17', t: 'كِتَابَانِ · İki kitap', sub: 'İkil (müsennâ) · ـَانِ / ـَيْنِ', d: 'ـَانِ · ـَيْنِ · هَذَانِ · هَاتَانِ',
+            sec: [
+                { k: 'hero', ar: 'ـَانِ', ok: '-âni', tr: 'iki tane', p: ['Arapçada “iki tane” için ayrı bir hâl vardır: ikil (müsennâ). İsmin sonuna ـَانِ (-âni) eklenir.', 'كِتَابٌ → كِتَابَانِ (iki kitap). Dişillerde ة, ت olur: سَيَّارَةٌ → سَيَّارَتَانِ (iki araba).', 'Harf-i cerden sonra ve nesne olunca ـَيْنِ (-eyni) olur: فِي ٱلْبَيْتَيْنِ = iki evde.'] },
+                { k: 'cards', pre: '', preOk: '', h: 'İkiler', n: 'Hoparlöre basınca ayetteki ikil okunur.', items: [
+                    ['📚', 'كِتَابَانِ', 'kitâbâni', 'iki kitap (كِتَابٌ)'],
+                    ['👨‍👨', 'رَجُلَانِ', 'raculâni', 'iki adam (رَجُلٌ)', '5:23:1', 'رَجُلَانِ', 'Mâide 23'],
+                    ['🌳', 'جَنَّتَانِ', 'cennetâni', 'iki bahçe (جَنَّةٌ)', '55:46:4', 'جَنَّتَانِ', 'Rahmân 46'],
+                    ['💧', 'عَيْنَانِ', '‘aynâni', 'iki pınar, iki göz (عَيْنٌ)', '55:50:1', 'عَيْنَانِ', 'Rahmân 50'],
+                    ['🌊', 'ٱلْبَحْرَيْنِ', 'el-bahreyni', 'iki deniz (بَحْرٌ) · ـَيْنِ hâli', '55:19:1', 'ٱلْبَحْرَيْنِ', 'Rahmân 19'],
+                    ['🚗', 'سَيَّارَتَانِ', 'seyyâratâni', 'iki araba (سَيَّارَةٌ)']
+                ] },
+                { k: 'cards', pre: '', preOk: '', h: 'Bu ikisi', n: 'İki şey için “bu”: erkek هَذَانِ, dişi هَاتَانِ.', items: [
+                    ['👦👦', 'هَذَانِ', 'hâzâni', 'bu ikisi (erkek)', '22:19:0', 'هَٰذَانِ', 'Hac 19'],
+                    ['👧👧', 'هَاتَانِ', 'hâtâni', 'bu ikisi (dişi)'],
+                    ['🧑‍🎓', 'طَالِبَانِ', 'tâlibâni', 'iki öğrenci'],
+                    ['👩‍🎓', 'طَالِبَتَانِ', 'tâlibetâni', 'iki kız öğrenci']
+                ] },
+                { k: 'rule', ic: 'fa-equals', h: 'İkil kuralı', p: ['Erkek: ـَانِ → وَلَدَانِ (iki çocuk). Dişi: ة → ـَتَانِ → بِنْتَانِ, سَيَّارَتَانِ.', 'Harf-i cerden sonra ve nesne iken: ـَيْنِ / ـَتَيْنِ → مَعَ ٱلْوَلَدَيْنِ = iki çocukla.', 'Tamlamada sondaki نِ düşer: كِتَابَا مُحَمَّدٍ = Muhammed’in iki kitabı · يَدَاهُ = onun iki eli.', 'هَذَانِ وَلَدَانِ = Bu ikisi çocuk · هَاتَانِ بِنْتَانِ = Bu ikisi kız.'] },
+                { k: 'dlg', h: 'Kaç tane? · İki!', p: 'İkil ile cevap.', lines: [
+                    ['📚', 'كَمْ كِتَابًا عِنْدَكَ؟', 'kem kitâben ‘indeke?', 'Kaç kitabın var?'],
+                    ['', 'عِنْدِي كِتَابَانِ.', '‘indî kitâbâni.', 'İki kitabım var.'],
+                    ['👦👦', 'مَنْ هَذَانِ؟', 'men hâzâni?', 'Bu ikisi kim?'],
+                    ['', 'هَذَانِ طَالِبَانِ جَدِيدَانِ.', 'hâzâni tâlibâni cedîdâni.', 'Bu ikisi yeni öğrenci.'],
+                    ['👧👧', 'وَمَنْ هَاتَانِ؟', 've men hâtâni?', 'Ya bu ikisi kim?'],
+                    ['', 'هَاتَانِ أُخْتَايَ.', 'hâtâni uhtâye.', 'Bu ikisi kız kardeşlerim.']
+                ] },
+                { k: 'quran', h: 'Kur’an’da ikil', n: 'Yalnızca kalıbın geçtiği parçanın kelime karşılığı verilir.', items: [
+                    ['قَالَ رَجُلَانِ', 'iki adam dedi · رَجُلَانِ', 'Mâide 23', '5:23:0,1'],
+                    ['جَنَّتَانِ', 'iki bahçe · جَنَّتَانِ', 'Rahmân 46', '55:46:4'],
+                    ['فِيهِمَا عَيْنَانِ تَجْرِيَانِ', 'ikisinde akan iki pınar · fiil de ikil: تَجْرِيَانِ', 'Rahmân 50', '55:50:0,1,2'],
+                    ['مَرَجَ ٱلْبَحْرَيْنِ', 'iki denizi saldı · ـَيْنِ hâli', 'Rahmân 19', '55:19:0,1'],
+                    ['هَٰذَانِ خَصْمَانِ', 'bu ikisi iki hasımdır · هَذَانِ', 'Hac 19', '22:19:0,1']
+                ] },
+                { k: 'sum', h: 'Akılda kalsın', items: [
+                    ['ـَانِ', 'İkil: كِتَابَانِ, رَجُلَانِ'],
+                    ['ـَتَانِ', 'Dişil ikil: سَيَّارَتَانِ'],
+                    ['ـَيْنِ', 'Cer ve nesne hâli: فِي ٱلْبَيْتَيْنِ'],
+                    ['هَذَانِ · هَاتَانِ', 'bu ikisi (erkek · dişi)']
+                ] }
+            ],
+            q: [
+                { e: '📚', p: '“İki kitap”', o: ['كِتَابَانِ', 'كُتُبٌ', 'كِتَابٌ'], a: 0, x: 'İkil: ـَانِ.' },
+                { e: '🚗', p: 'سَيَّارَةٌ’nin ikili?', o: ['سَيَّارَتَانِ', 'سَيَّارَاتٌ', 'سَيَّارَانِ'], a: 0, x: 'ة → ت + ـَانِ.' },
+                { e: '👨‍👨', p: 'رَجُلَانِ ne demek?', o: ['iki adam', 'adamlar', 'bir adam'], a: 0, x: 'ـَانِ = iki tane.' },
+                { e: '🏠', p: '“İki evde”', o: ['فِي ٱلْبَيْتَيْنِ', 'فِي ٱلْبَيْتَانِ'], a: 0, x: 'Harf-i cerden sonra ـَيْنِ.' },
+                { e: '👦👦', p: '“Bu ikisi” (erkek)', o: ['هَذَانِ', 'هَاتَانِ', 'هَؤُلَاءِ'], a: 0, x: 'Erkek ikil: هَذَانِ.' },
+                { e: '👧👧', p: '“Bu ikisi” (kız)', o: ['هَاتَانِ', 'هَذَانِ'], a: 0, x: 'Dişi ikil: هَاتَانِ.' },
+                { e: '🤲', p: 'يَدَاهُ ne demek?', o: ['onun iki eli', 'onun eli', 'elleri (çok)'], a: 0, x: 'يَدَانِ + هُ → نِ düşer.' },
+                { e: '👩‍🎓', p: '“İki kız öğrenci”', o: ['طَالِبَتَانِ', 'طَالِبَاتٌ'], a: 0, x: 'İki tane: ـَتَانِ; ـَاتٌ çoğuldur.' },
+                { e: '📖', p: 'جَنَّتَانِ (Rahmân 46) · kaç bahçe?', o: ['iki', 'bir', 'çok'], a: 0, x: 'ـَانِ = iki.' },
+                { e: '📖', p: 'مَرَجَ ٱلْبَحْرَيْنِ · ٱلْبَحْرَيْنِ ne?', o: ['iki deniz', 'denizler', 'bir deniz'], a: 0, x: 'ـَيْنِ ikil (nesne hâli).' }
+            ]
+        }, {
+            /* v2.58: كِتَابُنَا · Kitabımız */
+            id: 'h18', t: 'كِتَابُنَا · Kitabımız', sub: 'Çoğul iyelik ekleri · ـنَا · ـكُمْ · ـهُمْ', d: 'ـنَا biz · ـكُمْ siz · ـهُمْ onlar · ـهُنَّ · ـكُنَّ',
+            sec: [
+                { k: 'hero', ar: 'رَبُّنَا', ok: 'rabbunâ', tr: 'Rabbimiz', p: ['4. derste tekil ekleri gördün: كِتَابِي (benim kitabım), كِتَابُكَ (senin), كِتَابُهُ (onun).', 'Çoğul ekler: ـنَا (-nâ) bizim · ـكُمْ (-kum) sizin · ـهُمْ (-hum) onların. Kadınlar için ـكُنَّ, ـهُنَّ.', 'Dualarda en sık duyduğun kelime: رَبَّنَا (rabbenâ) = “Ey Rabbimiz”.'] },
+                { k: 'cards', pre: '', preOk: '', h: 'Bizim, sizin, onların', n: 'كِتَابٌ (kitap) ile.', items: [
+                    ['🙌', 'كِتَابُنَا', 'kitâbunâ', 'bizim kitabımız'],
+                    ['🫵', 'كِتَابُكُمْ', 'kitâbukum', 'sizin kitabınız'],
+                    ['👨‍👨‍👦', 'كِتَابُهُمْ', 'kitâbuhum', 'onların kitabı'],
+                    ['👭', 'كِتَابُهُنَّ', 'kitâbuhunne', 'onların (kadınların) kitabı'],
+                    ['👩‍👩‍👧', 'كِتَابُكُنَّ', 'kitâbukunne', 'sizin (kadınlar) kitabınız']
+                ] },
+                { k: 'cards', pre: '', preOk: '', h: 'Kur’an’dan', n: 'Hoparlöre basınca kelime ayetten okunur.', items: [
+                    ['🤲', 'رَبَّنَا', 'rabbenâ', 'Rabbimiz', '2:201:3', 'رَبَّنَآ', 'Bakara 201'],
+                    ['🫵', 'رَبَّكُمُ', 'rabbekum', 'Rabbinizi', '2:21:3', 'رَبَّكُمُ', 'Bakara 21'],
+                    ['❤️', 'قُلُوبِهِمْ', 'kulûbihim', 'onların kalpleri', '2:7:3', 'قُلُوبِهِمْ', 'Bakara 7'],
+                    ['🕋', 'دِينُكُمْ', 'dînukum', 'sizin dininiz', '109:6:1', 'دِينُكُمْ', 'Kâfirûn 6'],
+                    ['📋', 'أَعْمَالُنَا', 'a‘mâlunâ', 'bizim amellerimiz', '2:139:8', 'أَعْمَٰلُنَا', 'Bakara 139']
+                ] },
+                { k: 'rule', ic: 'fa-user-group', h: 'Ekler tablosu', p: ['Tekil: ـِي benim · ـكَ senin · ـكِ senin (kadın) · ـهُ onun · ـهَا onun (kadın).', 'Çoğul: ـنَا bizim · ـكُمْ sizin · ـكُنَّ sizin (kadın) · ـهُمْ onların · ـهُنَّ onların (kadın).', 'Ek alan isim ٱلْ almaz: كِتَابُنَا (ٱلْكِتَابُنَا olmaz).', 'ـهُمْ öncesi esre ise ـهِمْ okunur: قُلُوبِهِمْ, عَلَيْهِمْ.'] },
+                { k: 'dlg', h: 'Kimin? · لِمَنْ؟', p: 'لِمَنْ (limen) = kimin? Cevap iyelik ekiyle.', lines: [
+                    ['🚗', 'لِمَنْ هَذِهِ ٱلسَّيَّارَةُ؟', 'limen hâzihi’s-seyyâratu?', 'Bu araba kimin?'],
+                    ['', 'هَذِهِ سَيَّارَتُنَا.', 'hâzihî seyyâratunâ.', 'Bu bizim arabamız.'],
+                    ['🏠', 'أَيْنَ بَيْتُكُمْ؟', 'eyne beytukum?', 'Eviniz nerede?'],
+                    ['', 'بَيْتُنَا قَرِيبٌ مِنَ ٱلْمَسْجِدِ.', 'beytunâ karîbun mine’l-mescidi.', 'Evimiz mescide yakın.'],
+                    ['🧑‍🏫', 'مَنْ مُدَرِّسُهُمْ؟', 'men muderrisuhum?', 'Onların öğretmeni kim?'],
+                    ['', 'مُدَرِّسُهُمْ أَحْمَدُ.', 'muderrisuhum ahmedu.', 'Öğretmenleri Ahmed.']
+                ] },
+                { k: 'quran', h: 'Kur’an’da çoğul iyelik', n: 'Yalnızca kalıbın geçtiği parçanın kelime karşılığı verilir.', items: [
+                    ['رَبَّنَآ ءَاتِنَا', 'Rabbimiz, bize ver · ـنَا = bizim, bize', 'Bakara 201', '2:201:3,4'],
+                    ['ٱعْبُدُوا۟ رَبَّكُمُ', 'Rabbinize kulluk edin · ـكُمْ = sizin', 'Bakara 21', '2:21:2,3'],
+                    ['عَلَىٰ قُلُوبِهِمْ', 'kalplerinin üzerine · ـهِمْ = onların', 'Bakara 7', '2:7:2,3'],
+                    ['لَكُمْ دِينُكُمْ وَلِىَ دِينِ', 'sizin dininiz size, benim dinim bana · ـكُمْ ve ـِي', 'Kâfirûn 6', '109:6:0,1,2,3']
+                ] },
+                { k: 'sum', h: 'Akılda kalsın', items: [
+                    ['ـنَا', 'bizim: رَبُّنَا'],
+                    ['ـكُمْ', 'sizin: دِينُكُمْ'],
+                    ['ـهُمْ / ـهِمْ', 'onların: قُلُوبُهُمْ'],
+                    ['لِمَنْ؟', 'kimin?']
+                ] }
+            ],
+            q: [
+                { e: '🙌', p: '“Bizim kitabımız”', o: ['كِتَابُنَا', 'كِتَابُكُمْ', 'كِتَابُهُمْ'], a: 0, x: 'ـنَا = bizim.' },
+                { e: '🫵', p: 'بَيْتُكُمْ ne demek?', o: ['sizin eviniz', 'bizim evimiz', 'onların evi'], a: 0, x: 'ـكُمْ = sizin.' },
+                { e: '👨‍👨‍👦', p: '“Onların öğretmeni”', o: ['مُدَرِّسُهُمْ', 'مُدَرِّسُنَا', 'مُدَرِّسُهُ'], a: 0, x: 'ـهُمْ = onların.' },
+                { e: '🤲', p: 'رَبَّنَا ne demek?', o: ['Rabbimiz', 'Rabbin', 'Rabbiniz'], a: 0, x: 'ـنَا = bizim.' },
+                { e: '❓', p: 'لِمَنْ ne demek?', o: ['kimin?', 'kim?', 'nerede?'], a: 0, x: 'لِـ + مَنْ = kimin.' },
+                { e: '🚫', p: 'Hangisi yanlış?', o: ['ٱلْكِتَابُنَا', 'كِتَابُنَا'], a: 0, x: 'Ek alan isim ٱلْ almaz.' },
+                { e: '❤️', p: 'قُلُوبِهِمْ’de ـهِمْ neden esreli?', o: ['öncesi esre olduğu için', 'çoğul olduğu için'], a: 0, x: 'Esreden sonra ـهُمْ → ـهِمْ.' },
+                { e: '👭', p: '“Onların (kadınlar) kitabı”', o: ['كِتَابُهُنَّ', 'كِتَابُهُمْ'], a: 0, x: 'Kadınlar için ـهُنَّ.' },
+                { e: '📖', p: 'لَكُمْ دِينُكُمْ (Kâfirûn 6) · دِينُكُمْ ne?', o: ['sizin dininiz', 'bizim dinimiz', 'onların dini'], a: 0, x: 'ـكُمْ = sizin.' },
+                { e: '📖', p: 'ٱعْبُدُوا۟ رَبَّكُمُ (Bakara 21) · رَبَّكُمُ ne?', o: ['Rabbinizi', 'Rabbimizi', 'Rabbini'], a: 0, x: 'ـكُمْ = sizin.' }
+            ]
+        }, {
+            /* v2.58: كَانَ · İdi, vardı */
+            id: 'h19', t: 'كَانَ · İdi, vardı', sub: 'كَانَ ve çekimi · geçmişte durum', d: 'كَانَ · كُنْتُ · كَانُوا · كَانَ + muzâri',
+            sec: [
+                { k: 'hero', ar: 'كَانَ', ok: 'kâne', tr: 'idi, oldu', p: ['كَانَ (kâne) = “idi, oldu”. İsim cümlesini geçmişe taşır: ٱلْجَوُّ بَارِدٌ (hava soğuk) → كَانَ ٱلْجَوُّ بَارِدًا (hava soğuktu).', 'كَانَ’den sonra gelen haber üstünlü olur: بَارِدٌ → بَارِدًا.', 'Çekimi geçmiş zaman gibidir ama ortası kısalır: كُنْتُ (kuntu) ben idim · كُنَّا (kunnâ) biz idik.'] },
+                { k: 'cards', pre: '', preOk: '', h: 'كَانَ’in çekimi', n: 'Hoparlöre basınca kelime ayetten okunur.', items: [
+                    ['👨', 'كَانَ', 'kâne', 'o idi', '110:3:5', 'كَانَ', 'Nasr 3'],
+                    ['👩', 'كَانَتْ', 'kânet', 'o (kadın) idi'],
+                    ['🙋', 'كُنْتُ', 'kuntu', 'ben idim', '78:40:13', 'كُنتُ', 'Nebe’ 40'],
+                    ['👉', 'كُنْتَ', 'kunte', 'sen idin'],
+                    ['🙌', 'كُنَّا', 'kunnâ', 'biz idik', '67:10:2', 'كُنَّا', 'Mülk 10'],
+                    ['🫵', 'كُنْتُمْ', 'kuntum', 'siz idiniz', '3:110:0', 'كُنتُمْ', 'Âl-i İmrân 110'],
+                    ['👨‍👨‍👦', 'كَانُوا', 'kânû', 'onlar idiler', '2:102:72', 'كَانُوا۟', 'Bakara 102']
+                ] },
+                { k: 'rule', ic: 'fa-clock-rotate-left', h: 'كَانَ cümlesi', p: ['İsim cümlesi: ٱلطَّالِبُ مُجْتَهِدٌ = Öğrenci çalışkan.', 'كَانَ ile: كَانَ ٱلطَّالِبُ مُجْتَهِدًا = Öğrenci çalışkandı. (Haber üstünlü: ـًا)', 'كَانَ + muzâri = “-erdi, -iyordu”: كَانَ يَذْهَبُ = gidiyordu, giderdi.', 'Kur’an’da Allah’ın sıfatlarıyla كَانَ “her zaman öyledir” anlamı taşır: إِنَّهُ كَانَ تَوَّابًا.'] },
+                { k: 'dlg', h: 'Dün neredeydin? · أَيْنَ كُنْتَ أَمْسِ؟', p: 'Geçmişte durumu sorma.', lines: [
+                    ['🗓️', 'أَيْنَ كُنْتَ أَمْسِ؟', 'eyne kunte emsi?', 'Dün neredeydin?'],
+                    ['', 'كُنْتُ فِي ٱلْبَيْتِ.', 'kuntu fi’l-beyti.', 'Evdeydim.'],
+                    ['🤒', 'لِمَاذَا؟ أَكُنْتَ مَرِيضًا؟', 'limâzâ? e-kunte marîdan?', 'Neden? Hasta mıydın?'],
+                    ['', 'نَعَمْ، كُنْتُ مَرِيضًا.', 'ne‘am, kuntu marîdan.', 'Evet, hastaydım.'],
+                    ['🌧️', 'كَيْفَ كَانَ ٱلْجَوُّ؟', 'keyfe kâne’l-cevvu?', 'Hava nasıldı?'],
+                    ['', 'كَانَ ٱلْجَوُّ بَارِدًا.', 'kâne’l-cevvu bâriden.', 'Hava soğuktu.']
+                ] },
+                { k: 'quran', h: 'Kur’an’da كَانَ', n: 'Yalnızca kalıbın geçtiği parçanın kelime karşılığı verilir.', items: [
+                    ['إِنَّهُۥ كَانَ تَوَّابًۢا', 'şüphesiz O tövbeleri çok kabul edendir · haber üstünlü: تَوَّابًا', 'Nasr 3', '110:3:4,5,6'],
+                    ['يَٰلَيْتَنِى كُنتُ تُرَٰبًۢا', 'keşke toprak olsaydım · كُنْتُ = ben idim', 'Nebe’ 40', '78:40:12,13,14'],
+                    ['لَوْ كَانُوا۟ يَعْلَمُونَ', 'keşke bilselerdi · كَانُوا + muzâri', 'Bakara 102', '2:102:71,72,73'],
+                    ['لَوْ كُنَّا نَسْمَعُ', 'eğer işitseydik · كُنَّا = biz idik', 'Mülk 10', '67:10:1,2,3']
+                ] },
+                { k: 'sum', h: 'Akılda kalsın', items: [
+                    ['كَانَ', 'idi, oldu · haber üstünlü'],
+                    ['كُنْتُ · كُنَّا', 'ben idim · biz idik'],
+                    ['كَانُوا', 'onlar idiler'],
+                    ['كَانَ يَفْعَلُ', 'yapıyordu, yapardı']
+                ] }
+            ],
+            q: [
+                { e: '👨', p: 'كَانَ ne demek?', o: ['idi, oldu', 'var', 'gitti'], a: 0, x: 'كَانَ = idi.' },
+                { e: '🙋', p: '“Ben idim.”', o: ['كُنْتُ', 'كَانَ', 'كُنَّا'], a: 0, x: 'كُنْتُ = ben idim.' },
+                { e: '🙌', p: 'كُنَّا kim?', o: ['biz', 'onlar', 'siz'], a: 0, x: 'كُنَّا = biz idik.' },
+                { e: '🌧️', p: '“Hava soğuktu.”', o: ['كَانَ ٱلْجَوُّ بَارِدًا', 'كَانَ ٱلْجَوُّ بَارِدٌ'], a: 0, x: 'كَانَ’in haberi üstünlü: ـًا.' },
+                { e: '🗓️', p: '“Dün neredeydin?”', o: ['أَيْنَ كُنْتَ أَمْسِ؟', 'أَيْنَ كَانَ أَمْسِ؟'], a: 0, x: 'Sen: كُنْتَ.' },
+                { e: '🚶', p: 'كَانَ يَذْهَبُ ne demek?', o: ['gidiyordu', 'gitti', 'gidecek'], a: 0, x: 'كَانَ + muzâri = -iyordu.' },
+                { e: '🤒', p: '“Hastaydım.”', o: ['كُنْتُ مَرِيضًا', 'كُنْتُ مَرِيضٌ'], a: 0, x: 'Haber üstünlü.' },
+                { e: '👨‍👨‍👦', p: 'كَانُوا kim?', o: ['onlar', 'biz', 'sen'], a: 0, x: 'كَانُوا = onlar idiler.' },
+                { e: '📖', p: 'يَٰلَيْتَنِى كُنتُ تُرَٰبًا (Nebe’ 40) · كُنتُ kim?', o: ['ben', 'sen', 'o'], a: 0, x: 'كُنْتُ = ben idim.' },
+                { e: '📖', p: 'إِنَّهُۥ كَانَ تَوَّابًۢا · تَوَّابًا neden üstünlü?', o: ['كَانَ’in haberi olduğu için', 'çoğul olduğu için'], a: 0, x: 'كَانَ haberini üstünlü yapar.' }
+            ]
+        }, {
+            /* v2.58: كَيْفَ · Soru kelimeleri */
+            id: 'h20', t: 'كَيْفَ · Soru kelimeleri', sub: 'Nasıl, ne zaman, neden, kaç, ne?', d: 'أَيْنَ · مَتَى · كَيْفَ · لِمَاذَا · كَمْ · مَاذَا · هَلْ',
+            sec: [
+                { k: 'hero', ar: 'كَيْفَ', ok: 'keyfe', tr: 'nasıl?', p: ['Şimdiye kadar مَا (ne), مَنْ (kim), أَيْنَ (nerede), كَمْ (kaç) ve أَ (mı?) sorularını gördün.', 'Bu derste hepsini bir araya getiriyoruz ve yenilerini ekliyoruz: مَتَى (metâ) ne zaman, كَيْفَ (keyfe) nasıl, لِمَاذَا (limâzâ) neden, مَاذَا (mâzâ) ne (fiille), هَلْ (hel) mı?', 'En sık kullanılan selam sorusu: كَيْفَ حَالُكَ؟ = Nasılsın? Cevabı: بِخَيْرٍ، ٱلْحَمْدُ لِلَّهِ = İyiyim, elhamdülillah.'] },
+                { k: 'cards', pre: '', preOk: '', h: 'Soru kelimeleri', n: 'Hoparlöre basınca kelime ayetten okunur.', items: [
+                    ['🤔', 'كَيْفَ', 'keyfe', 'nasıl?', '2:28:0', 'كَيْفَ', 'Bakara 28'],
+                    ['⏰', 'مَتَى', 'metâ', 'ne zaman?', '2:214:22', 'مَتَىٰ', 'Bakara 214'],
+                    ['📍', 'أَيْنَ', 'eyne', 'nerede? nereye?', '81:26:0', 'فَأَيْنَ', 'Tekvîr 26 · fe-eyne'],
+                    ['❔', 'مَاذَا', 'mâzâ', 'ne? (fiille)', '2:215:1', 'مَاذَا', 'Bakara 215'],
+                    ['🔢', 'كَمْ', 'kem', 'kaç?', '2:259:23', 'كَمْ', 'Bakara 259'],
+                    ['💭', 'لِمَ / لِمَاذَا', 'lime / limâzâ', 'neden? niçin?', '61:2:3', 'لِمَ', 'Saff 2 · lime'],
+                    ['✔️', 'هَلْ', 'hel', 'mı? mi?', '76:1:0', 'هَلْ', 'İnsân 1']
+                ] },
+                { k: 'rule', ic: 'fa-circle-question', h: 'Hangisi ne zaman?', p: ['مَا ismin önünde: مَا هَذَا؟ (Bu ne?) · مَاذَا fiilin önünde: مَاذَا تَقْرَأُ؟ (Ne okuyorsun?)', 'هَلْ ve أَ ikisi de “mı?”: هَلْ أَنْتَ طَالِبٌ؟ = Öğrenci misin?', 'كَمْ’den sonra tekil, üstünlü isim: كَمْ سَنَةً؟ = Kaç yıl?', 'لِمَاذَا sorusuna لِأَنَّ (li-enne) = “çünkü” ile cevap verilir.'] },
+                { k: 'dlg', h: 'Tanışma', p: 'Bütün soru kelimeleri bir sohbette.', lines: [
+                    ['👋', 'كَيْفَ حَالُكَ؟', 'keyfe hâluke?', 'Nasılsın?'],
+                    ['', 'بِخَيْرٍ، ٱلْحَمْدُ لِلَّهِ.', 'bi-hayrin, el-hamdu lillâh.', 'İyiyim, elhamdülillah.'],
+                    ['📖', 'مَاذَا تَدْرُسُ؟', 'mâzâ tedrusu?', 'Ne okuyorsun (ne tahsil ediyorsun)?'],
+                    ['', 'أَدْرُسُ ٱللُّغَةَ ٱلْعَرَبِيَّةَ.', 'edrusu’l-luğate’l-‘arabiyyete.', 'Arapça okuyorum.'],
+                    ['💭', 'لِمَاذَا تَدْرُسُ ٱلْعَرَبِيَّةَ؟', 'limâzâ tedrusu’l-‘arabiyyete?', 'Neden Arapça okuyorsun?'],
+                    ['', 'لِأَنَّهَا لُغَةُ ٱلْقُرْآنِ.', 'li-ennehâ luğatu’l-kur’âni.', 'Çünkü o Kur’an’ın dili.'],
+                    ['⏰', 'مَتَى تَذْهَبُ إِلَى ٱلْجَامِعَةِ؟', 'metâ tezhebu ile’l-câmi‘ati?', 'Üniversiteye ne zaman gidiyorsun?'],
+                    ['', 'أَذْهَبُ فِي ٱلصَّبَاحِ.', 'ezhebu fi’s-sabâhi.', 'Sabah gidiyorum.']
+                ] },
+                { k: 'quran', h: 'Kur’an’da sorular', n: 'Yalnızca kalıbın geçtiği parçanın kelime karşılığı verilir.', items: [
+                    ['كَيْفَ تَكْفُرُونَ بِٱللَّهِ', 'Allah’ı nasıl inkâr edersiniz? · كَيْفَ', 'Bakara 28', '2:28:0,1,2'],
+                    ['مَتَىٰ نَصْرُ ٱللَّهِ', 'Allah’ın yardımı ne zaman? · مَتَى', 'Bakara 214', '2:214:22,23,24'],
+                    ['كَمْ لَبِثْتَ', 'ne kadar (kaç) kaldın? · كَمْ', 'Bakara 259', '2:259:23,24'],
+                    ['لِمَ تَقُولُونَ', 'neden söylüyorsunuz? · لِمَ', 'Saff 2', '61:2:3,4'],
+                    ['فَأَيْنَ تَذْهَبُونَ', 'nereye gidiyorsunuz? · أَيْنَ', 'Tekvîr 26', '81:26:0,1']
+                ] },
+                { k: 'sum', h: 'Akılda kalsın', items: [
+                    ['كَيْفَ', 'nasıl? · كَيْفَ حَالُكَ؟'],
+                    ['مَتَى', 'ne zaman?'],
+                    ['لِمَاذَا · لِمَ', 'neden? · cevap: لِأَنَّ'],
+                    ['مَاذَا', 'ne? (fiilden önce) · هَلْ = mı?']
+                ] }
+            ],
+            q: [
+                { e: '🤔', p: 'كَيْفَ ne demek?', o: ['nasıl?', 'ne zaman?', 'nerede?'], a: 0, x: 'كَيْفَ = nasıl.' },
+                { e: '⏰', p: '“Ne zaman?”', o: ['مَتَى', 'كَمْ', 'مَنْ'], a: 0, x: 'مَتَى = ne zaman.' },
+                { e: '💭', p: 'لِمَاذَا ne demek?', o: ['neden?', 'kimin?', 'ne kadar?'], a: 0, x: 'لِمَاذَا = neden.' },
+                { e: '📖', p: '“Ne okuyorsun?”', o: ['مَاذَا تَقْرَأُ؟', 'مَا تَقْرَأُ هَذَا؟'], a: 0, x: 'Fiilden önce مَاذَا.' },
+                { e: '👋', p: '“Nasılsın?”', o: ['كَيْفَ حَالُكَ؟', 'أَيْنَ حَالُكَ؟'], a: 0, x: 'كَيْفَ حَالُكَ؟' },
+                { e: '✔️', p: '“Öğrenci misin?”', o: ['هَلْ أَنْتَ طَالِبٌ؟', 'مَنْ أَنْتَ طَالِبٌ؟'], a: 0, x: 'هَلْ = mı?' },
+                { e: '🗣️', p: 'لِمَاذَا sorusuna cevap neyle başlar?', o: ['لِأَنَّ (çünkü)', 'نَعَمْ (evet)'], a: 0, x: 'لِأَنَّ = çünkü.' },
+                { e: '🔢', p: '“Kaç yıl?”', o: ['كَمْ سَنَةً؟', 'كَمْ سَنَوَاتٌ؟'], a: 0, x: 'كَمْ’den sonra tekil, üstünlü.' },
+                { e: '📖', p: 'مَتَىٰ نَصْرُ ٱللَّهِ (Bakara 214) · مَتَى ne?', o: ['ne zaman?', 'nasıl?', 'nerede?'], a: 0, x: 'مَتَى = ne zaman.' },
+                { e: '📖', p: 'لِمَ تَقُولُونَ (Saff 2) · لِمَ ne?', o: ['neden?', 'ne?', 'kim?'], a: 0, x: 'لِمَ = لِمَاذَا, neden.' }
+            ]
         }];
         /* v2.1: Arapça sure adları (Tanzil), besmele tecvidi, sure girişleri ve bölüm başlıkları (taslak) */
         const SURAH_AR = ["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
@@ -6313,7 +6841,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             last: 'kameri_last_v2'
         };
 
-        const APP_VERSION = '2.57';
+        const APP_VERSION = '2.58';
         const RECITERS = {
             maher: { name: "Şeyh Mâhir el-Muaykılî", short: "Şeyh Mâhir", folders: ['MaherAlMuaiqly128kbps', 'Maher_AlMuaiqly_64kbps'] },
             huzeyfi: { name: "Şeyh Ali el-Huzeyfî", short: "Şeyh Huzeyfî", folders: ['Hudhaify_128kbps', 'Hudhaify_64kbps', 'Hudhaify_32kbps'] },
@@ -8832,8 +9360,9 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         /* ---------- v2.17: Neler yeni ---------- */
         const SEEN_VER_KEY = 'kameri_seen_ver_v1';
         const WHATS_NEW = {
-            v: '2.57',
+            v: '2.58',
             items: [
+                ['fa-language', 'Arapça: 10 yeni ders (11–20)', 'Ders yolu 20 derse çıktı: 11. dişil çoğul (ـَاتٌ), 12. geçmiş zaman tekil (ذَهَبْتُ), 13. geçmiş zaman çoğul (ذَهَبْنَا), 14. geniş zaman (يَذْهَبُ), 15. emir ve yasak (ٱقْرَأْ, لَا تَحْزَنْ), 16. sayılar 1–10, 17. ikil (كِتَابَانِ), 18. çoğul iyelik ekleri (رَبُّنَا), 19. كَانَ, 20. soru kelimeleri. Her derste resimli kartlar, diyalog, Kur’an’dan örnekleri kârinin sesinden dinleme ve 10 alıştırma.'],
                 ['fa-route', 'Ezber Yolu', 'Bir ayeti adım adım ezberle: kâriden dinle, anlamını ve kitaptaki açıklamasını oku, kelimeler yavaş yavaş silinirken tekrar et, sonra ezberden oku ve önceki ayetlerle zincirle. Uzun ayetler parça parça çalışılır.'],
                 ['fa-brain', 'Ezberim sekmesi', 'Alt çubukta yeni Ezberim sekmesi: günlük hedef halkası, seri, başarı oranı, bugünkü süre, zorlandığın ayetler ve hazır planlar (Namaz sureleri, Amme cüzü, Yâsîn, Mülk).'],
                 ['fa-rotate', 'Daha akıllı tekrar', 'Hatırladım, Takıldım ya da Unuttum: yeni ayet 1 saat sonra, sonra 1, 3, 7, 15 ve 30 gün arayla yeniden sorulur. Takıldığın ayetler daha sık gelir. Eski ezber kayıtların olduğu gibi duruyor.'],
@@ -11607,7 +12136,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         }
         function arSayBtn(ref, label) { return '<button type="button" class="arx-say" data-arw="' + ref + '" aria-label="' + escapeHtml(label) + '"><i class="fa-solid fa-volume-high"></i></button>'; }
         /* v2.49: Arapça ders yolu — her ders bir kart: hat kelimesi, ilerleme, sıradaki ders */
-        const AR_ORD = ['Birinci', 'İkinci', 'Üçüncü', 'Dördüncü', 'Beşinci', 'Altıncı', 'Yedinci', 'Sekizinci', 'Dokuzuncu', 'Onuncu', 'On birinci', 'On ikinci'];
+        const AR_ORD = ['Birinci', 'İkinci', 'Üçüncü', 'Dördüncü', 'Beşinci', 'Altıncı', 'Yedinci', 'Sekizinci', 'Dokuzuncu', 'Onuncu', 'On birinci', 'On ikinci', 'On üçüncü', 'On dördüncü', 'On beşinci', 'On altıncı', 'On yedinci', 'On sekizinci', 'On dokuzuncu', 'Yirminci'];
         function renderArabicList() {
             if (ARABIC.length === 1) { renderArabicLesson(0); return; }
             studyView = 'arabic'; arIdx = -1;
