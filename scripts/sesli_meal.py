@@ -160,6 +160,13 @@ def parcalar_yaz(mp):
     s, n = MP_RE.subn(lambda m: m.group(1) + j + m.group(3), s, count=1)
     if n != 1: sys.exit('index.html içinde MEAL_PARTS bulunamadı')
     open(yol, 'w', encoding='utf-8').write(s)
+    katalog_yaz(sirali)
+
+
+def katalog_yaz(mp):
+    """ses/v2/katalog.json — Android uygulaması yeni sesleri buradan öğrenir (APK gerekmez)"""
+    with open(os.path.join(KOK, 'ses', 'v2', 'katalog.json'), 'w', encoding='utf-8') as f:
+        json.dump({'v': 1, 'parts': mp}, f, ensure_ascii=False, separators=(',', ':'))
 
 
 def esit_bol(araliklar_harf, k):
