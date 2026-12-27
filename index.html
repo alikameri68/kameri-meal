@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.62'));}catch(e){}</script>
+    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.63'));}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Kamerî Meali Şerif | Kur’an Meali, Arapçası, Tecvid ve Açıklamalar</title>
@@ -4998,7 +4998,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         <div id="snOrta"><p id="snAr" lang="ar" dir="rtl"></p><div id="snTrBox"><p id="snTr"></p><div id="snNokta" aria-hidden="true" hidden></div></div></div>
         <div class="sn-kart" aria-hidden="true"><b id="snKartAr" lang="ar" dir="rtl"></b><i></i><strong id="snKartAd"></strong><span id="snKartAlt"></span></div>
         <div class="sn-ust"><button type="button" class="sn-b" data-sn="kapat" aria-label="Sinema modunu kapat"><i class="fa-solid fa-xmark"></i></button><div><b id="snAd"></b><small><span id="snKari"></span> · <span id="snAlt"></span></small></div><button type="button" class="sn-b" data-sn="yan" aria-label="Ekranı yan çevir"><i class="fa-solid fa-mobile-screen sn-yan"></i></button><button type="button" class="sn-b" data-sn="ayar" aria-label="Sinema ayarları"><i class="fa-solid fa-sliders"></i></button></div>
-        <div class="sn-alt"><button type="button" class="sn-b kayit" data-sn="kayit" aria-label="Kaydı başlat ya da bitir"><i></i></button><button type="button" class="sn-b" data-sn="geri" aria-label="Önceki ayet"><i class="fa-solid fa-backward-step"></i></button><button type="button" class="sn-b buyuk" id="snOynat" data-sn="oynat" aria-label="Oynat ya da duraklat"><i class="fa-solid fa-play"></i></button><button type="button" class="sn-b" data-sn="ileri" aria-label="Sonraki ayet"><i class="fa-solid fa-forward-step"></i></button><button type="button" class="sn-b" data-sn="video" aria-label="Video olarak indir"><i class="fa-solid fa-download"></i></button></div>
+        <div class="sn-alt"><div class="sn-mod" id="snMod" role="group" aria-label="Ne okunsun"><button type="button" data-sn="mod" data-v="tilavet">Tilavet</button><button type="button" data-sn="mod" data-v="ikisi">Tilavet ve meal</button><button type="button" data-sn="mod" data-v="meal">Yalnız meal</button></div><button type="button" class="sn-b kayit" data-sn="kayit" aria-label="Kaydı başlat ya da bitir"><i></i></button><button type="button" class="sn-b" data-sn="geri" aria-label="Önceki ayet"><i class="fa-solid fa-backward-step"></i></button><button type="button" class="sn-b buyuk" id="snOynat" data-sn="oynat" aria-label="Oynat ya da duraklat"><i class="fa-solid fa-play"></i></button><button type="button" class="sn-b" data-sn="ileri" aria-label="Sonraki ayet"><i class="fa-solid fa-forward-step"></i></button><button type="button" class="sn-b" data-sn="video" aria-label="Video olarak indir"><i class="fa-solid fa-download"></i></button></div>
         <button type="button" class="sn-rec" data-sn="kayit" aria-label="Kaydı bitir"><span id="snRecT">KAYIT 0:00</span><em>Bitir</em></button>
         <div class="sn-cz"><i id="snCizgi"></i></div>
         <section class="sn-pan" id="snAyar" hidden aria-label="Sinema ayarları"><header><h3>Sinema ayarları</h3><button type="button" class="sn-b" data-sn="pkapat" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button></header><div id="snAyarIc"></div></section>
@@ -6871,7 +6871,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             last: 'kameri_last_v2'
         };
 
-        const APP_VERSION = '2.62';
+        const APP_VERSION = '2.63';
         const RECITERS = {
             maher: { name: "Şeyh Mâhir el-Muaykılî", short: "Şeyh Mâhir", folders: ['MaherAlMuaiqly128kbps', 'Maher_AlMuaiqly_64kbps'] },
             huzeyfi: { name: "Şeyh Ali el-Huzeyfî", short: "Şeyh Huzeyfî", folders: ['Hudhaify_128kbps', 'Hudhaify_64kbps', 'Hudhaify_32kbps'] },
@@ -9390,8 +9390,9 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         /* ---------- v2.17: Neler yeni ---------- */
         const SEEN_VER_KEY = 'kameri_seen_ver_v1';
         const WHATS_NEW = {
-            v: '2.62',
+            v: '2.63',
             items: [
+                ['fa-headphones', 'Sinemada yalnız meal', 'Ekranın altından seç: Tilavet, Tilavet ve meal ya da Yalnız meal.'],
                 ['fa-circle-dot', 'Sinema kaydı', 'Kırmızı düğmeyle kaydet, hikâye ya da yatay boyda indir. Videoda düğme görünmez.'],
                 ['fa-layer-group', 'Meal önde, Arapça arkada', 'Arapça mealin arkasında silik durur. Beş görünüm ve silikliği sinema ayarlarında.'],
                 ['fa-water', 'Sekiz hareketli sahne', 'Mehtap, Çöl akşamı, Nur, Yağmurlu gece ve dördü daha; istersen saate göre değişir.'],
@@ -23092,7 +23093,7 @@ document.addEventListener('change', function (e) {
 .sinema.gl-yok #snGl { display: none; }
 .sinema.gl-yok { background: radial-gradient(120% 80% at 50% 8%, #24386e 0%, #0f1a3a 45%, #060b1a 100%); } .sinema.gl-yok[data-sahne="zumrut"] { background: radial-gradient(120% 85% at 50% 18%, #1f6a53 0%, #0f3a2d 48%, #061a14 100%); }
 .sinema.gl-yok[data-sahne="safak"], .sinema.gl-yok[data-sahne="col"] { background: linear-gradient(180deg, #11102a 0%, #3a2146 50%, #8a4a3e 100%); } .sinema.gl-yok[data-sahne="nur"] { background: radial-gradient(100% 70% at 50% 0%, #6a4a22, #1a110a 80%); } .sinema.gl-yok[data-sahne="siyah"] { background: #000; }
-#snOrta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.4vh; padding: 76px max(22px, 6vw) 104px; text-align: center; transition: opacity .6s; }
+#snOrta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.4vh; padding: 84px max(22px, 6vw) 148px; text-align: center; transition: opacity .6s; }
 #snAr { font-family: var(--arabic-font, 'Amiri Quran', serif); line-height: 1.98; direction: rtl; margin: 0; max-width: 1200px; color: rgba(248,239,214,var(--silik)); }
 #snAr .ey-w { border-radius: 12px; padding: 0 .06em; transition: color .22s, background-color .22s, box-shadow .22s, text-shadow .22s; }
 #snAr .ey-w.is-now { color: rgba(255,223,146,var(--yan)); text-shadow: 0 0 18px rgba(255,214,120,calc(var(--yan) * .5)); }
@@ -23112,7 +23113,8 @@ document.addEventListener('change', function (e) {
 .sinema.is-kart .sn-kart { opacity: 1; } .sinema.is-kart #snOrta { opacity: 0; }
 .sn-ust, .sn-alt { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: calc(12px + env(safe-area-inset-top)) 14px 14px; transition: opacity .45s, transform .45s; }
 .sn-ust { top: 0; background: linear-gradient(180deg, rgba(0,0,0,.5), transparent); } .sn-ust > div { flex: 1; min-width: 0; } .sn-ust b { display: block; font: 700 16px 'Literata', Georgia, serif; } .sn-ust small { font-size: 12px; opacity: .82; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sn-alt { bottom: 0; justify-content: center; gap: 14px; padding: 26px 14px calc(24px + env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(0,0,0,.55), transparent); }
+.sn-mod { flex: 0 0 100%; display: flex; justify-content: center; gap: 4px; margin-bottom: 4px; } .sn-mod button { min-height: 44px; padding: 0 14px; border-radius: 22px; color: inherit; font-size: 13.5px; font-weight: 600; background: rgba(255,255,255,.1); white-space: nowrap; } .sn-mod button[aria-pressed="true"] { background: #e6c768; color: #14251f; } .sinema.is-rec .sn-mod { visibility: hidden; }
+.sn-alt { flex-wrap: wrap; bottom: 0; justify-content: center; gap: 14px; padding: 26px 14px calc(24px + env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(0,0,0,.55), transparent); }
 .sinema.is-idle .sn-ust, .sinema.is-panel .sn-ust { opacity: 0; transform: translateY(-14px); pointer-events: none; } .sinema.is-idle .sn-alt, .sinema.is-panel .sn-alt { opacity: 0; transform: translateY(14px); pointer-events: none; }
 .sn-b { width: 48px; height: 48px; flex: none; border-radius: 50%; display: inline-grid; place-content: center; color: inherit; background: rgba(255,255,255,.12); font-size: 17px; }
 .sn-yan { transform: rotate(90deg); transition: transform .3s; } @media (orientation: landscape) { .sn-yan { transform: none; } }
@@ -23143,8 +23145,8 @@ document.addEventListener('change', function (e) {
 .sn-not { font-size: 12.5px; line-height: 1.45; opacity: .75; margin: 10px 0 0; text-align: center; }
 .sn-hz { padding: 26px 0 6px; text-align: center; } .sn-hz-b { height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); overflow: hidden; } .sn-hz-b i { display: block; height: 100%; background: linear-gradient(90deg, #d9b24c, #f3dc97); transform-origin: left; transform: scaleX(.02); transition: transform .3s linear; } .sn-hz p { font-size: 15px; font-weight: 600; margin: 16px 0 8px; }
 .sn-son video { display: block; margin: 8px auto 2px; border-radius: 16px; background: #000; max-height: 44vh; max-width: 100%; } .sn-son.hikaye video { aspect-ratio: 9/16; } .sn-son.yatay video { width: 100%; aspect-ratio: 16/9; }
-@media (max-width: 360px) { .sn-alt { gap: 9px; } .sn-gor em { font-size: 10.5px; } .sn-on.hikaye { width: 104px; } .sn-on.yatay { width: 140px; } }
-@media (orientation: landscape) and (max-height: 500px) { #snOrta { padding: 34px 8vw 40px; gap: 1.8vh; } .sn-alt { padding: 14px 14px 14px; } .sn-pan { max-height: 92%; } #snNokta { padding: 8px 20px 0; } }
+@media (max-width: 360px) { .sn-alt { gap: 7px !important; padding-left: 6px; padding-right: 6px; } .sn-mod { gap: 4px; } .sn-mod button { padding: 0 10px; font-size: 12.5px; } .sn-alt { gap: 9px; } .sn-gor em { font-size: 10.5px; } .sn-on.hikaye { width: 104px; } .sn-on.yatay { width: 140px; } }
+@media (orientation: landscape) and (max-height: 500px) { #snOrta { padding: 34px 8vw 40px; gap: 1.8vh; } .sn-alt { padding: 14px 14px 14px; flex-wrap: nowrap; } .sn-mod { flex: none; margin: 0 10px 0 0; } .sn-pan { max-height: 92%; } #snNokta { padding: 8px 20px 0; } }
 @media (prefers-reduced-motion: reduce) { .sinema * { animation: none !important; } }
 /* sesli arama */
 .ses-b { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); width: 40px; height: 38px; display: grid; place-content: center; border-radius: 12px; color: var(--accent-green); font-size: 16px; }
@@ -23259,8 +23261,18 @@ function snSahne() {
 function snOpak(o) { return (o.gor === 'arka' ? o.silik : o.gor === 'ust' ? o.ustSilik : 100) / 100; }
 function snItem() {
     if (player.active && player.queue[player.pos]) { const q = player.queue[player.pos]; return { s: q.basmala ? (player.surahId || q.s) : q.s, a: q.a, bas: q.basmala, meal: !!player.speakingMeal }; }
-    if (speech.active && speech.sid && speech.cur) return { s: speech.sid, a: speech.cur, meal: true };
+    if (speech.active && speech.sid) return { s: speech.sid, a: speech.cur || 1, meal: true };
     return null;
+}
+/* ne okunsun: tilavet · tilavet ve meal · yalnız meal */
+const SN_MOD = [['tilavet', 'Tilavet'], ['ikisi', 'Tilavet ve meal'], ['meal', 'Yalnız meal']];
+function snMod() { return SN.yalniz ? 'meal' : state.settings.mealAfter ? 'ikisi' : 'tilavet'; }
+function snModCiz() { const m = snMod(); [].forEach.call($('snMod').children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === m)); }); }
+function snModSec(m) {
+    if (m === snMod()) return; if (player.memo) { showToast('Önce ezber dinlemesini durdur', 2000); return; }
+    const cal = snPlaying(), eski = snMod(); SN.yalniz = m === 'meal'; const o = snA(); o.yalniz = SN.yalniz; store.set('kameri_sinema_v2', o);
+    if (m !== 'meal' && !!state.settings.mealAfter !== (m === 'ikisi')) { state.settings.mealAfter = m === 'ikisi'; saveSettings(true); if ($('chkMealAfter')) $('chkMealAfter').checked = !!state.settings.mealAfter; }
+    snModCiz(); if (m === 'meal' || eski === 'meal') { const a = SN.a; stopSpeech(); stopRecitation(); SN.a = a; if (cal) snBaslat(); }
 }
 function snPlaying() { return (player.active && (!audio.paused || !!player.speakingMeal || player.loading)) || speech.active; }
 function snMealKey() { const k = state.settings.mainMeal || 'yuce'; return MEAL_FIELD[k] ? k : 'yuce'; }
@@ -23289,7 +23301,7 @@ function snUygula() {
 }
 function openSinema() {
     const it = snItem(); SN.s = it ? it.s : current().id; SN.a = it && it.a && !it.bas ? it.a : it && it.bas ? 1 : clampNumber(state.lastAyah || 1, 1, findSurah(SN.s).ayahs, 1);
-    SN.key = ''; SN.pg = -1; SN.rec = null; snPanel('');
+    SN.key = ''; SN.pg = -1; SN.rec = null; SN.yalniz = speech.active ? true : player.active ? false : !!snA().yalniz; snPanel(''); snModCiz();
     openModal('sinema'); if (!SN.gl) { SN.gl = snGL($('snGl')); $('sinema').classList.toggle('gl-yok', !SN.gl); }
     snUygula(); snWake(); if (snA().acilis) snKart(2600);
     try { if (KameriShell.reader) KameriShell.reader(true, false, true); else if (document.documentElement.requestFullscreen && !isAppShell()) document.documentElement.requestFullscreen().catch(function () {}); } catch (e) {}
@@ -23348,12 +23360,13 @@ function snTick() {
     const it = snItem(), play = snPlaying(), el = $('sinema'); if (it && !it.bas) { SN.s = it.s; SN.a = it.a; } else if (it && it.bas) { SN.s = it.s; SN.a = 1; }
     const s = findSurah(SN.s), key = SN.s + ':' + SN.a;
     if (!s.loaded) { loadSurahData(SN.s).catch(function () {}); return; }
-    if (SN.key !== key) { SN.key = key; SN.el = 0; snDraw(s, SN.a); }
+    if (SN.key !== key) { SN.key = key; SN.el = 0; SN.m0 = 0; snDraw(s, SN.a); }
     if (it && it.bas && play && snA().acilis) { if (!el.classList.contains('is-kart') || SN.kart < Date.now() + 200) { if (!el.classList.contains('is-kart')) snKart(400); SN.kart = Date.now() + 400; } }
     if (el.classList.contains('is-kart') && Date.now() > SN.kart) el.classList.remove('is-kart');
     const meal = !!(it && it.meal); el.classList.toggle('is-meal', meal); el.classList.toggle('is-play', play);
     let f = 0;
     if (meal && MA.mode && MA.el && MEAL_AUDIO[SN.s]) { const m = MEAL_AUDIO[SN.s], b = m.t[SN.a - 1] || 0, z = SN.a < m.t.length && m.t[SN.a] > b ? m.t[SN.a] : m.end; f = (MA.el.currentTime - b) / Math.max(.1, z - b); }
+    else if (meal && play) { if (!SN.m0) SN.m0 = Date.now(); f = Math.min(.98, (Date.now() - SN.m0) / (snMealMetin(s, SN.a).length / 13.5 / (ttsRate() || 1) * 1000)); }   /* telefon sesi: süre harf sayısından kestirilir */
     else if (it && !meal && !it.bas && audio.duration) f = audio.currentTime / audio.duration;
     f = Math.max(0, Math.min(1, f || 0));
     $('snCizgi').style.transform = 'scaleX(' + f.toFixed(4) + ')';
@@ -23362,15 +23375,16 @@ function snTick() {
     if (SN.mp.length > 1 && it && play && !it.bas && !(SN.el && Date.now() < SN.el)) snMealPg(snYer(SN.trPay, f));
     const pi = $('snOynat').querySelector('i'), cls = 'fa-solid ' + (play ? 'fa-pause' : 'fa-play'); if (pi.className !== cls) pi.className = cls;
     $('snKari').textContent = meal ? 'Meal okunuyor' : RECITERS[recKey()].short;
-    if (SN.rec) { const R = SN.rec; if (it && !it.bas) { if (it.s === R.s && it.a >= R.a1) { R.a2 = Math.max(R.a2, it.a); R.bir = true; } else if (R.bir) { snKayitBitir(); return; } } else if (!it && R.bir) { snKayitBitir(); return; } const d = Math.floor((Date.now() - R.t0) / 1000); $('snRecT').textContent = 'KAYIT ' + Math.floor(d / 60) + ':' + pad2(d % 60); if (d >= 590 || R.a2 - R.a1 >= 39) { snKayitBitir(); return; } }
+    if (SN.rec) { const R = SN.rec; if (it && !it.bas) { if (it.s === R.s && it.a >= R.a1) { R.a2 = Math.max(R.a2, it.a); R.bir = true; } else if (R.bir) { snKayitBitir(); return; } } else if (!it && R.bir) { if (!R.yok) R.yok = Date.now(); else if (Date.now() - R.yok > 1300) { snKayitBitir(); return; } } if (it) R.yok = 0; const d = Math.floor((Date.now() - R.t0) / 1000); $('snRecT').textContent = 'KAYIT ' + Math.floor(d / 60) + ':' + pad2(d % 60); if (d >= 590 || R.a2 - R.a1 >= 39) { snKayitBitir(); return; } }
     if (play && !SN.panel && Date.now() > SN.idle) el.classList.add('is-idle');
 }
 function pad2(x) { return String(x).padStart(2, '0'); }
 function snGo(d) {
+    if (speech.active) { const s = findSurah(SN.s), a = SN.a + d; if (a >= 1 && a <= s.ayahs) { SN.a = a; snBaslat(); } return; }
     if (player.active && !player.memo) { const n = player.pos + d; if (n >= 0 && n < player.queue.length) { if (player.speakingMeal) { player.mealTok = (player.mealTok || 0) + 1; player.speakingMeal = false; maStop(); try { window.speechSynthesis.cancel(); } catch (e) {} } player.mealSpoken = false; player.pos = n; loadAndPlay(); } return; }
     const s = findSurah(SN.s), a = SN.a + d; if (a >= 1 && a <= s.ayahs) SN.a = a; snTick();
 }
-function snBaslat() { const a = SN.a; if (current().id !== SN.s) jumpTo(SN.s, a); startRecitation(a); }
+function snBaslat() { const a = SN.a; if (current().id !== SN.s) jumpTo(SN.s, a); if (SN.yalniz) { SN.m0 = 0; speakTurkishMeal(a); } else startRecitation(a); }
 function snCevir(on) {
     SN.yatay = on; try { if (K8) window.Android.sinemaYon(on ? 'yatay' : 'serbest'); else if (screen.orientation && screen.orientation.lock) { if (on) screen.orientation.lock('landscape').catch(function () { SN.yatay = false; showToast('Telefonunu yan çevir', 1800); }); else screen.orientation.unlock(); } else if (on) { SN.yatay = false; showToast('Telefonunu yan çevir', 1800); } } catch (e) { SN.yatay = false; if (on) showToast('Telefonunu yan çevir', 1800); }
 }
@@ -23387,7 +23401,7 @@ function snAyarCiz() {
         + (sil ? '<label class="sn-kay"><span>Arapçanın belirginliği</span><output id="snSilikO">%' + (o.gor === 'arka' ? o.silik : o.ustSilik) + '</output><input type="range" id="snSilik" min="' + SN_OLC[o.gor][0] * 100 + '" max="' + SN_OLC[o.gor][1] * 100 + '" step="2" value="' + (o.gor === 'arka' ? o.silik : o.ustSilik) + '"></label>' : '')
         + '<div class="sn-boy"><span>Yazı boyutu</span><button type="button" data-sn="boy" data-v="-10" aria-label="Küçült"' + (o.boy <= 70 ? ' disabled' : '') + '>A</button><b>%' + o.boy + '</b><button type="button" class="b" data-sn="boy" data-v="10" aria-label="Büyüt"' + (o.boy >= 140 ? ' disabled' : '') + '>A</button></div>'
         + '<h4>Sahne</h4><div class="sn-sah">' + SN_SAHNE.concat([['oto', 'Saate göre']]).map(function (x) { return '<button type="button" data-sn="sahne" data-v="' + x[0] + '" aria-pressed="' + (o.sahne === x[0]) + '"><span' + (K[x[0]] ? ' style="background-image:url(' + K[x[0]] + ')"' : '') + '>' + (x[0] === 'oto' ? '<i class="fa-solid fa-clock"></i>' : '') + '</span><em>' + x[1] + '</em></button>'; }).join('') + '</div>'
-        + sw('hareket', 'Hareketli sahne', 'Kapatırsan pil daha az harcanır', o.hareket) + sw('meal', 'Her ayetten sonra meali oku', 'Sesli meali olan surelerde kayıttan okunur', state.settings.mealAfter) + sw('acilis', 'Sure açılışı', 'Başta surenin adı görünür; videoya da eklenir', o.acilis);
+        + sw('hareket', 'Hareketli sahne', 'Kapatırsan pil daha az harcanır', o.hareket) + sw('acilis', 'Sure açılışı', 'Başta surenin adı görünür; videoya da eklenir', o.acilis);
     box.scrollTop = y; const sh = box.querySelector('.sn-sah'); sh.scrollLeft = sx; const r = $('snSilik');
     if (r) r.addEventListener('input', function () { const q = snA(), k = q.gor === 'arka' ? 'silik' : 'ustSilik'; q[k] = +r.value; store.set('kameri_sinema_v2', q); $('snSilikO').textContent = '%' + r.value; $('sinema').style.setProperty('--silik', (r.value / 100).toFixed(2)); $('sinema').style.setProperty('--yan', Math.min(1, r.value / 37).toFixed(2)); });
 }
@@ -23407,7 +23421,7 @@ const snVid = { is: false, dur: false, s: 1, a1: 1, a2: 1, boy: 'hikaye', ses: '
 const SN_BOY = { hikaye: [1080, 1920, 'Hikâye', 'Dikey 9:16'], yatay: [1920, 1080, 'Yatay', 'Geniş 16:9'] };
 function snSesli(s, a1, a2) { if (snMealKey() !== 'yuce') return false; for (let a = a1; a <= a2; a++) if (!maHas(s, a)) return false; return true; }
 function snVidAc(s, a1, a2) {
-    snVid.s = s; snVid.a1 = a1; snVid.a2 = a2; snVid.sonuc = null; const v = snSesli(s, a1, a2); snVid.ses = v && state.settings.mealAfter ? 'ikisi' : 'tilavet'; snPanel('vid'); snVidCiz(); snIsitma();
+    snVid.s = s; snVid.a1 = a1; snVid.a2 = a2; snVid.sonuc = null; const v = snSesli(s, a1, a2); snVid.ses = v ? snMod() : 'tilavet'; snPanel('vid'); snVidCiz(); snIsitma();
 }
 function snSure() {   /* tahmini süre (sn) */
     const V = snVid, rec = state.settings.reciter; let t = 0, tam = true;
@@ -23431,6 +23445,7 @@ function snVidCiz() {
     b.innerHTML = '<div class="sn-vk"><div class="sn-on ' + V.boy + '"><canvas id="snOnz"></canvas></div><div class="sn-va">' + ad('a', V.a1, 1, V.a2, 'İlk ayet') + ad('b', V.a2, V.a1, Math.min(s.ayahs, V.a1 + 39), 'Son ayet') + '<p>' + (T.tam ? '' : 'yaklaşık ') + snSn(T.t) + '</p></div></div>'
         + '<h4>Boyut</h4>' + sec('vboy', [['hikaye', 'Hikâye<small>Dikey 9:16</small>', 1], ['yatay', 'Yatay<small>Geniş 16:9</small>', 1]], V.boy)
         + '<h4>Ses</h4>' + sec('vses', v ? [['tilavet', 'Tilavet'], ['ikisi', 'Tilavet ve meal'], ['meal', 'Yalnız meal']] : [['tilavet', 'Tilavet']], V.ses)
+        + (v ? '' : '<p class="sn-not">' + (snMealKey() !== 'yuce' ? 'Sesli meal kaydı yalnız Yüce Kur\'an mealinde var. Ana mealini Yüce yaparsan meal sesi de çıkar.' : 'Bu ayetlerin sesli meal kaydı henüz yok; hazır olunca meal seçeneği de çıkar.') + '</p>')
         + (T.t > 600 ? '<p class="sn-not">Video en fazla 10 dakika olabilir. Ayet sayısını azalt.</p>' : T.t > 60 && V.boy === 'hikaye' ? '<p class="sn-not">Instagram hikâyesi 60 saniyeden uzun videoyu bölebilir.</p>' : '')
         + '<button type="button" class="sn-d altin" data-sn="vyap"' + (T.t > 600 ? ' disabled' : '') + '><i class="fa-solid fa-film"></i> Videoyu hazırla</button><p class="sn-not">' + (K8 ? 'Video, düğmeler olmadan ekrandaki görünümle hazırlanır. Görünümü ayarlardan değiştirebilirsin.' : 'Video okuma süresi kadar sürede hazırlanır. Bitene kadar bu sayfadan çıkma.') + '</p>';
     snOnizle();
@@ -23596,7 +23611,7 @@ $('sinema').addEventListener('click', function (e) {
     else if (k === 'kayit') { if (SN.rec) snKayitBitir(); else snKayitBasla(); }
     else if (k === 'video') { if (snPlaying()) togglePlayPause(); snVidAc(SN.s, SN.a, SN.a); }
     else if (k === 'gor') snSet('gor', v); else if (k === 'boy') snSet('boy', clampNumber(snA().boy + Number(v), 70, 140, 100)); else if (k === 'sahne') snSet('sahne', v); else if (k === 'hareket') snSet('hareket', !snA().hareket); else if (k === 'acilis') snSet('acilis', !snA().acilis);
-    else if (k === 'meal') { state.settings.mealAfter = !state.settings.mealAfter; saveSettings(true); if ($('chkMealAfter')) $('chkMealAfter').checked = !!state.settings.mealAfter; snAyarCiz(); }
+    else if (k === 'mod') snModSec(v);
     else if (k === 'vad') { const d = Number(v.slice(1)), s = findSurah(V.s); if (v[0] === 'a') V.a1 = clampNumber(V.a1 + d, 1, V.a2, 1); else V.a2 = clampNumber(V.a2 + d, V.a1, s.ayahs, V.a1); snVidCiz(); }
     else if (k === 'vboy') { V.boy = v; snVidCiz(); } else if (k === 'vses') { V.ses = v; snVidCiz(); }
     else if (k === 'vyap') snVidYap(); else if (k === 'viptal') V.iptal(); else if (k === 'vgeri') { V.sonuc = null; snVidCiz(); } else if (k === 'voteki') { V.boy = V.sonuc.boy === 'hikaye' ? 'yatay' : 'hikaye'; snVidYap(); }
