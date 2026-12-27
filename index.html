@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.60'));}catch(e){}</script>
+    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.61'));}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Kamerî Meali Şerif | Kur’an Meali, Arapçası, Tecvid ve Açıklamalar</title>
@@ -3526,6 +3526,7 @@ body.reader-on #relModal { z-index: 59; }
 .tr-veri { background: color-mix(in srgb, var(--accent-green) 14%, transparent); color: var(--accent-green); }
 .tr-hesap { background: color-mix(in srgb, #3c7ea6 15%, transparent); color: #2f6d93; }
 .tr-sozluk { background: color-mix(in srgb, var(--accent-gold) 18%, transparent); color: color-mix(in srgb, var(--accent-gold) 70%, #4a3608); }
+.draft-badge, .draft-note { display: none !important; }   /* v2.61: metinler onaylandı */
 .tr-taslak { background: color-mix(in srgb, var(--accent-rust) 14%, transparent); color: var(--accent-rust); }
 .tr-yok { background: var(--bg-muted); color: var(--text-secondary); }
 body.theme-dark .tr-hesap { color: #8cc3e6; } body.theme-dark .tr-sozluk { color: #e8c547; }
@@ -4561,11 +4562,11 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 <!-- SEKME 1: SENTEZ & KÖKLER -->
                 <div id="tabMatrix" class="space-y-3" role="tabpanel">
                     <div id="cardSynthesis" class="synth-card">
-                        <div class="synth-title">Bağlamsal Sentez Meali <span id="draftSynth" class="draft-badge hidden" title="Bu metin taslaktır; gözden geçirilmeli">Taslak</span></div>
+                        <div class="synth-title">Bağlamsal Sentez Meali <span id="draftSynth" class="draft-badge hidden"></span></div>
                         <p id="txtSynthesis" class="meal-text"></p>
                     </div>
                     <div id="rootGlossarySection" class="pt-1">
-                        <div class="section-label"><i class="fa-solid fa-spell-check"></i> Kilit kavramlar · kök sözlüğü <span id="draftRoots" class="draft-badge hidden">Taslak</span></div>
+                        <div class="section-label"><i class="fa-solid fa-spell-check"></i> Kilit kavramlar · kök sözlüğü <span id="draftRoots" class="draft-badge hidden"></span></div>
                         <div id="rootTagsContainer" class="flex flex-wrap gap-2"></div>
                         <div id="rootDetailBox" class="root-detail hidden"></div>
                     </div>
@@ -4574,7 +4575,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 <!-- SEKME 2: OKUMA NOTLARI -->
                 <div id="tabReading" class="hidden space-y-3" role="tabpanel">
                     <p class="attribution-note"><i class="fa-solid fa-circle-info"></i> Bu notlar uygulamanın kendi okuma notlarıdır; meali bulunan yazarlardan (Öztürk, Ateş vb.) alıntı değildir.</p>
-                    <p id="draftReading" class="draft-note hidden"><span class="draft-badge">Taslak</span> Bu sure için notlar v1.8'de eklendi ve henüz gözden geçirilmedi.</p>
+                    <p id="draftReading" class="draft-note hidden"></p>
                     <div id="readingNotesBox" class="space-y-2.5"></div>
                 </div>
 
@@ -4595,7 +4596,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                         </div>
                     </div>
                     <p id="critiqueEmpty" class="empty-state hidden"></p>
-                    <p id="draftCritique" class="draft-note hidden"><span class="draft-badge">Taslak</span> Bu değerlendirme v1.8'de eklendi ve henüz gözden geçirilmedi.</p>
+                    <p id="draftCritique" class="draft-note hidden"></p>
                     <p class="attribution-note"><i class="fa-solid fa-circle-info"></i> Bu bölüm uygulamanın yorumudur. Konuyla ilgili ayetleri ve meal farklarını yukarıdan karşılaştırarak kendi değerlendirmeni yapabilirsin.</p>
                 </div>
 
@@ -4826,15 +4827,15 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 <p><b>Kaynaklar:</b> Arapça metin ve Elmalılı meali <a href="https://tanzil.net/trans/" target="_blank" rel="noopener" class="ext-link" data-ext>Tanzil projesi (tanzil.net)</a> kaynaklıdır ve Tanzil'in kullanım şartlarına uygun olarak ticari olmayan amaçla kullanılır.</p>
                 <p><b>Yüce Kur'an ve Açıklamalı-Yorumlu Meali:</b> Prof. Dr. Abdülkadir Şener, Prof. Dr. M. Cemal Sofuoğlu ve Prof. Dr. Mustafa Yıldırım'ın çalışmasıdır (Gözden Geçirilmiş 7. baskı, Ankara 2024; ISBN 978-975-94774-2-4). Meal, 2.532 dipnotu ve sure tanıtımlarıyla birlikte, kitabın kendisinden ayet ayet aktarılmıştır; metne dokunulmamıştır. Eserin hakları yazarlarına aittir.</p>
                 
-                <p><b>Tilavet:</b> <span data-rec-count>24</span> kâri, ayet ayet (everyayah.com); aralarında Mâhir el-Muaykılî, Ali el-Huzeyfî, Mişârî el-Afâsî, Abdulbâsıt Abdussamed, Abdurrahman es-Sudeys, Mahmûd el-Husarî, Sıddîk el-Minşâvî ve Suûd eş-Şureym var. Kelime okunuşları: quran.com (audio.qurancdn.com). Okunan kelimenin zamanları: quran-align, Colin Fair (CC BY 4.0). Sesler internet ister; indirilen sureler internetsiz çalar. İstenirse her ayetten sonra meal, cihazın Türkçe sesiyle okunur.</p>
+                <p><b>Tilavet:</b> <span data-rec-count>24</span> kâri, ayet ayet (everyayah.com); aralarında Mâhir el-Muaykılî, Ali el-Huzeyfî, Mişârî el-Afâsî, Abdulbâsıt Abdussamed, Abdurrahman es-Sudeys, Mahmûd el-Husarî, Sıddîk el-Minşâvî ve Suûd eş-Şureym var. Kelime okunuşları: quran.com (audio.qurancdn.com). Okunan kelimenin zamanları (22 kâri): Quran Word Timings, github.com/muslimappuz/quran-word-timings ve quran-align, Colin Fair; ikisi de CC BY 4.0. Sesler internet ister; indirilen sureler internetsiz çalar. İstenirse her ayetten sonra meal, cihazın Türkçe sesiyle okunur.</p>
                 <p><b>Klavye:</b> ← → sure geçişi · Boşluk oynat/duraklat · F favori · R kâri değiştir · Esc kapat</p>
                 <p><b>Türkçe okunuş:</b> qurandatabase.org kaynaklı Latin harfli okunuş (fawazahmed0/quran-api üzerinden); parantez içindeki biçimler ayet durmadan devam edildiğinde okunuşu gösterir. Sayfa ve cüz bilgisi Medine mushafına göredir.</p>
                 <p><b>Kelime ve kök bilgisi:</b> Quranic Arabic Corpus (corpus.quran.com, Kais Dukes) morfoloji verisi v0.4, düzeltilmiş sürüm (github.com/mustafa0x/quran-morphology). GNU GPL lisanslıdır.</p>
-                <p><b>Taslak içerik:</b> "Taslak" etiketli metinler (sentezler, sure notları, konular, kavram açıklamaları, sure girişleri ve bölüm başlıkları) v1.8–2.1'de eklendi ve henüz gözden geçirilmedi.</p>
+                <p><b>Uygulamanın kendi metinleri:</b> Sentezler, sure notları, konular, kavram açıklamaları, sure girişleri ve bölüm başlıkları bu uygulama için yazılmıştır; ayet meali değildir.</p>
                 <p><b>Gizlilik:</b> Notlar, etiketler, ezber ve okuma istatistikleri yalnızca bu cihazda saklanır; hiçbir sunucuya gönderilmez. Uygulamanın içeriği internete yalnızca tilavet ve kelime sesleri için bağlanır.</p>
-                <p><b>Dualar ve Esmâ-i Hüsnâ:</b> Dualar, Kur'an'da dua olarak geçen ayetlerin kendisidir. Esmâ-i Hüsnâ listesi Tirmizî rivayetindeki sırayla verilmiştir; kısa anlamlar taslaktır.</p>
+                <p><b>Dualar ve Esmâ-i Hüsnâ:</b> Dualar, Kur'an'da dua olarak geçen ayetlerin kendisidir. Esmâ-i Hüsnâ listesi Tirmizî rivayetindeki sırayla verilmiştir; kısa anlamlar bu uygulama için yazılmıştır.</p>
                 <p><b>Tecvid renkleri:</b> cpfair/quran-tajweed karar ağaçları (github.com/cpfair/quran-tajweed, CC BY 4.0), uygulamanın Arapça metnine uygulanarak; yayımlanan veriyle %99,9 uyumlu. Sure adları: Tanzil.</p>
-                <p><b>Benzer ayetler ve kavram sözlüğü:</b> Ortak sözlük biçimleri ve kalıplar Quranic Arabic Corpus verisinden otomatik hesaplanır. Kavram açıklamaları, sure girişleri ve bölüm başlıkları v2.1'de eklenen taslaklardır.</p>
+                <p><b>Benzer ayetler ve kavram sözlüğü:</b> Ortak sözlük biçimleri ve kalıplar Quranic Arabic Corpus verisinden otomatik hesaplanır. Kavram açıklamaları, sure girişleri ve bölüm başlıkları bu uygulama için yazılmıştır.</p>
                 <p class="opacity-75">Yazı tipleri: Amiri, Amiri Quran, Noto Naskh Arabic, Plus Jakarta Sans, Literata (SIL OFL) · Simgeler: Font Awesome Free.</p>
             </div>
         </div>
@@ -4853,6 +4854,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             <div class="relative">
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs opacity-60"></i>
                 <input id="globalSearchInput" aria-label="Bütün metinlerde ara" type="search" autocomplete="off" placeholder="Kelime, sure adı, 2:255, sayfa 300…" class="w-full bg-transparent text-sm pl-8 pr-3 py-2 rounded-xl border border-[var(--border-color)] focus:outline-none" oninput="onGlobalSearchInput()" enterkeyhint="search">
+                <button type="button" class="ses-b" data-ses hidden aria-label="Sesle ara"><i class="fa-solid fa-microphone"></i></button>
             </div>
             <div id="gsSuggest" class="gs-suggest hidden" aria-label="Öneriler"></div>
             <div id="gsCats" class="gs-cats hidden" role="group" aria-label="Sonuçları süz"></div>
@@ -4980,7 +4982,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
     <div id="conceptsModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="cnTitle">
         <div class="lib-card max-w-2xl w-full rounded-2xl p-5 max-h-[88vh] flex flex-col shadow-2xl gap-3">
             <div class="flex justify-between items-center border-b border-[var(--border-color)] pb-2.5 gap-2">
-                <div class="min-w-0"><h3 id="cnTitle" class="text-sm font-bold text-[var(--accent-green)] flex items-center gap-2"><i class="fa-solid fa-book-atlas"></i> Kavram sözlüğü <span class="draft-badge">Taslak</span></h3><p id="cnSub" class="text-[11px] opacity-70"></p></div>
+                <div class="min-w-0"><h3 id="cnTitle" class="text-sm font-bold text-[var(--accent-green)] flex items-center gap-2"><i class="fa-solid fa-book-atlas"></i> Kavram sözlüğü</h3><p id="cnSub" class="text-[11px] opacity-70"></p></div>
                 <div class="flex gap-1.5">
                     <button type="button" id="cnBack" class="icon-btn hidden" aria-label="Kavramlara dön"><i class="fa-solid fa-arrow-left"></i></button>
                     <button type="button" onclick="closeModal('conceptsModal')" class="icon-btn" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
@@ -4988,6 +4990,15 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             </div>
             <div id="cnBody" class="overflow-y-auto custom-scroll pr-1 flex-1 min-h-[80px]"></div>
         </div>
+    </div>
+
+    <!-- v2.61: sinema modu -->
+    <div id="sinema" class="sinema hidden fixed inset-0 no-swipe" data-sahne="gece" role="dialog" aria-modal="true" aria-label="Sinema modu">
+        <i class="sn-yildiz"></i><i class="sn-yildiz"></i><svg class="sn-sems" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="200" cy="200" r="196"/><circle cx="200" cy="200" r="150"/><polygon points="394.0,200.0 352.2,230.3 379.2,274.2 329.0,286.2 337.2,337.2 286.2,329.0 274.2,379.2 230.3,352.2 200.0,394.0 169.7,352.2 125.8,379.2 113.8,329.0 62.8,337.2 71.0,286.2 20.8,274.2 47.8,230.3 6.0,200.0 47.8,169.7 20.8,125.8 71.0,113.8 62.8,62.8 113.8,71.0 125.8,20.8 169.7,47.8 200.0,6.0 230.3,47.8 274.2,20.8 286.2,71.0 337.2,62.8 329.0,113.8 379.2,125.8 352.2,169.7"/><polygon points="350.0,200.0 303.0,220.5 338.6,257.4 287.3,258.3 306.1,306.1 258.3,287.3 257.4,338.6 220.5,303.0 200.0,350.0 179.5,303.0 142.6,338.6 141.7,287.3 93.9,306.1 112.7,258.3 61.4,257.4 97.0,220.5 50.0,200.0 97.0,179.5 61.4,142.6 112.7,141.7 93.9,93.9 141.7,112.7 142.6,61.4 179.5,97.0 200.0,50.0 220.5,97.0 257.4,61.4 258.3,112.7 306.1,93.9 287.3,141.7 338.6,142.6 303.0,179.5"/><polygon points="348.0,200.0 284.8,235.1 304.7,304.7 235.1,284.8 200.0,348.0 164.9,284.8 95.3,304.7 115.2,235.1 52.0,200.0 115.2,164.9 95.3,95.3 164.9,115.2 200.0,52.0 235.1,115.2 304.7,95.3 284.8,164.9"/><polygon points="300.0,200.0 264.7,226.8 270.7,270.7 226.8,264.7 200.0,300.0 173.2,264.7 129.3,270.7 135.3,226.8 100.0,200.0 135.3,173.2 129.3,129.3 173.2,135.3 200.0,100.0 226.8,135.3 270.7,129.3 264.7,173.2"/><polygon points="298.0,200.0 278.8,215.7 290.5,237.5 266.8,244.6 269.3,269.3 244.6,266.8 237.5,290.5 215.7,278.8 200.0,298.0 184.3,278.8 162.5,290.5 155.4,266.8 130.7,269.3 133.2,244.6 109.5,237.5 121.2,215.7 102.0,200.0 121.2,184.3 109.5,162.5 133.2,155.4 130.7,130.7 155.4,133.2 162.5,109.5 184.3,121.2 200.0,102.0 215.7,121.2 237.5,109.5 244.6,133.2 269.3,130.7 266.8,155.4 290.5,162.5 278.8,184.3"/><circle cx="200" cy="200" r="42"/></svg>
+        <div id="snOrta"><p id="snAr" lang="ar" dir="rtl"></p><div id="snTrBox"><p id="snTr"></p></div></div>
+        <div class="sn-ust"><button type="button" class="sn-b" data-sn="kapat" aria-label="Sinema modunu kapat"><i class="fa-solid fa-xmark"></i></button><div><b id="snAd"></b><small><span id="snKari"></span> · <span id="snAlt"></span></small></div><button type="button" class="sn-c" id="snSahne" data-sn="sahne" aria-label="Sahneyi değiştir"><i class="fa-solid fa-palette"></i> <span>Gece</span></button></div>
+        <div class="sn-alt"><button type="button" class="sn-c" id="snMeal" data-sn="meal" aria-label="Meali de oku"><i class="fa-solid fa-language"></i> <span>Meali de oku</span></button><button type="button" class="sn-b" data-sn="geri" aria-label="Önceki ayet"><i class="fa-solid fa-backward-step"></i></button><button type="button" class="sn-b buyuk" id="snOynat" data-sn="oynat" aria-label="Oynat ya da duraklat"><i class="fa-solid fa-play"></i></button><button type="button" class="sn-b" data-sn="ileri" aria-label="Sonraki ayet"><i class="fa-solid fa-forward-step"></i></button></div>
+        <div class="sn-cz"><i id="snCizgi"></i></div>
     </div>
 
     <!-- v2.60: Ramazan, karışan ayetler, zorlanma haritası, yedek, bileşen -->
@@ -5031,7 +5042,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
     <div id="esmaModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="esmaTitle">
         <div class="lib-card max-w-2xl w-full rounded-2xl p-5 max-h-[90vh] flex flex-col shadow-2xl gap-3">
             <div class="flex justify-between items-center border-b border-[var(--border-color)] pb-2.5 gap-2">
-                <div class="min-w-0"><h3 id="esmaTitle" class="text-sm font-bold text-[var(--accent-green)] flex items-center gap-2"><i class="fa-solid fa-star"></i> Esmâ-i Hüsnâ <span class="draft-badge">Taslak</span></h3><p id="esmaSub" class="text-[11px] opacity-70"></p></div>
+                <div class="min-w-0"><h3 id="esmaTitle" class="text-sm font-bold text-[var(--accent-green)] flex items-center gap-2"><i class="fa-solid fa-star"></i> Esmâ-i Hüsnâ</h3><p id="esmaSub" class="text-[11px] opacity-70"></p></div>
                 <div class="flex gap-1.5">
                     <button type="button" id="esmaBack" class="icon-btn hidden" aria-label="İsimlere dön"><i class="fa-solid fa-arrow-left"></i></button>
                     <button type="button" onclick="closeModal('esmaModal')" class="icon-btn" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
@@ -5141,7 +5152,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 <button type="button" onclick="closeModal('sectionsModal')" class="icon-btn" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div id="secList" class="sec-list"></div>
-            <p class="text-[10.5px] opacity-60">Bölüm başlıkları taslaktır; okumayı kolaylaştırmak için konmuştur.</p>
+            <p class="text-[10.5px] opacity-60">Bölüm başlıkları okumayı kolaylaştırmak için konmuştur.</p>
         </div>
     </div>
 
@@ -6856,7 +6867,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             last: 'kameri_last_v2'
         };
 
-        const APP_VERSION = '2.60';
+        const APP_VERSION = '2.61';
         const RECITERS = {
             maher: { name: "Şeyh Mâhir el-Muaykılî", short: "Şeyh Mâhir", folders: ['MaherAlMuaiqly128kbps', 'Maher_AlMuaiqly_64kbps'] },
             huzeyfi: { name: "Şeyh Ali el-Huzeyfî", short: "Şeyh Huzeyfî", folders: ['Hudhaify_128kbps', 'Hudhaify_64kbps', 'Hudhaify_32kbps'] },
@@ -6988,7 +6999,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             yuce: ['chkYuce', 'cardYuce'],
             roots: ['chkRoots', 'rootGlossarySection']
         };
-        const MODAL_IDS = ['n6Modal', 'kissaModal', 'ozetModal', 'collModal', 'nuzulModal', 'notesExportModal', 'confirmModal', 'discoverModal', 'mealEditModal', 'whatsNewModal', 'studyModal', 'relModal', 'downloadsModal', 'meanModal', 'tecvidModal', 'sectionsModal', 'debatesModal', 'sleepModal', 'imageModal', 'todayModal', 'duasModal', 'esmaModal', 'onboardModal', 'tajweedModal', 'conceptsModal', 'hubModal', 'tagModal', 'ayahMenuModal', 'rootModal', 'hatimModal', 'topicsModal', 'bookmarksModal', 'hifzModal', 'rootCardsModal', 'statsModal', 'notesSearchModal', 'settingsModal', 'versionModal', 'globalSearchModal', 'ayahNoteModal'];
+        const MODAL_IDS = ['sinema', 'n6Modal', 'kissaModal', 'ozetModal', 'collModal', 'nuzulModal', 'notesExportModal', 'confirmModal', 'discoverModal', 'mealEditModal', 'whatsNewModal', 'studyModal', 'relModal', 'downloadsModal', 'meanModal', 'tecvidModal', 'sectionsModal', 'debatesModal', 'sleepModal', 'imageModal', 'todayModal', 'duasModal', 'esmaModal', 'onboardModal', 'tajweedModal', 'conceptsModal', 'hubModal', 'tagModal', 'ayahMenuModal', 'rootModal', 'hatimModal', 'topicsModal', 'bookmarksModal', 'hifzModal', 'rootCardsModal', 'statsModal', 'notesSearchModal', 'settingsModal', 'versionModal', 'globalSearchModal', 'ayahNoteModal'];
         const TEXT_FIELDS = ['name', 'synthesis', 'noteContext', 'noteHistory', 'tradition', 'truth', 'modern'];
         const EMPTY_TEXT = 'Bu meal metni yüklenemedi.';
         const EMPTY_SYNTHESIS = 'Bu sure için bağlamsal sentez meali henüz hazırlanmadı. Şimdilik Fâtiha ve 86–114. sureler için var. Mealleri yukarıda ayet ayet karşılaştırabilirsin.';
@@ -8528,7 +8539,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 };
                 let mealHtml = (showOku && s.oku && s.oku[i] ? '<p class="ayah-oku" lang="tr">' + okuHtml(s.oku[i]) + '</p>' : '') + mealPara(mainKey, true);
                 let extraHtml = '';
-                if (s.synthesisAyah && state.settings.ayahMeals.synthesis && s.synthesisAyah[i]) extraHtml += '<p class="ayah-meal is-synth"><span class="meal-tag t-synth">Sentez (taslak)</span>' + escapeHtml(s.synthesisAyah[i]) + '</p>';
+                if (s.synthesisAyah && state.settings.ayahMeals.synthesis && s.synthesisAyah[i]) extraHtml += '<p class="ayah-meal is-synth"><span class="meal-tag t-synth">Sentez</span>' + escapeHtml(s.synthesisAyah[i]) + '</p>';
                 extras.forEach(function (key) { extraHtml += mealPara(key, false); });
                 if (extraHtml) {
                     const lbl = (s.synthesisAyah && state.settings.ayahMeals.synthesis && s.synthesisAyah[i] ? ['Sentez'] : []).concat(extrasLbl).join(' · ');
@@ -9258,7 +9269,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         const DC_TILES = [
             ['topics', 'fa-layer-group', 'Konulu meal', function () { return TOPICS.length + ' konu, ayetleriyle'; }],
             ['index', 'fa-arrow-down-a-z', 'A–Z konu indeksi', function () { return YUCE_INDEX.idx.length + ' başlık · Yüce Kur\'an'; }],
-            ['concepts', 'fa-book-atlas', 'Kavram sözlüğü', function () { return '45 temel kavram (taslak)'; }],
+            ['concepts', 'fa-book-atlas', 'Kavram sözlüğü', function () { return '45 temel kavram'; }],
             ['debates', 'fa-scale-balanced', 'Tartışmalı meseleler', function () { return debatesData.length + ' mesele, açıklamalı'; }],
             ['duas', 'fa-hands-praying', 'Kur\'an duaları', function () { return DUAS.length + ' dua'; }],
             ['esma', 'fa-star', 'Esmâ-i Hüsnâ', function () { return '99 isim'; }],
@@ -9375,8 +9386,12 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         /* ---------- v2.17: Neler yeni ---------- */
         const SEEN_VER_KEY = 'kameri_seen_ver_v1';
         const WHATS_NEW = {
-            v: '2.60',
+            v: '2.61',
             items: [
+                ['fa-clapperboard', 'Sinema modu', 'Ayet tam ekran, okunan kelime yanar. Dört sahne: Gece, Zümrüt, Şafak, Siyah. Oku penceresinde ve Dinle ekranında.'],
+                ['fa-highlighter', 'Kelime takibi 22 kâride', 'Mâhir, Huzeyfî, Sudeys, Abdulbâsıt, Husarî, Minşâvî ve ötekiler: hangi kâriyi seçersen seç okunan kelime yanar.'],
+                ['fa-microphone', 'Sesli arama', '"Bakara 255", "Yâsîn dinle", "yirminci cüz" de; açılsın. Arama penceresindeki mikrofonda.'],
+                ['fa-star-and-crescent', 'Mübarek günler', 'Kandillere, Ramazan\'a ve bayramlara kaç gün kaldı; her gün için bir ayet.'],
                 ['fa-moon', 'Ramazan', 'Otuz günde hatim: her günün cüzü, sayfaları ve bir Kur\'an duası hazır. Oku penceresinde.'],
                 ['fa-code-compare', 'Karışan ayetler', 'Birbirine benzeyen ayetler yan yana, farklı kelimeler renkli. "Hangisi?" sınavıyla kendini dene. Ezberim sayfasında.'],
                 ['fa-table-cells', 'Zorlanma haritası', '114 surede ezberin nerede sağlam, nerede zayıf tek bakışta görünür; zorlandıklarını tek dokunuşla çalış.'],
@@ -12342,7 +12357,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             imgAyah = ayah; imgCtx = null;
             const sel = $('imgMeal');
             const opts = mealOptsOrdered();
-            if (current().synthesisAyah) opts.push(['synthesis', 'Sentez (taslak)']);
+            if (current().synthesisAyah) opts.push(['synthesis', 'Sentez']);
             sel.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
             sel.value = state.settings.mainMeal;
             $('imgAr').checked = true;
@@ -12506,7 +12521,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             const multi = R.a2 > R.a1, withAr = $('imgAr').checked;
             const size = { post: [1080, 1350], story: [1080, 1920], square: [1080, 1080] }[$('imgSize').value] || [1080, 1350];
             const theme = { green: ['#123a2f', '#1b4d3e', '#f6e7b4', '#fffdf7', '#d9c48a'], cream: ['#f3eee4', '#fffcf7', '#1b4d3e', '#2a2620', '#b8922e'], night: ['#0b0f0e', '#18211e', '#7fe0c0', '#e6e4df', '#e8c547'], navy: ['#0d1b2e', '#1a2f4d', '#f0d48a', '#f5f1e6', '#d4af37'], paper: ['#efe4cc', '#f8f0dc', '#6b3a1f', '#2b2118', '#a0703a'], rose: ['#f6e9e6', '#fff8f5', '#8a3b4a', '#3a2a2c', '#c08497'] }[$('imgTheme').value] || N6_TEMA[$('imgTheme').value] || [ '#123a2f', '#1b4d3e', '#f6e7b4', '#fffdf7', '#d9c48a'];
-            let mealKey = $('imgMeal').value;
+            let mealKey = $('imgMeal').value || 'yuce';
             if (mealKey === 'synthesis' && (multi || !s.synthesisAyah)) mealKey = 'yuce';
             let ar = '', meal = '';
             const mf = MEAL_FIELD[mealKey];
@@ -12516,7 +12531,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 else { const g = s.groups && s.groups[mf] ? s.groups[mf][x - 1] : null; if (!g || g.start === x || x === R.a1) meal += (multi ? supNum(x) + ' ' : '') + withPunct(s.tr[mf][x - 1]) + ' '; }
             }
             meal = meal.trim();
-            const mealName = mealKey === 'synthesis' ? 'Bağlamsal sentez (taslak)' : MEAL_SHORT[mealKey];
+            const mealName = mealKey === 'synthesis' ? 'Bağlamsal sentez' : MEAL_SHORT[mealKey];
             const c = document.createElement('canvas');
             c.width = size[0]; c.height = size[1];
             const ctx = c.getContext('2d');
@@ -13432,7 +13447,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 const s = findSurah(sid);
                 let gloss = null;
                 corpus.forEach(function (x) { x.roots.forEach(function (g) { if (!gloss && rootKey(g.root) === rootKey(r[0])) gloss = g; }); });
-                const mean = ROOT_MEAN[r[0]] || (ROOT_EXT[r[0]] ? [ROOT_EXT[r[0]], 'kısa anlam (taslak)'] : null);
+                const mean = ROOT_MEAN[r[0]] || (ROOT_EXT[r[0]] ? [ROOT_EXT[r[0]], 'kısa anlam'] : null);
                 back = '<div class="rc-back">' + (mean ? '<div class="rc-mean"><b>' + escapeHtml(mean[0]) + '</b><span>' + escapeHtml(mean[1]) + '</span></div>' : '') + '<div class="text-sm"><b>' + r[1] + '</b> kez, <b>' + r[2].length + '</b> ayette geçer.</div>' +
                     (gloss && !mean ? '<div class="word-gloss"><b>' + escapeHtml(gloss.word) + ':</b> ' + escapeHtml(gloss.meaning) + '</div>' : '') +
                     (s && s.loaded ? '<div class="text-xs opacity-75">İlk geçtiği yer: ' + escapeHtml(s.name) + ', ' + a + '. ayet</div><div class="cmp-ar" lang="ar" dir="rtl" style="font-size:22px">' + escapeHtml(s.ar[a - 1]) + '</div><div class="text-xs opacity-85">' + escapeHtml(withPunct(s.tr.yuc[a - 1])) + ' <span class="opacity-70">(Yüce Kur\'an)</span></div>' : '') +
@@ -14009,7 +14024,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             const open = introOpen();
             box.classList.remove('hidden');
             box.classList.toggle('is-open', open);
-            box.innerHTML = '<button type="button" class="si-head" data-si="toggle" aria-expanded="' + open + '"><span><i class="fa-solid fa-circle-info"></i> Bu sure hakkında <span class="draft-badge">Taslak</span></span><i class="fa-solid fa-chevron-down si-caret"></i></button>' +
+            box.innerHTML = '<button type="button" class="si-head" data-si="toggle" aria-expanded="' + open + '"><span><i class="fa-solid fa-circle-info"></i> Bu sure hakkında</span><i class="fa-solid fa-chevron-down si-caret"></i></button>' +
                 '<div class="si-body"><p class="si-text">' + escapeHtml(d.i) + '</p>' +
                 (d.s && d.s.length ? '<button type="button" class="chip si-secs-btn" data-si="secs"><i class="fa-solid fa-list-ul"></i> Bölümler <small>' + d.s.length + '</small><i class="fa-solid fa-chevron-right si-go"></i></button>' : '') +
                 '</div>';
@@ -14062,6 +14077,8 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 ['discover', 'fa-compass', 'Keşfet', 'Konular, A–Z indeks, kavramlar, meseleler, dualar, esmâ, özlü söz'],
                 ['nuzul', 'fa-mountain-sun', 'İniş sırasıyla oku', 'Sureler nüzul sırasına göre'],
                 ['ramazan', 'fa-moon', 'Ramazan', '30 günde hatim, günün duası'],
+                ['sinema', 'fa-clapperboard', 'Sinema modu', 'Tam ekran ayet, okunan kelime yanar'],
+                ['gunler', 'fa-star-and-crescent', 'Mübarek günler', 'Kandillere kaç gün kaldı'],
                 ['view', 'fa-align-right', 'Görünüm', 'Ayet ayet ⇄ mushaf'],
                 ['tajweed', 'fa-palette', 'Tecvid renkleri', ''],
                 ['focus', 'fa-eye', 'Odak modu', 'Yalnızca metin'],
@@ -14143,6 +14160,8 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 case 'exportNotes': openNotesExport(); break;
                 case 'yedek': n6Open('yedek'); break;
                 case 'ramazan': n6Open('ramazan'); break;
+                case 'gunler': n6Open('gunler'); break;
+                case 'sinema': openSinema(); break;
                 case 'backup': exportNotesBackup(); break;
                 case 'shareBackup': shareBackup(); break;
                 case 'restore': $('importBackupInput').click(); break;
@@ -16251,7 +16270,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 '<div class="mean-h"><i class="fa-solid fa-spell-check"></i> Kelime kelime · kökler<button type="button" class="chip" data-mwall="1"><i class="fa-solid fa-volume-high"></i> Kelime kelime dinle</button></div>' +
                 (wbw.cache[c.sid] ? '<div class="mean-inter" lang="ar" dir="rtl" aria-label="Kelime kelime meal">' + inter.join('') + '</div>' : '') +
                 '<div class="mean-words">' + rows.join('') + '</div>' +
-                '<p class="mean-src">Kök anlamları kısa açıklamalardır (taslak); kelime ve kök bilgisi Quranic Arabic Corpus morfolojisinden.</p>';
+                '<p class="mean-src">Kök anlamları kısa açıklamalardır; kelime ve kök bilgisi Quranic Arabic Corpus morfolojisinden.</p>';
             const f = $('meanBody').querySelector('.mw.is-focus');
             if (f) setTimeout(function () { try { f.scrollIntoView({ block: 'center' }); } catch (e) {} }, 60);
         }
@@ -16420,7 +16439,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                     }).join('');
             }).join('') + '</div>' +
                 '<div class="tq-links"><button type="button" data-ttool="table"><i class="fa-solid fa-table-list"></i> Kurallar özeti</button><button type="button" data-ttool="map"><i class="fa-solid fa-map-location-dot"></i> Mahreç haritası</button><button type="button" data-ttool="mixed"><i class="fa-solid fa-shuffle"></i> Karışık alıştırma</button></div>' +
-                '<p class="tcv-note"><span class="draft-badge">Taslak</span> İlk iki ders video ile gelir; anlatımlar Hafs rivayetine göre sade bir dille yazıldı, örnekler mushaftaki ayetlerden seçildi. Tecvid en iyi bir hocadan dinleyerek öğrenilir; bu bölüm ona yardımcı olmak içindir.</p></div>';
+                '<p class="tcv-note">İlk iki ders video ile gelir; anlatımlar Hafs rivayetine göre sade bir dille yazıldı, örnekler mushaftaki ayetlerden seçildi. Tecvid en iyi bir hocadan dinleyerek öğrenilir; bu bölüm ona yardımcı olmak içindir.</p></div>';
             tqShow(html, 1);
         }
 
@@ -18377,7 +18396,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             yok: ['tr-yok', 'Veri yok', 'Bu bilgi uygulamada yok; uydurulmadı']
         };
         /* v2.30: satır satır rozetler ekranı kalabalıklaştırıyordu; yalnız "Taslak" kaldı, gerisi Ayrıntı'nın altındaki tek notta */
-        function amTrust(k) { const t = k === 'taslak' ? AM_TRUST[k] : null; return t ? '<span class="am-trust ' + t[0] + '" title="' + escapeHtml(t[2]) + '">' + t[1] + '</span>' : ''; }
+        function amTrust(k) { const t = null;   /* v2.61: taslak rozetleri kalktı */ return t ? '<span class="am-trust ' + t[0] + '" title="' + escapeHtml(t[2]) + '">' + t[1] + '</span>' : ''; }
         function amSec(title, body, trust, icon, open) {
             return '<section class="kl-sec"><h4>' + (icon ? '<i class="fa-solid ' + icon + '" aria-hidden="true"></i> ' : '') + title + (trust ? ' ' + amTrust(trust) : '') + '</h4>' + body + '</section>';
         }
@@ -18469,7 +18488,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             const texts = MEAL_KEYS.map(function (k) { return withPunct(s.tr[MEAL_FIELD[k]][i] || ''); });
             let h = '<div class="cmp-ar" lang="ar" dir="rtl">' + escapeHtml(s.ar[i]) + '</div>';
             if (s.oku && s.oku[i]) h += '<p class="ayah-oku">' + okuHtml(s.oku[i]) + '</p>';
-            if (s.synthesisAyah && s.synthesisAyah[i]) h += '<div class="cmp-card cmp-synth"><div class="meal-card-title">Bağlamsal sentez (taslak)</div><p class="meal-text">' + escapeHtml(s.synthesisAyah[i]) + '</p></div>';
+            if (s.synthesisAyah && s.synthesisAyah[i]) h += '<div class="cmp-card cmp-synth"><div class="meal-card-title">Bağlamsal sentez</div><p class="meal-text">' + escapeHtml(s.synthesisAyah[i]) + '</p></div>';
             h += cmpCommonHtml(texts.filter(Boolean));
             h += '<div class="cmp-grid">' + MEAL_KEYS.map(function (k, j) {
                 const others = texts.filter(function (_, x) { return x !== j; });
@@ -18726,7 +18745,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 '<li><b>Geçiş sayıları ve dağılımlar</b> ' + amTrust('veri') + '<small>Uygulamadaki Arapça metinden sayıldı.</small></li>' +
                 '<li><b>Vezin ve transkripsiyon</b> ' + amTrust('hesap') + '<small>Kurala dayalı otomatik hesap; illetli köklerde vezin hesaplanmaz.</small></li>' +
                 '<li><b>Kısa kök anlamı</b> ' + amTrust('sozluk') + '<small>Uygulamanın kök sözlüğü; sözlük maddesinin yerini tutmaz.</small></li>' +
-                '<li><b>Temel kavram incelemeleri</b> ' + amTrust('taslak') + '<small>TDV İslâm Ansiklopedisi maddelerine ve klasik sözlük tanımlarına dayanarak yazıldı; her maddede kaynak var. Hoca kontrolünden geçmedi.</small></li></ul>', '', 'fa-shield-halved');
+                '<li><b>Temel kavram incelemeleri</b> ' + amTrust('taslak') + '<small>TDV İslâm Ansiklopedisi maddelerine ve klasik sözlük tanımlarına dayanarak yazıldı; her maddede kaynak var.</small></li></ul>', '', 'fa-shield-halved');
             return h;
         }
 
@@ -18749,7 +18768,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             if (c.senses) h += '<h5>Anlam katmanları ve örnek ayetler</h5><ul class="kl-senses">' + c.senses.map(function (x) { return '<li><b>' + escapeHtml(x[0]) + '</b> ' + escapeHtml(x[1]) + (x[2] ? ' <small>' + x[2].map(function (r) { return '<button type="button" class="link-btn" data-amjump="' + r + '">' + escapeHtml(amRef(+r.split(':')[0], +r.split(':')[1])) + '</button>'; }).join(' ') + '</small>' : '') + '</li>'; }).join('') + '</ul>';
             if (c.debate) h += '<h5>Görüş ayrılıkları</h5><p>' + escapeHtml(c.debate) + '</p>';
             h += '<h5>Kaynaklar</h5><ul class="kl-src">' + c.src.map(function (x) { return '<li>' + (x[1] ? '<a data-ext href="' + escapeHtml(x[1]) + '" target="_blank" rel="noopener">' + escapeHtml(x[0]) + '</a>' : escapeHtml(x[0])) + '</li>'; }).join('') + '</ul>';
-            h += '<p class="am-hint">' + amTrust('taslak') + ' Bu inceleme kaynaklardaki bilgilere dayanarak hazırlandı; yorum kısımları hoca kontrolünden geçmedi. Hatalı ya da eksik bulduğun yeri notuna yazabilirsin.</p></div>';
+            h += '<p class="am-hint">' + amTrust('taslak') + ' Bu inceleme kaynaklardaki bilgilere dayanarak hazırlandı. Hatalı ya da eksik bulduğun yeri notuna yazabilirsin.</p></div>';
             return h;
         }
         function openCoreConcept(k) {
@@ -20579,7 +20598,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 v.innerHTML = '<button type="button" class="listen-x" data-lv="close" aria-label="Kapat"><i class="fa-solid fa-chevron-down"></i></button>' +
                     '<div class="listen-now"><small id="lvSurah"></small><b id="lvAyah"></b><p id="lvAr" lang="ar" dir="rtl"></p><p id="lvTr"></p></div>' +
                     '<div class="listen-ctl"><button type="button" data-lv="prev" aria-label="Önceki ayet"><i class="fa-solid fa-backward-step"></i></button><button type="button" data-lv="play" class="listen-play" aria-label="Çal / duraklat"><i class="fa-solid fa-play"></i></button><button type="button" data-lv="next" aria-label="Sonraki ayet"><i class="fa-solid fa-forward-step"></i></button></div>' +
-                    '<div class="listen-opts"><button type="button" class="chip" data-lv="meal"></button><button type="button" class="chip" data-lv="sleep"><i class="fa-solid fa-moon" aria-hidden="true"></i> Uyku zamanlayıcısı</button><button type="button" class="chip" data-lv="namaz"><i class="fa-solid fa-person-praying" aria-hidden="true"></i> Namaz sureleri</button></div>' +
+                    '<div class="listen-opts"><button type="button" class="chip" data-lv="meal"></button><button type="button" class="chip" data-lv="sinema"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i> Sinema</button><button type="button" class="chip" data-lv="sleep"><i class="fa-solid fa-moon" aria-hidden="true"></i> Uyku zamanlayıcısı</button><button type="button" class="chip" data-lv="namaz"><i class="fa-solid fa-person-praying" aria-hidden="true"></i> Namaz sureleri</button></div>' +
                     '<p class="listen-hint">Ekran açık kalır; telefonu cebine koyunca da bildirimden kontrol edebilirsin.</p>';
                 document.body.appendChild(v);
                 v.addEventListener('click', function (e) {
@@ -20591,6 +20610,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                     else if (k === 'prev') { if (player.active && player.pos > 0) { player.pos--; loadAndPlay(); } }
                     else if (k === 'meal') { state.settings.mealAfter = !state.settings.mealAfter; saveSettings(true); if ($('chkMealAfter')) $('chkMealAfter').checked = !!state.settings.mealAfter; listenSync(); showToast(state.settings.mealAfter ? 'Her ayetten sonra Türkçe meali de okunur' : 'Yalnız tilavet', 1800); }
                     else if (k === 'sleep') openSleep();
+                    else if (k === 'sinema') { closeListen(); openSinema(); }
                     else if (k === 'namaz') { closeListen(); openCollections('namaz'); }
                 });
             }
@@ -20862,6 +20882,8 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             }
             if (g === 'daily') { closeAll(); openToday(); return true; }
             if (g === 'ezber') { closeAll(); openEzberim(); return true; }
+            if (g === 'ramazan') { closeAll(); n6Open('ramazan'); return true; }
+            if (g === 'sinema') { closeAll(); openSinema(); return true; }
             if (g === 'listen') { closeAll(); if (!player.active) startRecitation(state.lastAyah || 1); else if (audio.paused) togglePlayPause(); openListen(); return true; }
             if (g === 'search') { closeAll(); openGlobalSearchModal(); return true; }
             if (g.indexOf('q:') === 0) {
@@ -22068,7 +22090,7 @@ function eyRender() {
             (ey.shown ? '<p class="ey-meal">' + escapeHtml(M.text) + '</p>' : '<p class="ey-meal is-cue"><small style="opacity:.7">Meal ipucu:</small> ' + escapeHtml(M.text) + '</p>');
         acts = ey.shown ? eyGradesHtml() : '<div class="ey-acts"><button type="button" class="ey-btn" data-ey="show"><i class="fa-solid fa-eye"></i> Göster</button></div>';
     } else if (ey.step === 'dinle') {
-        body = '<div class="ey-title"><i class="fa-solid fa-headphones"></i> Dinle ve takip et</div><p class="ey-sub">' + (eyVoice() === 'alafasy' ? 'Okunan kelime yanar, gözünle onu takip et.' : 'Kâriyi dinlerken gözünle kelimeleri takip et.') + ' Her okumadan sonra bırakılan boşlukta sen de tekrar et.</p>' +
+        body = '<div class="ey-title"><i class="fa-solid fa-headphones"></i> Dinle ve takip et</div><p class="ey-sub">' + (kzHas(eyVoice()) ? 'Okunan kelime yanar, gözünle onu takip et.' : 'Kâriyi dinlerken gözünle kelimeleri takip et.') + ' Her okumadan sonra bırakılan boşlukta sen de tekrar et.</p>' +
             '<div class="ey-ar" lang="ar" dir="rtl">' + eyArHtml(s, a) + '</div>' +
             (s.oku && s.oku[a - 1] ? '<p class="ey-oku">' + okuHtml(s.oku[a - 1]) + '</p>' : '') + eyAudioHtml();
         acts = '<div class="ey-acts"><button type="button" class="ey-btn" data-ey="next"><i class="fa-solid fa-arrow-right"></i> Anlamına geç</button></div>';
@@ -22377,23 +22399,27 @@ body.no-motion .tab-bar .tb-play.is-playing::after { animation: none !important;
 </style>
 <script>
 /* =====================================================================
-   v2.59: KELİME TAKİBİ (Afâsî) + ÇEVRİMDIŞI EZBER SESİ
-   Zamanlar data/kz-afasi.js'ten, ilk gerektiğinde yüklenir. Kayıt: everyayah Alafasy.
+   v2.59: KELİME TAKİBİ + ÇEVRİMDIŞI EZBER SESİ (v2.61: 22 kâri)
    ===================================================================== */
 const KZ = { load: null, key: '', seq: null, raf: 0, on: null };
-function kzLoad() {
-    if (window.__kameriKZ) return Promise.resolve(window.__kameriKZ);
-    if (!KZ.load) KZ.load = new Promise(function (res) {
-        const t = document.createElement('script'); t.src = 'data/kz-afasi.js';
-        t.onload = function () { res(window.__kameriKZ || null); };
-        t.onerror = function () { KZ.load = null; res(null); };
+const KZ_REC = ['maher', 'huzeyfi', 'alafasy', 'basit', 'sudais', 'husary', 'minshawy', 'shuraym', 'ghamdi', 'dossary', 'qatami', 'shatri', 'ajamy', 'ayyoub', 'abbad', 'rifai', 'jibreel', 'basfar', 'basitMj', 'minshawyMj', 'husaryMj', 'husaryMu'];
+function kzHas(r) { return KZ_REC.indexOf(r) !== -1; }
+/* v2.61: her kârinin zamanları kendi dosyasında (data/kz/<kâri>.js), ilk gerektiğinde yüklenir */
+function kzLoad(r) {
+    r = r || recKey(); if (!kzHas(r)) return Promise.resolve(null);
+    if (window.__kameriKZ && window.__kameriKZ[r]) return Promise.resolve(window.__kameriKZ[r]);
+    KZ.load = KZ.load || {};
+    if (!KZ.load[r]) KZ.load[r] = new Promise(function (res) {
+        const t = document.createElement('script'); t.src = 'data/kz/' + r + '.js';
+        t.onload = function () { res((window.__kameriKZ || {})[r] || null); };
+        t.onerror = function () { delete KZ.load[r]; res(null); };
         document.head.appendChild(t);
     });
-    return KZ.load;
+    return KZ.load[r];
 }
 /* { t: [başlangıç ms], w: [[ilk, son] kelime], end: ms } */
-function kzParse(sid, a) {
-    const D = window.__kameriKZ, r = D && D[sid] && D[sid].split(';')[a - 1];
+function kzParse(rec, sid, a) {
+    const D = (window.__kameriKZ || {})[rec], r = D && D[sid] && D[sid].split(';')[a - 1];
     if (!r) return null;
     const n = function (x) { return parseInt(x, 36) * 10; }, t = [], w = [];
     if (r[0] === '!') {
@@ -22408,21 +22434,23 @@ function kzParse(sid, a) {
 function kzClear() { document.querySelectorAll('.w.is-now, .ey-w.is-now').forEach(function (x) { x.classList.remove('is-now'); }); KZ.on = null; }
 function kzStop() { cancelAnimationFrame(KZ.raf); KZ.raf = 0; if (KZ.on !== null) kzClear(); }
 function kzBox(it) {
+    if (isModalOpen('sinema')) return SN.key === it.s + ':' + it.a ? $('snAr') : null;
     if (typeof ey !== 'undefined' && ey && isModalOpen('hifzModal')) return ey.sid === it.s && ey.a === it.a && (ey.step === 'dinle' || ey.step === 'anla') && !ey.review ? document.querySelector('#hifzBody .ey-ar') : null;
     return it.s === current().id && state.settings.viewMode === 'ayah' ? $('ayah-' + it.a) : null;
 }
 function kzTick() {
     KZ.raf = 0;
     const it = player.active && !player.speakingMeal && !audio.paused ? player.queue[player.pos] : null;
-    if (!it || it.basmala || recKey() !== 'alafasy') { kzStop(); return; }
-    const key = it.s + ':' + it.a;
-    if (KZ.key !== key) { KZ.key = key; KZ.seq = kzParse(it.s, it.a); kzClear(); }
+    const rec = recKey();
+    if (!it || it.basmala || !(window.__kameriKZ || {})[rec]) { kzStop(); return; }
+    const key = rec + it.s + ':' + it.a;
+    if (KZ.key !== key) { KZ.key = key; KZ.seq = kzParse(rec, it.s, it.a); kzClear(); }
     const q = KZ.seq;
     if (q) {
         const ms = audio.currentTime * 1000 + 40;
         let i = -1;
         if (ms < q.end + 120) for (let k = 0; k < q.t.length && q.t[k] <= ms; k++) i = k;
-        const box = kzBox(it), sel = box && box.classList.contains('ey-ar') ? ['.ey-w', 'data-k'] : ['.w', 'data-wi'];
+        const box = kzBox(it), sel = box && (box.classList.contains('ey-ar') || box.id === 'snAr') ? ['.ey-w', 'data-k'] : ['.w', 'data-wi'];
         const on = i < 0 || !box ? '' : key + '#' + i;
         const live = on && box.querySelector(sel[0] + '.is-now');   /* ekran yeniden çizildiyse yeniden işaretle */
         if (on !== KZ.on || (on && !live)) {
@@ -22433,7 +22461,7 @@ function kzTick() {
     KZ.raf = requestAnimationFrame(kzTick);
 }
 function kzStart() {
-    if (!player.active || recKey() !== 'alafasy') return;
+    if (!player.active || !kzHas(recKey())) return;
     kzLoad().then(function (d) { if (d && !KZ.raf && player.active) KZ.raf = requestAnimationFrame(kzTick); });
 }
 audio.addEventListener('playing', kzStart);
@@ -22443,7 +22471,7 @@ audio.addEventListener('playing', kzStart);
 function eyVoice() { const v = eyData().voice; return v === 'own' ? state.settings.reciter : 'alafasy'; }
 function eyVoiceHtml() {
     const own = state.settings.reciter, v = eyVoice();
-    return '<div class="ey-vo"><button type="button" class="chip' + (v === 'alafasy' ? ' chip-active' : '') + '" data-eyvo="alafasy" aria-pressed="' + (v === 'alafasy') + '">Afâsî · kelime takipli</button>' +
+    return '<div class="ey-vo"><button type="button" class="chip' + (v === 'alafasy' ? ' chip-active' : '') + '" data-eyvo="alafasy" aria-pressed="' + (v === 'alafasy') + '">Afâsî</button>' +
         (own !== 'alafasy' ? '<button type="button" class="chip' + (v === own ? ' chip-active' : '') + '" data-eyvo="own" aria-pressed="' + (v === own) + '">' + escapeHtml(RECITERS[own].short) + '</button>' : '') + eyDlHtml([ey.sid]) + '</div>';
 }
 const EYDL = { ids: '', done: 0, total: 0 };   /* süren indirme */
@@ -22451,7 +22479,7 @@ function eyDlHtml(ids) { return '<button type="button" class="ey-dl" data-eydl="
 /* yaklaşık boyut: Afâsî 128 kbps'te kesin süreden, diğerlerinde ayet başına ortalamadan */
 function eyDlBytes(ids) {
     let b = 0;
-    ids.forEach(function (sid) { const n = findSurah(sid).ayahs; if (eyVoice() === 'alafasy' && window.__kameriKZ) for (let a = 1; a <= n; a++) { const q = kzParse(sid, a); b += q ? q.end * 16 : 1e5; } else b += n * 1.3e5; });
+    ids.forEach(function (sid) { const n = findSurah(sid).ayahs; if (eyVoice() === 'alafasy' && window.__kameriKZ && window.__kameriKZ.alafasy) for (let a = 1; a <= n; a++) { const q = kzParse('alafasy', sid, a); b += q ? q.end * 16 : 1e5; } else b += n * 1.3e5; });
     return b;
 }
 function eyDlPaint(btn, st) {
@@ -22466,7 +22494,7 @@ function eyDlSync() {
         const v = eyVoice(), key = btn.getAttribute('data-eydl'), ids = key.split(',').map(Number);
         if (EYDL.ids === key) { eyDlPaint(btn, { k: 'run', done: EYDL.done, total: EYDL.total }); return; }
         if (EYDL.ids) return;
-        Promise.all([audioCache.summary().catch(function () { return {}; }), kzLoad()]).then(function (r) {
+        Promise.all([audioCache.summary().catch(function () { return {}; }), kzLoad(eyVoice())]).then(function (r) {
             const R = r[0][v] || {}, ok = ids.every(function (sid) { return ((R[sid] || {}).n || 0) >= findSurah(sid).ayahs; });
             if (btn.isConnected && EYDL.ids !== key) eyDlPaint(btn, ok ? { k: 'ok' } : { k: 'no', bytes: eyDlBytes(ids) });
         });
@@ -23048,6 +23076,398 @@ document.addEventListener('change', function (e) {
     document.addEventListener('visibilitychange', function () { if (!document.hidden) skFetch(); });
     setTimeout(function () { try { oyAuto(false); } catch (e) { kmWarn('otomatik yedek', e); } }, 12000);
 })();
+</script>
+<style id="v261Css">
+/* v2.61 */
+.header-title .header-surah i { font-size: 9px !important; margin-left: 1px; }
+.sinema { background: #070d1f; color: #f4f1e8; overflow: hidden; user-select: none; -webkit-user-select: none; z-index: 70; }
+.sinema::before { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 8%, #24386e 0%, #0f1a3a 45%, #060b1a 100%); transition: opacity .8s; }
+.sinema[data-sahne="zumrut"]::before { background: radial-gradient(120% 85% at 50% 18%, #1f6a53 0%, #0f3a2d 48%, #061a14 100%); }
+.sinema[data-sahne="safak"]::before { background: linear-gradient(180deg, #171433 0%, #4a2a55 46%, #a4586a 78%, #e2a06f 100%); }
+.sinema[data-sahne="siyah"]::before { background: #000; }
+.sn-yildiz { position: absolute; left: 0; top: 0; width: 1.6px; height: 1.6px; border-radius: 50%; opacity: 0; transition: opacity 1s; }
+.sinema[data-sahne="gece"] .sn-yildiz { opacity: .9; } .sinema[data-sahne="safak"] .sn-yildiz { opacity: .35; }
+.sinema[data-sahne="gece"] .sn-yildiz + .sn-yildiz { animation: snKirp 5s ease-in-out infinite alternate; }
+@keyframes snKirp { from { opacity: .25; } to { opacity: 1; } }
+.sn-sems { position: absolute; left: 50%; top: 46%; width: min(120vw, 92vh); height: min(120vw, 92vh); margin: calc(min(120vw, 92vh) / -2) 0 0 calc(min(120vw, 92vh) / -2); opacity: .1; color: #e6c768; animation: snDon 260s linear infinite; }
+.sinema[data-sahne="siyah"] .sn-sems { opacity: .05; }
+@keyframes snDon { to { transform: rotate(360deg); } }
+#snOrta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vh; padding: 76px max(24px, 7vw) 118px; text-align: center; }
+#snAr { font-family: var(--arabic-font, 'Amiri Quran', serif); line-height: 2.05; direction: rtl; margin: 0; max-width: 1100px; color: #f8efd6; transition: opacity .5s; text-shadow: 0 2px 22px rgba(0,0,0,.35); }
+#snAr .ey-w { border-radius: 12px; padding: 0 .08em; transition: color .18s, background-color .18s, box-shadow .18s; }
+#snAr .ey-w.is-now { color: #fff; background: rgba(230,199,104,.3); box-shadow: 0 0 0 3px rgba(230,199,104,.3); }
+.sn-mk { font-style: normal; opacity: .7; } .sn-no { font-family: 'Amiri Quran', serif; font-size: .72em; color: #e6c768; }
+#snTrBox { max-height: 27vh; overflow: hidden; padding: 6px 0 14px; -webkit-mask-image: linear-gradient(180deg, transparent, #000 10px, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(180deg, transparent, #000 10px, #000 calc(100% - 22px), transparent); max-width: 820px; flex: none; }
+#snTr { margin: 0; font-family: 'Literata', Georgia, serif; line-height: 1.6; opacity: .86; transition: opacity .5s, color .5s; }
+.sinema.is-meal #snAr { opacity: .42; } .sinema.is-meal #snTr { opacity: 1; color: #fff6dc; }
+.sn-gir #snAr, .sn-gir #snTr { animation: snGir .7s ease both; } .sn-gir #snTr { animation-delay: .12s; } #snAr.sn-don { animation: snGir .45s ease both; }
+@keyframes snGir { from { opacity: 0; transform: translateY(10px); } }
+.sn-ust, .sn-alt { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: 14px 16px; transition: opacity .45s, transform .45s; }
+.sn-ust { top: 0; background: linear-gradient(180deg, rgba(0,0,0,.45), transparent); } .sn-ust > div { flex: 1; min-width: 0; } .sn-ust b { display: block; font: 700 16px 'Literata', Georgia, serif; } .sn-ust small { font-size: 12px; opacity: .8; }
+.sn-alt { bottom: 0; justify-content: center; padding-bottom: 26px; background: linear-gradient(0deg, rgba(0,0,0,.5), transparent); }
+.sinema.is-idle .sn-ust { opacity: 0; transform: translateY(-14px); pointer-events: none; } .sinema.is-idle .sn-alt { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.sn-b { min-width: 48px; height: 48px; border-radius: 50%; display: inline-grid; place-content: center; color: inherit; background: rgba(255,255,255,.1); font-size: 17px; }
+.sn-b.buyuk { width: 64px; height: 64px; font-size: 22px; color: #14251f; background: linear-gradient(180deg, #f3dc97, #d9b24c); }
+.sn-c { display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px; border-radius: 22px; font-size: 13px; color: inherit; background: rgba(255,255,255,.1); } .sn-c.is-on { background: rgba(230,199,104,.32); }
+.sn-cz { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.1); } #snCizgi { display: block; height: 100%; background: #e6c768; transform-origin: left; transform: scaleX(0); }
+@media (max-width: 400px) { .sn-c span { display: none; } .sn-c { width: 48px; justify-content: center; padding: 0; } }
+@media (orientation: landscape) and (max-height: 500px) { #snOrta { padding: 34px 8vw 40px; gap: 1.6vh; } .sn-alt { padding-bottom: 14px; } }
+@media (prefers-reduced-motion: reduce) { .sn-sems, .sn-yildiz { animation: none !important; } }
+/* sesli arama */
+.ses-b { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); width: 40px; height: 38px; display: grid; place-content: center; border-radius: 12px; color: var(--accent-green); font-size: 16px; }
+.ses-b[hidden] { display: none; } #globalSearchInput { padding-right: 44px; } .ses-b.is-rec { color: #fff; background: #b04a2e; animation: snKirp 1s infinite alternate; }
+/* mübarek günler */
+.mg-hero { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 20px; color: #f4f1e8; background: radial-gradient(130% 150% at 85% 0%, #5a3a78 0%, #2a1a4a 58%, #160d2c 100%); }
+.mg-hero > span { font-size: 42px; color: #f0d48a; line-height: 1; } .mg-hero small { font-size: 12.5px; opacity: .85; } .mg-hero h4 { font: 700 20px 'Literata', Georgia, serif; margin: 2px 0 !important; } .mg-hero b { color: #f0d48a; font-size: 14px; }
+.mg-l { display: grid; } .mg-r { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--border-color); } .mg-r > span { flex: 1; min-width: 0; } .mg-r > span b { display: block; font-size: 14px; } .mg-r small { font-size: 12px; opacity: .75; }
+.mg-n { width: 42px; text-align: center; font: 700 18px/1.1 'Literata', Georgia, serif; color: var(--accent-green); } .mg-n small { display: block; font: 500 11px 'Plus Jakarta Sans', system-ui, sans-serif; } .mg-r .chip { min-height: 40px; white-space: nowrap; }
+.rm-ban.mg-ban { background: radial-gradient(130% 170% at 90% 0%, #5a3a78, #1c1136 75%); }
+/* bileşen ve simge */
+.wg-ekle, .wg-var { font-style: normal; font-size: 12.5px; font-weight: 700; white-space: nowrap; color: var(--accent-green); } .wg-var { opacity: .7; }
+.smg { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px; } .smg-b { display: grid; justify-items: center; gap: 8px; padding: 12px 6px; border-radius: 18px; border: 1px solid var(--border-color); font-size: 13px; color: var(--text-primary); background: var(--bg-subtle); }
+.smg-b img { border-radius: 18px; } .smg-b.is-on { border-color: var(--accent-gold); box-shadow: 0 0 0 1px var(--accent-gold); font-weight: 700; }
+</style>
+<script>
+/* =====================================================================
+   v2.61: SİNEMA MODU · SESLİ ARAMA · MÜBAREK GÜNLER · AYET VİDEOSU ·
+          SİMGE SEÇİMİ · AYRI BİLEŞENLER
+   Arapça metin ve meal olduğu gibi gösterilir.
+   ===================================================================== */
+const K7 = !!(KameriShell.native && KameriShell.info && KameriShell.info.v >= 7);   /* yeni kabuk: simge, ayrı bileşen, sesli arama, video */
+Object.assign(N6_HEAD, {
+    gunler: ['fa-star-and-crescent', 'Mübarek günler', 'Kandiller, Ramazan ve bayramlar'],
+    simge: ['fa-icons', 'Uygulama simgesi', 'Ana ekranda hangisi görünsün?']
+});
+N6_HEAD.bilesen = ['fa-mobile-screen', 'Ana ekran bileşenleri', K7 ? 'Dokun, ana ekranına eklensin' : 'Telefonun ana ekranında ne görünsün?'];
+{ const base = n6Render; n6Render = function () { if (N6.view === 'gunler') return n6Gunler(); if (N6.view === 'simge') return n6Simge(); return base(); }; }
+
+/* ---------- 1) sinema modu ---------- */
+const SN = { key: '', w: [], pages: [], pg: -1, tick: 0, t: 0, idle: 0, s: 1, a: 1, lock: null, frac: 0 };
+const SN_SAHNE = [['gece', 'Gece'], ['zumrut', 'Zümrüt'], ['safak', 'Şafak'], ['siyah', 'Siyah']];
+function snItem() {
+    if (player.active && player.queue[player.pos]) { const q = player.queue[player.pos]; return { s: q.s, a: q.a, bas: q.basmala, meal: !!player.speakingMeal }; }
+    if (speech.active && speech.sid && speech.cur) return { s: speech.sid, a: speech.cur, meal: true };
+    return null;
+}
+function snPlaying() { return (player.active && (!audio.paused || !!player.speakingMeal || player.loading)) || speech.active; }
+function snScene(id) {
+    const k = SN_SAHNE.some(function (x) { return x[0] === id; }) ? id : 'gece'; store.set('kameri_sinema_v1', k);
+    $('sinema').setAttribute('data-sahne', k); $('snSahne').querySelector('span').textContent = SN_SAHNE.filter(function (x) { return x[0] === k; })[0][1];
+}
+function openSinema() {
+    const it = snItem(); SN.s = it ? it.s : current().id; SN.a = it && it.a ? it.a : clampNumber(state.lastAyah || 1, 1, findSurah(SN.s).ayahs, 1);
+    snScene(store.get('kameri_sinema_v1', 'gece')); SN.key = ''; SN.pg = -1;
+    openModal('sinema'); snWake();
+    try { if (KameriShell.reader) KameriShell.reader(true, false, true); else if (document.documentElement.requestFullscreen && !isAppShell()) document.documentElement.requestFullscreen().catch(function () {}); } catch (e) {}
+    try { if ('wakeLock' in navigator) navigator.wakeLock.request('screen').then(function (l) { SN.lock = l; }).catch(function () {}); } catch (e) {}
+    clearInterval(SN.t); SN.t = setInterval(snTick, 90); snTick();
+}
+function snOff() {
+    clearInterval(SN.t); SN.t = 0;
+    try { if (KameriShell.reader) KameriShell.reader(false, false, false); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); } catch (e) {}
+    try { if (SN.lock) SN.lock.release(); } catch (e) {} SN.lock = null;
+}
+function snWake() { const el = $('sinema'); el.classList.remove('is-idle'); SN.idle = Date.now() + 3600; }
+function snFit(el, box, max, min, css) { let f = max; el.style.fontSize = f + 'px'; let g = 0; while (f > min && el.scrollHeight > box() && g++ < 60) { f -= Math.max(1, f * .05); el.style.fontSize = f + 'px'; } return f; }
+function snDraw(s, a) {
+    const el = $('snAr'), tr = $('snTr'), T = eyTokens(s, a), W = T.filter(function (t) { return t.w; });
+    /* uzun ayet: durak yerlerinden sayfalara bölünür, okunan yere göre sayfa döner */
+    const seg = eySegments(T), P = []; seg.forEach(function (g) { const l = P[P.length - 1]; if (l && g[1] - l[0] < 20) l[1] = g[1]; else P.push([g[0], g[1]]); });
+    SN.pages = P; SN.n = W.length; SN.pg = -1;
+    el.innerHTML = W.map(function (t) { return '<span class="ey-w" data-k="' + t.k + '">' + escapeHtml(t.w) + (t.mk2 ? '<i class="sn-mk">' + t.mk2 + '</i>' : '') + '</span>'; }).join(' ') + ' <span class="sn-no" data-k="' + (W.length - 1) + '">﴿' + toArabicDigits(a) + '﴾</span>';
+    const mk = state.settings.mainMeal || 'yuce', f = MEAL_FIELD[mk]; tr.textContent = withPunct((s.tr[f] && s.tr[f][a - 1]) || s.tr.yuc[a - 1] || '');
+    $('snAd').textContent = s.name.replace(/\s*Suresi$/, '') + ' ' + a; $('snAlt').textContent = MEAL_LABELS[mk] || '';
+    const box = $('snOrta'); box.classList.remove('sn-gir'); void box.offsetWidth; box.classList.add('sn-gir');
+    snPage(0, true); $('snTrBox').scrollTop = 0;
+}
+function snSize() {
+    const h = $('sinema').clientHeight, w = $('sinema').clientWidth, yan = w > h;
+    snFit($('snAr'), function () { return h * (yan ? .46 : .44); }, Math.min(w * (yan ? .062 : .105), h * .1, 74), 22);
+    snFit($('snTr'), function () { return h * (yan ? .22 : .25); }, Math.min(25, Math.max(17, w * .05)), 15);
+}
+function snPage(i, force) {
+    if (!force && i === SN.pg) return; SN.pg = i; const p = SN.pages[i] || [0, 1e9], el = $('snAr');
+    el.querySelectorAll('[data-k]').forEach(function (x) { const k = +x.getAttribute('data-k'); x.hidden = k < p[0] || k > p[1]; });
+    snSize(); if (!force) { el.classList.remove('sn-don'); void el.offsetWidth; el.classList.add('sn-don'); }
+}
+function snTick() {
+    if (!isModalOpen('sinema')) { snOff(); return; }
+    const it = snItem(), play = snPlaying(); if (it && !it.bas) { SN.s = it.s; SN.a = it.a; }
+    const s = findSurah(SN.s), key = SN.s + ':' + SN.a;
+    if (!s.loaded) { loadSurahData(SN.s).catch(function () {}); return; }
+    if (SN.key !== key) { SN.key = key; snDraw(s, SN.a); }
+    const el = $('sinema'), meal = !!(it && it.meal); el.classList.toggle('is-meal', meal); el.classList.toggle('is-play', play);
+    /* ilerleme: tilavette ses süresi, mealde kaydın o ayete ait bölümü */
+    let f = 0;
+    if (meal && MA.mode && MA.el && MEAL_AUDIO[SN.s]) { const m = MEAL_AUDIO[SN.s], b = m.t[SN.a - 1] || 0, z = SN.a < m.t.length ? m.t[SN.a] : m.end; f = (MA.el.currentTime - b) / Math.max(.1, z - b); }
+    else if (it && !meal && audio.duration) f = audio.currentTime / audio.duration;
+    f = Math.max(0, Math.min(1, f || 0));
+    $('snCizgi').style.transform = 'scaleX(' + f.toFixed(4) + ')';
+    if (SN.pages.length > 1) {
+        const now = $('snAr').querySelector('.ey-w.is-now'), k = now ? +now.getAttribute('data-k') : meal ? 0 : Math.floor(f * SN.n * .999);
+        if (now || !kzHas(recKey())) { let i = 0; while (i < SN.pages.length - 1 && k > SN.pages[i][1]) i++; snPage(i); }
+    }
+    const tb = $('snTrBox'), over = tb.scrollHeight - tb.clientHeight; if (over > 4 && play) tb.scrollTop = over * Math.max(0, Math.min(1, (f - .12) / .76));
+    const pi = $('snOynat').querySelector('i'), cls = 'fa-solid ' + (play ? 'fa-pause' : 'fa-play'); if (pi.className !== cls) pi.className = cls;
+    $('snKari').textContent = meal ? 'Meal okunuyor' : RECITERS[recKey()].short; $('snMeal').classList.toggle('is-on', !!state.settings.mealAfter); $('snMeal').setAttribute('aria-pressed', String(!!state.settings.mealAfter));
+    if (play && Date.now() > SN.idle) el.classList.add('is-idle');
+}
+function snGo(d) {
+    if (player.active && !player.memo) { const n = player.pos + d; if (n >= 0 && n < player.queue.length) { if (player.speakingMeal) { player.mealTok = (player.mealTok || 0) + 1; player.speakingMeal = false; maStop(); try { window.speechSynthesis.cancel(); } catch (e) {} } player.mealSpoken = false; player.pos = n; loadAndPlay(); } return; }
+    const s = findSurah(SN.s), a = SN.a + d; if (a >= 1 && a <= s.ayahs) SN.a = a;
+}
+$('sinema').addEventListener('click', function (e) {
+    const b = e.target.closest('[data-sn]');
+    if (!b) { const el = $('sinema'); if (el.classList.contains('is-idle')) snWake(); else if (snPlaying()) { el.classList.add('is-idle'); SN.idle = 0; } return; }
+    snWake(); const k = b.getAttribute('data-sn');
+    if (k === 'kapat') { closeModal('sinema'); snOff(); }
+    else if (k === 'oynat') { if (snItem()) togglePlayPause(); else { const a = SN.a; if (current().id !== SN.s) jumpTo(SN.s, a); startRecitation(a); } }
+    else if (k === 'geri') snGo(-1); else if (k === 'ileri') snGo(1);
+    else if (k === 'sahne') { const i = SN_SAHNE.findIndex(function (x) { return x[0] === $('sinema').getAttribute('data-sahne'); }); snScene(SN_SAHNE[(i + 1) % SN_SAHNE.length][0]); }
+    else if (k === 'meal') { state.settings.mealAfter = !state.settings.mealAfter; saveSettings(true); if ($('chkMealAfter')) $('chkMealAfter').checked = !!state.settings.mealAfter; showToast(state.settings.mealAfter ? 'Her ayetten sonra meali de okunacak' : 'Yalnız tilavet', 1600); }
+});
+window.addEventListener('resize', function () { if (isModalOpen('sinema') && SN.key) snSize(); });
+document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && isModalOpen('sinema') && !isAppShell()) { closeModal('sinema'); snOff(); } });
+(function () {   /* yıldızlar: iki katman, tek seferde çizilir */
+    let s = 11; const r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    document.querySelectorAll('.sn-yildiz').forEach(function (el, k) { el.style.boxShadow = Array.from({ length: k ? 46 : 90 }, function () { return (r() * 100).toFixed(1) + 'vw ' + (r() * 100).toFixed(1) + 'vh 0 ' + (k ? .7 : 0) + 'px rgba(255,255,255,' + (.25 + r() * .65).toFixed(2) + ')'; }).join(','); });
+})();
+
+/* ---------- 2) sesli arama ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const SES_SAYI = { bir: 1, iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9, on: 10, yirmi: 20, otuz: 30, kirk: 40, elli: 50, altmis: 60, yetmis: 70, seksen: 80, doksan: 90 };
+function sesNorm(t) { return normalizeText(String(t || '')).replace(/[’'`´]/g, '').replace(/[^a-z0-9:]+/g, ' ').trim(); }
+/* "iki yuz elli bes" -> 255 */
+function sesSayi(t) {
+    const out = []; let v = 0, on = false; const push = function () { if (on) { out.push(String(v)); v = 0; on = false; } };
+    t.split(' ').forEach(function (w) {
+        const n = SES_SAYI[w] || ['inci', 'nci', 'uncu', 'ncu', 'ncı'].map(function (e) { return w.length > e.length && w.slice(-e.length) === e ? SES_SAYI[w.slice(0, -e.length)] : 0; }).filter(Boolean)[0];
+        if (w === 'yuz') { v = (v || 1) * 100; on = true; } else if (n) { v += n; on = true; } else { push(); out.push(w); }
+    });
+    push(); return out.join(' ');
+}
+function sesSure(t) {
+    const q = t.replace(/ /g, ''); if (q.length < 2) return null;
+    let best = null, bd = 1;
+    corpus.forEach(function (s) {
+        const n = sesNorm(s.name.replace(/\s*Suresi$/i, '')).replace(/ /g, ''), n2 = n.replace(/^(al|el)(?=.{4})/, '');
+        [n, n2].forEach(function (x) { const m = Math.max(x.length, q.length), d = lev(x, q) / m; if (d < bd) { bd = d; best = s; } });
+    });
+    return best && bd <= .27 ? best : null;
+}
+function lev(a, b) { const n = b.length, d = Array.from({ length: n + 1 }, function (_, i) { return i; }); for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= n; j++) { const c = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } } return d[n]; }
+/* söyleneni işe çevirir: { k: 'ayet'|'sure'|'sayfa'|'cuz'|'son'|'ara', ... , play } */
+function sesAnla(raw) {
+    let t = sesSayi(sesNorm(raw)); const play = /\b(dinle|cal|okut|oynat)\b/.test(t);
+    if (/kaldigim yer/.test(t)) return { k: 'son', play: play };
+    let m = t.match(/\b(\d{1,3}) ?(?:inci|nci)? ?sayfa|\bsayfa ?(\d{1,3})/); if (m) { const n = +(m[1] || m[2]); if (n >= 1 && n <= 604) return { k: 'sayfa', n: n, play: play }; }
+    m = t.match(/\b(\d{1,2}) ?cuz|\bcuz ?(\d{1,2})/); if (m) { const n = +(m[1] || m[2]); if (n >= 1 && n <= 30) return { k: 'cuz', n: n, play: play }; }
+    if (/ayetel ?kursi/.test(t)) return { k: 'ayet', s: 2, a: 255, play: play };
+    const c = t.replace(/\b(suresinin|suresini|suresi|suresine|sure|sureyi|ayetini|ayetine|ayeti|ayetten|ayet|git|ac|goster|dinle|cal|okut|oynat|oku|numarali|bana|lutfen|inci|nci|uncu|ncu)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    m = c.match(/^(\d{1,3})[ :](\d{1,3})$/); if (m && findSurah(+m[1]) && +m[2] >= 1 && +m[2] <= findSurah(+m[1]).ayahs) return { k: 'ayet', s: +m[1], a: +m[2], play: play };
+    m = c.match(/^(.+?) (\d{1,3})$/); if (m) { const s = sesSure(m[1]); if (s && +m[2] >= 1 && +m[2] <= s.ayahs) return { k: 'ayet', s: s.id, a: +m[2], play: play }; }
+    const s = c && c.split(' ').length <= 3 ? sesSure(c) : null; if (s) return { k: 'sure', s: s.id, play: play };
+    return { k: 'ara', q: String(raw || '').trim() };
+}
+function sesYap(list) {
+    const L = (list || []).filter(Boolean); if (!L.length) return;
+    const R = L.map(sesAnla), r = R.filter(function (x) { return x.k !== 'ara'; })[0] || R[0];
+    if (r.k === 'ara') {
+        if (!isModalOpen('globalSearchModal')) openGlobalSearchModal();
+        $('globalSearchInput').value = r.q; try { onGlobalSearchInput(); } catch (e) {} try { renderSuggestions(); } catch (e) {} renderGlobalSearch(); return;
+    }
+    MODAL_IDS.forEach(function (id) { if (isModalOpen(id)) closeModal(id); });
+    if (r.k === 'son') { kmGo(r.play ? 'listen' : 'last'); return; }
+    if (r.k === 'sayfa') { goToPage(r.n); showToast('Mushaf ' + r.n + '. sayfa', 1600); return; }
+    if (r.k === 'cuz') { goToJuz(r.n); showToast(r.n + '. cüz', 1600); return; }
+    if (state.settings.viewMode !== 'ayah') setViewMode('ayah');
+    jumpTo(r.s, r.a || 1); showToast(findSurah(r.s).name.replace(/\s*Suresi$/, '') + (r.a ? ' ' + r.a : ' Suresi'), 1800);
+    if (r.play) setTimeout(function () { startRecitation(r.a || 1); }, 500);
+}
+let sesRec = null;
+function sesBasla() {
+    if (K7) { try { window.Android.voiceStart('Örnek: Bakara 255'); return; } catch (e) {} }
+    if (!SR) { showToast('Bu cihazda sesli arama yok'); return; }
+    if (sesRec) { try { sesRec.stop(); } catch (e) {} return; }
+    const r = sesRec = new SR(); r.lang = 'tr-TR'; r.maxAlternatives = 5; r.interimResults = false;
+    const paint = function (on) { document.querySelectorAll('[data-ses]').forEach(function (b) { b.classList.toggle('is-rec', on); }); };
+    r.onresult = function (e) { sesYap(Array.from(e.results[0]).map(function (x) { return x.transcript; })); };
+    r.onerror = function (e) { if (e.error === 'not-allowed') showToast('Mikrofon izni gerekli'); else if (e.error === 'no-speech') showToast('Duyamadım, yeniden dene'); };
+    r.onend = function () { sesRec = null; paint(false); };
+    try { r.start(); paint(true); showToast('Dinliyorum… "Bakara 255" gibi söyle', 2600); } catch (e) { sesRec = null; paint(false); }
+}
+KameriShell.onVoice = function (L) { if (L === null) showToast('Telefonunda ses tanıma bulunamadı (Google uygulaması gerekir)', 3600); else sesYap(L); };
+if (K7 || (SR && !KameriShell.native)) document.querySelectorAll('[data-ses]').forEach(function (b) { b.hidden = false; });
+document.addEventListener('click', function (e) { if (e.target.closest('[data-ses]')) { e.preventDefault(); sesBasla(); } });
+
+/* ---------- 3) mübarek günler (Ümmü'l-kurâ takvimi; 2027 günleri Diyanet takvimiyle karşılaştırıldı) ---------- */
+/* [ay, gün, ad, gece mi (bir önceki akşam), okunacak yer] */
+const MG = [[1, 1, 'Hicrî yılbaşı', 0, '9:36'], [1, 10, 'Aşure Günü', 0, '10:90'], [3, 12, 'Mevlid Kandili', 1, '33:45'], [7, 1, 'Üç ayların başlangıcı', 0, '2:186'], [7, 0, 'Regaib Kandili', 1, '94:1'], [7, 27, 'Miraç Kandili', 1, '17:1'], [8, 15, 'Berat Kandili', 1, '39:53'], [9, 1, 'Ramazan', 0, '2:183'], [9, 27, 'Kadir Gecesi', 1, '97:1'], [10, 1, 'Ramazan Bayramı', 0, '2:185'], [12, 9, 'Arefe', 0, '5:3'], [12, 10, 'Kurban Bayramı', 0, '22:37']];
+let mgCache = null;
+function mgList() {
+    const t = getTodayKey(); if (mgCache && mgCache.t === t) return mgCache.l;
+    const off = (rmState(rmRange() || { y: 0 }).off) || 0, l = []; let rec1 = null;
+    for (let i = -1; i < 390; i++) {
+        const k = addDays(t, i), p = k.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2], 12), h = hijriMonth(d); if (!h || !h.m) break;
+        MG.forEach(function (g) {
+            const hit = g[1] ? h.m === g[0] && h.d === g[1] : h.m === 7 && h.d <= 7 && d.getDay() === 5;   /* Regaib: Recep'in ilk cumasının gecesi */
+            if (hit) { const day = addDays(k, (g[3] ? -1 : 0) + ((g[0] === 9 || g[0] === 10) ? off : 0)); if (day >= t) l.push({ day: day, ad: g[2], gece: !!g[3], ref: g[4], left: diffDays(t, day) }); }
+        });
+    }
+    l.sort(function (a, b) { return a.day < b.day ? -1 : a.day > b.day ? 1 : a.gece ? 1 : -1; }); mgCache = { t: t, l: l }; return l;
+}
+const MG_GUN = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+function mgDate(k, yil) { const p = k.split('-').map(Number); return p[2] + ' ' + TR_MONTHS[p[1] - 1] + (yil ? ' ' + p[0] : '') + ' ' + MG_GUN[new Date(p[0], p[1] - 1, p[2]).getDay()]; }
+function mgLeft(x) { return x.left <= 0 ? (x.gece ? 'Bu gece' : 'Bugün') : x.left === 1 ? (x.gece ? 'Yarın gece' : 'Yarın') : x.left + ' gün'; }
+function n6Gunler() {
+    const L = mgList(); if (!L.length) { n6Set('<p class="empty-state">Bu telefonda hicrî takvim bulunamadı.</p>'); return; }
+    const f = L[0];
+    n6Set('<div class="mg-hero"><span lang="ar" aria-hidden="true">☾</span><div><small>' + mgDate(f.day) + (f.gece ? ' akşamı' : '') + '</small><h4>' + f.ad + '</h4><b>' + mgLeft(f) + '</b></div></div>' +
+        '<div class="mg-l">' + L.map(function (x) { return '<div class="mg-r"><b class="mg-n">' + (x.left <= 0 ? '•' : x.left) + '<small>' + (x.left <= 0 ? 'bugün' : 'gün') + '</small></b><span><b>' + x.ad + '</b><small>' + mgDate(x.day, 1) + (x.gece ? ' akşamı' : '') + '</small></span><button type="button" class="chip" data-n6="git" data-v="' + x.ref + '" aria-label="' + x.ad + ' için ' + escapeHtml(n6Ref(x.ref)) + ' ayetini aç"><i class="fa-solid fa-book-open"></i> ' + escapeHtml(n6Ref(x.ref)) + '</button></div>'; }).join('') + '</div>' +
+        '<p class="bz-n">Hicrî takvim hesabıyladır; ülkene göre bir gün oynayabilir.</p>');
+}
+{   /* Bugün panelinde: yedi gün kala ve o gün */
+    const base = rmBannerHtml;
+    rmBannerHtml = function () {
+        const x = mgList().filter(function (y) { return y.left <= 7 && y.ad !== 'Ramazan' && y.ad !== 'Üç ayların başlangıcı'; })[0];
+        return (x ? '<button type="button" class="rm-ban mg-ban" data-n6="gunler"><i class="fa-solid fa-star-and-crescent"></i><span><b>' + x.ad + ' · ' + mgLeft(x).toLocaleLowerCase('tr') + '</b><small>' + mgDate(x.day) + (x.gece ? ' akşamı' : '') + '</small></span><i class="fa-solid fa-chevron-right"></i></button>' : '') + base();
+    };
+}
+
+/* ---------- 4) ayrı bileşenler ---------- */
+const WG7 = [['ayet', 'fa-sun', 'Günün ayeti', 'Her gün yeni bir ayet ve meali'], ['devam', 'fa-bookmark', 'Kaldığın yer', 'Son ayet, sayfan ve Dinle düğmesi'], ['ezber', 'fa-brain', 'Ezber halkası', 'Günlük hedefin ve serin'], ['ozel', 'fa-moon', 'Ramazan ve kandiller', 'Kaç gün kaldığını sayar']];
+function wg7Ezber() { const L = wgEzberList(), b = wgDayNum(new Date()), S = eyStats(); return { b: b, l: Array.from({ length: 30 }, function (_, i) { const o = L[(b + i) % 30], p = o.tr.split('\n'); return { n: i ? 0 : Math.min(S.today, 99), g: S.goal, ust: o.ref === 'Ezber' ? (S.known ? S.known + ' ayet ezberde' : 'Ezbere başla') : o.ref, alt: p[1] || '' }; }) }; }
+function wg7Ozel() {
+    const M = mgList(), t = getTodayKey(), R = rmNow(), l = [];
+    for (let i = 0; i < 180; i++) {
+        const k = addDays(t, i), x = M.filter(function (y) { return y.day >= k; })[0], rg = R ? diffDays(R.start, k) + 1 : 0;
+        if (x && x.day === k) l.push({ s: x.gece ? 'Bu gece' : 'Bugün', ust: x.ad, alt: mgDate(k), go: x.ref });
+        else if (R && rg >= 1 && rg <= R.len) l.push({ s: rg + '.', ust: 'Ramazan günü', alt: 'Bugünün payı: ' + rg + '. cüz', go: 'ramazan' });
+        else if (x) { const n = diffDays(k, x.day), r = R && R.start > k ? diffDays(k, R.start) : 0; l.push({ s: String(n), ust: 'gün sonra ' + x.ad, alt: x.ad !== 'Ramazan' && r ? 'Ramazan\'a ' + r + ' gün' : mgDate(x.day), go: 'ramazan' }); }
+        else break;
+    }
+    return { b: wgDayNum(new Date()), l: l };
+}
+function wg7Devam() {
+    return wgDevam().then(function (L) {
+        const o = L[0], last = store.get(STORAGE_KEYS.last, {}) || {}, sid = last.id && findSurah(last.id) ? last.id : current().id, a = clampNumber(last.ayah || 1, 1, findSurah(sid).ayahs, 1);
+        let pg = 0, jz = 0; try { pg = pageOfAyah(sid, a); jz = MUSHAF.juz.filter(function (x) { return x[0] < sid || (x[0] === sid && x[1] <= a); }).length; } catch (e) {}
+        return { b: wgDayNum(new Date()), l: [{ ref: n6Name(sid) + ' ' + a, tr: o.tr, alt: pg ? 'Sayfa ' + pg + ' / 604' + (jz ? ' · ' + jz + '. cüz' : '') : '', p: pg || 1 }] };
+    });
+}
+const wg7Sig = {};
+function wg7Sync() {
+    if (!K7) return Promise.resolve();
+    const put = function (k, d) { const j = JSON.stringify(d); if (wg7Sig[k] === j) return; wg7Sig[k] = j; try { window.Android.widgetData(k, j); } catch (e) { kmWarn('bileşen', e); } };
+    return Promise.resolve().then(function () { put('ezber', wg7Ezber()); }).catch(function (e) { kmWarn('bileşen ezber', e); }).then(function () { put('ozel', wg7Ozel()); }).catch(function (e) { kmWarn('bileşen özel', e); }).then(wg7Devam).then(function (d) { put('devam', d); }).catch(function (e) { kmWarn('bileşen devam', e); });
+}
+if (K7) {
+    wgMode = function () { return 'ayet'; };   /* her içerik artık kendi bileşeninde */
+    setTimeout(wg7Sync, 5000);
+    document.addEventListener('visibilitychange', function () { wg7Sync(); });
+    n6Bilesen = function () {
+        let c = {}; try { c = JSON.parse(window.Android.widgetCount()); } catch (e) {}
+        n6Set('<div class="n6-list">' + WG7.map(function (x) { return '<button type="button" class="n6-opt" data-n6="wgekle" data-v="' + x[0] + '"><i class="fa-solid ' + x[1] + '"></i><span><b>' + x[2] + '</b><small>' + x[3] + '</small></span>' + (c[x[0]] ? '<em class="wg-var"><i class="fa-solid fa-check"></i> ekli</em>' : '<em class="wg-ekle"><i class="fa-solid fa-plus"></i> Ekle</em>') + '</button>'; }).join('') + '</div>' +
+            '<div class="n6-sec"><h5><i class="fa-solid fa-circle-info"></i> Pencere açılmazsa</h5><ol class="n6-ol"><li>Ana ekranda boş bir yere basılı tut.</li><li>"Widget\'lar" ya da "Bileşenler"e bas.</li><li>Kamerî Meali Şerif\'i bul, istediğini ekrana sürükle.</li></ol></div>');
+    };
+}
+
+/* ---------- 5) uygulama simgesi ---------- */
+const SMG = [['yesil', 'Yeşil'], ['altin', 'Altın'], ['gece', 'Gece'], ['krem', 'Krem'], ['siyah', 'Siyah']];
+function n6Simge() {
+    let c = 'yesil'; try { c = window.Android.iconGet(); } catch (e) {}
+    n6Set('<div class="smg">' + SMG.map(function (x) { return '<button type="button" class="smg-b' + (x[0] === c ? ' is-on' : '') + '" data-n6="smgsec" data-v="' + x[0] + '" aria-pressed="' + (x[0] === c) + '"><img src="data/simge/' + x[0] + '.webp" alt="" width="72" height="72">' + x[1] + '</button>'; }).join('') + '</div><p class="bz-n">Simgenin değişmesi birkaç saniye sürebilir. Bazı telefonlarda simge ana ekranın sonuna taşınır.</p>');
+}
+if (K7) document.querySelectorAll('[data-k7]').forEach(function (x) { x.hidden = false; });
+
+/* ---------- 6) ayet videosu: telefon üretir, okunan kelime yanar ---------- */
+const VY = { on: false, res: null };
+KameriShell.onVideo = function (o) { if (o && o.p) { $('vidBar').style.width = Math.round(35 + 65 * o.p) + '%'; $('vidMsg').textContent = 'Video hazırlanıyor… %' + Math.round(35 + 65 * o.p); return; } const r = VY.res; VY.res = null; if (r) r(o || {}); };
+async function vyBytes(sid, a) {
+    const rec = state.settings.reciter;
+    try { const row = await audioCache.get(audioCache.makeKey(rec, sid, a)); if (row && row.blob && row.blob.size > 500) return row.blob; } catch (e) {}
+    for (const f of RECITERS[rec].folders) { try { const r = await fetch(AUDIO_BASE + f + '/' + pad3(sid) + pad3(a) + '.mp3', { mode: 'cors' }); if (r.ok) { const b = await r.blob(); if (b.size > 500) return b; } } catch (e) {} }
+    throw new Error('ses');
+}
+/* bir ayetin düzeni: kelime kelime yerleri; sığana kadar küçülür */
+function vyLayout(x, W, H, words, meal, story) {
+    const top = story ? 300 : 170, avail = H - top - (story ? 330 : 200), maxW = W - 190; let A = 104, M = 47, L, T, h;
+    const wrap = function () {
+        x.direction = 'rtl'; x.font = A + "px 'Amiri Quran', 'Noto Naskh Arabic', serif"; const sp = x.measureText(' ').width * 1.15; L = [[]]; let w = 0;
+        words.forEach(function (t, k) { const m = x.measureText(t).width; if (w && w + sp + m > maxW) { L.push([]); w = 0; } L[L.length - 1].push({ t: t, k: k, w: m, x: w ? w + sp : 0 }); w = (w ? w + sp : 0) + m; L[L.length - 1].tot = w; });
+        x.direction = 'ltr'; x.font = '500 ' + M + "px 'Plus Jakarta Sans', system-ui, sans-serif"; T = meal ? wrapLines(x, meal, maxW) : [];
+        h = L.length * A * 1.9 + (T.length ? 96 + T.length * M * 1.45 : 0);
+    };
+    wrap(); let g = 0; while (words.length > 2 && L.length > 1 && L[L.length - 1].length === 1 && A > 72) { A -= 4; wrap(); }   /* ayet numarası tek başına satıra düşmesin */
+    while (h > avail && g++ < 90) { if (L.length * A * 1.9 > avail * .55 && A > 40) A -= 3; else if (M > 25) M -= 1; else if (A > 34) A -= 2; else return null; wrap(); }
+    return { A: A, M: M, L: L, T: T, y: top + (avail - h) / 2 };
+}
+async function vyMake() {
+    const R = imgRange(), s = findSurah(R.s), rec = state.settings.reciter, story = $('imgSize').value !== 'square', sq = $('imgSize').value === 'square', post = $('imgSize').value === 'post';
+    const W = 1072, H = sq ? 1072 : post ? 1344 : 1904, mk = MEAL_FIELD[$('imgMeal').value] ? $('imgMeal').value : 'yuce', mf = MEAL_FIELD[mk], withAr = $('imgAr').checked;
+    const th = N6_TEMA[$('imgTheme').value] || { green: ['#123a2f', '#1b4d3e', '#f6e7b4', '#fffdf7', '#d9c48a'], cream: ['#f3eee4', '#fffcf7', '#1b4d3e', '#2a2620', '#b8922e'], paper: ['#efe4cc', '#f8f0dc', '#5a3018', '#3a2a1c', '#a5762e'], rose: ['#f6e9e6', '#fff8f5', '#8a3f4d', '#4a2c30', '#c08497'] }[$('imgTheme').value] || N6_TEMA.emerald;
+    const light = parseInt(th[0].slice(1, 3), 16) > 150, bg = document.createElement('canvas'); bg.width = W; bg.height = H; const bx = bg.getContext('2d'); kartZemin(bx, W, H, th, $('imgTheme').value === 'star' ? 'gece' : 'nur');
+    await Promise.all([loadSurahData(R.s), kzLoad(rec), document.fonts.load("100px 'Amiri Quran'"), document.fonts.load("500 40px 'Plus Jakarta Sans'")].map(function (p) { return Promise.resolve(p).catch(function () {}); }));
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'), A = window.Android, name = s.name.replace(/\s*Suresi$/, '');
+    A.videoNew(th[4]); let tot = 0, last = R.a1, part = 0;
+    for (let a = R.a1; a <= R.a2; a++) {
+        if (vidCancel) throw new Error('iptal');
+        const words = eyTokens(s, a).filter(function (t) { return t.w; }).map(function (t) { return t.w + (t.mk2 || ''); }).concat(['﴿' + toArabicDigits(a) + '﴾']);
+        const meal = withPunct(s.tr[mf][a - 1] || ''), D = vyLayout(x, W, H, withAr ? words : [''], meal, story && !post);
+        if (!D) { if (part) break; throw new Error('uzun'); }
+        const b = await vyBytes(R.s, a), b64 = await toBase64(b), q = withAr ? kzParse(rec, R.s, a) : null, dur = q ? q.end : b.size / 16;
+        if (part && tot + dur > 170000) break;
+        const draw = function (i0, i1) {
+            x.globalAlpha = 1; x.drawImage(bg, 0, 0); x.textBaseline = 'middle'; let y = D.y;
+            if (withAr) {
+                x.direction = 'rtl'; x.font = D.A + "px 'Amiri Quran', 'Noto Naskh Arabic', serif"; x.textAlign = 'right';
+                D.L.forEach(function (l) { const r = (W + l.tot) / 2, cy = y + D.A * .95; l.forEach(function (w) { const on = w.k >= i0 && w.k <= i1; if (on) { x.fillStyle = th[4]; x.globalAlpha = light ? .3 : .24; x.beginPath(); const px = r - w.x - w.w - 12, py = cy - D.A * .78, pw = w.w + 24, ph = D.A * 1.56; if (x.roundRect) x.roundRect(px, py, pw, ph, 22); else x.rect(px, py, pw, ph); x.fill(); x.globalAlpha = 1; } x.fillStyle = on && !light ? '#fff' : th[2]; x.fillText(w.t, r - w.x, cy); }); y += D.A * 1.9; });
+                y += 34; x.fillStyle = th[4]; x.fillRect(W / 2 - 60, y, 120, 3); y += 58;
+            }
+            x.direction = 'ltr'; x.textAlign = 'center'; x.fillStyle = th[3]; x.font = '500 ' + D.M + "px 'Plus Jakarta Sans', system-ui, sans-serif"; D.T.forEach(function (l) { x.fillText(l, W / 2, y + D.M * .7); y += D.M * 1.45; });
+            x.fillStyle = th[4]; x.font = "700 38px 'Literata', Georgia, serif"; x.fillText(name + ' Suresi, ' + a + '. ayet', W / 2, H - (story && !post ? 216 : 128));
+            x.globalAlpha = .75; x.fillStyle = th[3]; x.font = "500 25px 'Plus Jakarta Sans', system-ui, sans-serif"; x.fillText(RECITERS[rec].short + '  ·  ' + (MEAL_SHORT[mk] || MEAL_LABELS[mk]) + '  ·  Kamerî Meali Şerif', W / 2, H - (story && !post ? 166 : 84)); x.globalAlpha = 1;
+        };
+        const put = function (ms) { if (!A.videoFrame(cv.toDataURL('image/jpeg', .92), part, Math.round(ms))) throw new Error('kare'); };
+        draw(-1, -1); put(0);
+        if (q) for (let i = 0; i < q.t.length; i++) { if (vidCancel) throw new Error('iptal'); if (i && q.t[i] - q.t[i - 1] < 90) continue; draw(q.w[i][0], q.w[i][1]); put(q.t[i]); if (i % 4 === 3) await new Promise(function (r) { setTimeout(r, 0); }); }
+        if (!A.videoAudio(b64)) throw new Error('ses');
+        part++; tot += dur; last = a; $('vidBar').style.width = Math.round(35 * (a - R.a1 + 1) / (R.a2 - R.a1 + 1)) + '%'; $('vidMsg').textContent = 'Ayetler hazırlanıyor… ' + (a - R.a1 + 1) + '/' + (R.a2 - R.a1 + 1);
+    }
+    const res = await new Promise(function (r) { VY.res = r; A.videoMake('Kameri-' + vidFileName().replace(/\.\w+$/, '.mp4')); });
+    if (res.iptal) throw new Error('iptal'); if (!res.ok) throw new Error('video');
+    return { url: res.url, b: res.b, last: last, tot: tot };
+}
+if (K7) {
+    makeAyahVideo = async function () {
+        if (vidBusy) { vidCancel = true; try { window.Android.videoCancel(); } catch (e) {} return; }
+        const R = imgRange(); vidReset(); vidBusy = true; vidCancel = false; VY.on = false;
+        $('vidBox').classList.remove('hidden'); $('vidProg').classList.remove('hidden'); $('vidBar').style.width = '2%'; $('vidMsg').textContent = 'Tilavet hazırlanıyor…'; $('vidMakeLabel').textContent = 'Vazgeç';
+        let wake = null; try { wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+        try {
+            const r = await vyMake(); VY.on = true;
+            const pv = $('vidPreview'); pv.src = r.url + '?t=' + Date.now(); pv.classList.remove('hidden'); $('vidActs').classList.remove('hidden'); $('vidProg').classList.add('hidden');
+            pv.addEventListener('loadedmetadata', function () { try { pv.currentTime = Math.min(1, pv.duration / 3 || 0); } catch (e) {} }, { once: true });
+            setTimeout(function () { try { $('vidBox').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }, 60);
+            showToast(r.last < R.a2 ? 'Video ' + R.a1 + '–' + r.last + '. ayetlerle sınırlandı' : 'Video hazır · ' + Math.max(1, Math.round(r.b / 1e5) / 10) + ' MB', 2800);
+        } catch (e) {
+            const m = String(e && e.message); $('vidProg').classList.add('hidden'); $('vidBox').classList.add('hidden');
+            if (m !== 'iptal') { kmWarn('video', e); showToast(m === 'uzun' ? 'Bu ayet tek ekrana sığmıyor. Daha kısa bir ayet seç.' : m === 'ses' ? 'Tilavet alınamadı. İnternetini kontrol et ya da sureyi önce indir.' : 'Video hazırlanamadı, yeniden dene.', 3800); }
+        } finally { try { if (wake) wake.release(); } catch (e) {} vidBusy = false; $('vidMakeLabel').textContent = VY.on ? 'Yeniden yap' : 'Sesli video yap'; }
+    };
+    const s0 = vidShare, v0 = vidSave;
+    vidShare = async function () { if (!VY.on) return s0(); if (!window.Android.videoShare()) showToast('Video bulunamadı, yeniden yap'); };
+    vidSave = function () { if (!VY.on) return v0(); showToast(window.Android.videoSave() ? 'Video galeriye kaydedildi' : 'Kaydedilemedi, "Videoyu paylaş"ı dene', 2600); };
+    const nt = $('vidBox').querySelector('p'); if (nt) nt.textContent = 'Görseldeki ayet seçtiğin kârinin sesiyle okunur, okunan kelime yanar. Video telefonunda hazırlanır; en fazla 3 dakika.';
+}
+
+/* ---------- dokunuşlar ---------- */
+document.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-n6]'); if (!b) return; const k = b.getAttribute('data-n6'), v = b.getAttribute('data-v');
+    if (k === 'wgekle') { wg7Sync().then(function () { let r = 'yok'; try { r = window.Android.widgetPin(v); } catch (x) {} if (r !== 'ok') showToast('Telefonun buna izin vermiyor. Aşağıdaki adımlarla ekle.', 3200); else setTimeout(function () { if (N6.view === 'bilesen' && isModalOpen('n6Modal')) n6Bilesen(); }, 4000); }); }
+    else if (k === 'smgsec') { let ok = false; try { ok = window.Android.iconSet(v); } catch (x) {} n6Simge(); showToast(ok ? 'Simge değişti: ' + SMG.filter(function (x) { return x[0] === v; })[0][1] : 'Simge değiştirilemedi', 2400); }
+    else if (k === 'sinema') openSinema();
+});
 </script>
 </body>
 </html>
