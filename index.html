@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.63'));}catch(e){}</script>
+    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.64'));}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Kamerî Meali Şerif | Kur’an Meali, Arapçası, Tecvid ve Açıklamalar</title>
@@ -6871,7 +6871,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             last: 'kameri_last_v2'
         };
 
-        const APP_VERSION = '2.63';
+        const APP_VERSION = '2.64';
         const RECITERS = {
             maher: { name: "Şeyh Mâhir el-Muaykılî", short: "Şeyh Mâhir", folders: ['MaherAlMuaiqly128kbps', 'Maher_AlMuaiqly_64kbps'] },
             huzeyfi: { name: "Şeyh Ali el-Huzeyfî", short: "Şeyh Huzeyfî", folders: ['Hudhaify_128kbps', 'Hudhaify_64kbps', 'Hudhaify_32kbps'] },
@@ -9390,8 +9390,9 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         /* ---------- v2.17: Neler yeni ---------- */
         const SEEN_VER_KEY = 'kameri_seen_ver_v1';
         const WHATS_NEW = {
-            v: '2.63',
+            v: '2.64',
             items: [
+                ['fa-globe', 'Video ve kartlarda internet adresi', 'İndirdiğin her video ve görsel kartının altında yucekuranmeali.com.tr yazar.'],
                 ['fa-headphones', 'Sinemada yalnız meal', 'Ekranın altından seç: Tilavet, Tilavet ve meal ya da Yalnız meal.'],
                 ['fa-circle-dot', 'Sinema kaydı', 'Kırmızı düğmeyle kaydet, hikâye ya da yatay boyda indir. Videoda düğme görünmez.'],
                 ['fa-layer-group', 'Meal önde, Arapça arkada', 'Arapça mealin arkasında silik durur. Beş görünüm ve silikliği sinema ayarlarında.'],
@@ -12387,7 +12388,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             const name = safeFileName(filename);
             if (isAppShell()) {
                 const d = new Date(), stamp = String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + String(d.getSeconds()).padStart(2, '0');
-                const finalName = 'Kameri-' + name.replace(/(\.[A-Za-z0-9]+)$/, '-' + stamp + '$1');
+                const finalName = (/^Yuce-/.test(name) ? '' : 'Kameri-') + name.replace(/(\.[A-Za-z0-9]+)$/, '-' + stamp + '$1');
                 /* v2.11: görseller doğrudan Resimler (Pictures) klasörüne yazılır → galeride görünür;
                    diğer dosyalar İndirilenler'e. Kabuk dosyayı Download/<ad> olarak açar; "../Pictures/" ile bir üst klasöre geçilir. */
                 const isImg = /\.(png|jpe?g|webp)$/i.test(finalName);
@@ -12523,6 +12524,9 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             ctx.fillText(num, W / 2, sy + 3); ctx.direction = 'ltr';
             ctx.restore();
         }
+        /* v2.64: indirilen video ve kartlarda uygulama adı yerine mealin adı ve internet adresi yazar */
+        const SITE_AD = 'yucekuranmeali.com.tr';
+        function mealAdi(k) { return k === 'yuce' ? "Yüce Kur'an Meali" : (MEAL_SHORT[k] || MEAL_LABELS[k] || ''); }
         function drawAyahImage() {
             const R = imgRange(), s = findSurah(R.s);
             if (!s || !s.loaded) return;
@@ -12539,7 +12543,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 else { const g = s.groups && s.groups[mf] ? s.groups[mf][x - 1] : null; if (!g || g.start === x || x === R.a1) meal += (multi ? supNum(x) + ' ' : '') + withPunct(s.tr[mf][x - 1]) + ' '; }
             }
             meal = meal.trim();
-            const mealName = mealKey === 'synthesis' ? 'Bağlamsal sentez' : MEAL_SHORT[mealKey];
+            const mealName = mealKey === 'synthesis' ? 'Bağlamsal sentez' : mealAdi(mealKey);
             const c = document.createElement('canvas');
             c.width = size[0]; c.height = size[1];
             const ctx = c.getContext('2d');
@@ -12606,8 +12610,8 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             ctx.textAlign = LAY === 'minimal' ? 'left' : 'center';
             ctx.font = "700 30px 'Plus Jakarta Sans', system-ui, sans-serif"; ctx.fillStyle = theme[4];
             ctx.fillText((LAY === 'quote' ? '— ' : '') + s.name + ' · ' + R.a1 + (multi ? '–' + R.a2 : '') + '. ayet  —  ' + mealName, LAY === 'minimal' ? pad : c.width / 2, c.height - 150);
-            ctx.font = "600 24px 'Plus Jakarta Sans', system-ui, sans-serif"; ctx.globalAlpha = 0.7;
-            ctx.fillText('Kamerî Meali Şerif', LAY === 'minimal' ? pad : c.width / 2, c.height - 105);
+            ctx.font = "700 30px 'Plus Jakarta Sans', system-ui, sans-serif"; ctx.globalAlpha = 0.92;
+            ctx.fillText(SITE_AD, LAY === 'minimal' ? pad : c.width / 2, c.height - 105);
             ctx.textAlign = 'center';
             ctx.globalAlpha = 1;
             $('imgPreview').src = c.toDataURL('image/png');
@@ -12624,7 +12628,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             $('imgDownloadLabel').textContent = shell ? 'Telefona kaydet' : 'İndir (PNG)';
             $('imgSaveHint').classList.toggle('hidden', !shell);
         }
-        function imageFileName() { const R = imgRange(); return 'ayet-' + R.s + '-' + R.a1 + (R.a2 > R.a1 ? '-' + R.a2 : '') + '.png'; }
+        function imageFileName() { const R = imgRange(); return 'Yuce-Kuran-Meali-' + R.s + '-' + R.a1 + (R.a2 > R.a1 ? '-' + R.a2 : '') + '.png'; }
         function downloadAyahImage() {
             const src = $('imgPreview').src;
             if (!/^data:image\/png;base64,/.test(src)) { showToast('Görsel henüz hazır değil'); return; }
@@ -21055,7 +21059,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 x.fillStyle = '#d4b24c'; x.font = "600 28px 'Plus Jakarta Sans', system-ui, sans-serif"; x.fillText(cl[1], X, cy + 56);
             });
             if (R.top.length) { x.fillStyle = '#f6efdc'; x.font = "italic 500 34px 'Literata', Georgia, serif"; x.fillText('En çok: ' + R.top.map(function (sid) { return findSurah(sid).name.replace(/\s*Suresi$/, ''); }).join(' · '), W / 2, 1135); }
-            x.globalAlpha = .8; x.fillStyle = '#d4b24c'; x.font = "600 28px 'Plus Jakarta Sans', system-ui, sans-serif"; x.fillText('Kamerî Meali Şerif', W / 2, H - 120); x.globalAlpha = 1;
+            x.globalAlpha = .8; x.fillStyle = '#d4b24c'; x.font = "600 28px 'Plus Jakarta Sans', system-ui, sans-serif"; x.fillText("Yüce Kur'an Meali", W / 2, H - 158); x.globalAlpha = 1; x.font = "700 32px 'Plus Jakarta Sans', system-ui, sans-serif"; x.fillText(SITE_AD, W / 2, H - 112);
             return c.toDataURL('image/png');
         }
         async function shareSummary() {
@@ -21643,7 +21647,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 vidBusy = false; $('vidMakeLabel').textContent = vidBlob ? 'Yeniden yap' : 'Sesli video yap';
             }
         }
-        function vidFileName() { const R = imgRange(); return 'ayet-' + R.s + '-' + R.a1 + (R.a2 > R.a1 ? '-' + R.a2 : '') + (vidMime === 'video/mp4' ? '.mp4' : '.webm'); }
+        function vidFileName() { const R = imgRange(); return 'Yuce-Kuran-Meali-' + R.s + '-' + R.a1 + (R.a2 > R.a1 ? '-' + R.a2 : '') + (vidMime === 'video/mp4' ? '.mp4' : '.webm'); }
         function vidSave() { if (vidBlob) saveFile(vidBlob, vidFileName()); }
         async function vidShare() {
             if (!vidBlob) return;
@@ -23479,7 +23483,7 @@ async function snPlan(o) {
             x.fillStyle = '#fffaf0'; x.font = "640 " + (yan ? 62 : 70) + "px 'Literata', Georgia, serif"; x.fillText(s.name, W / 2, y + (yan ? 112 : 138)); x.globalAlpha = .78; x.font = "500 " + (yan ? 32 : 36) + "px 'Plus Jakarta Sans', sans-serif"; x.fillText(o.a1 === 1 && o.a2 === s.ayahs ? s.ayahs + ' ayet' : o.a2 > o.a1 ? o.a1 + '–' + o.a2 + '. ayetler' : o.a1 + '. ayet', W / 2, y + (yan ? 172 : 206));
         }), 0, 0, 0, -1, { f: 700, c: 420, k: 16 });
     }
-    const altY = H - (yan ? 66 : 250), ilk = P.par.length;
+    const altY = H - (yan ? 92 : 300), ilk = P.par.length;
     for (let a = o.a1; a <= o.a2; a++) {
         if (o.dur && o.dur()) throw new Error('iptal');
         const T = eyTokens(s, a).filter(function (t) { return t.w; }), PG = snSayfa(eyTokens(s, a)), B = snMealBol(snMealMetin(s, a), snMax(g, yan, A.boy)), tp = snPay(B.map(function (x) { return x.length; })), ap = snPay(PG.map(function (p) { return p[1] - p[0] + 1; }));
@@ -23512,11 +23516,11 @@ async function snPlan(o) {
         P.sp.push({ g: bas, p: p0, a: 0, p2: P.par.length - 1, z: -1, o: 1, f: 420, c: 320, k: 0 }); koy.ar = koy.tr = null;
         if (o.adim) await o.adim((a - o.a1 + 1) / (o.a2 - o.a1 + 1));
     }
-    const kim = [o.ses !== 'meal' ? RECITERS[rec].short : '', wTrAd(g), 'Kamerî Meali Şerif'].filter(Boolean).join('  ·  ');
-    P.sp.push({ g: kat(0, altY - 40, W, 80, function (x) { golge(x, 12); x.textAlign = 'center'; x.globalAlpha = .8; x.fillStyle = '#fffaf0'; x.font = '500 ' + (yan ? 25 : 28) + "px 'Plus Jakarta Sans', sans-serif"; x.fillText(kim, W / 2, altY, W - 120); }), p: ilk, a: 0, p2: P.par.length - 1, z: -1, o: 1, f: 600, c: 400, k: 0 });
+    const kim = [o.ses !== 'meal' ? RECITERS[rec].short : '', wTrAd(g)].filter(Boolean).join('  ·  ');
+    P.sp.push({ g: kat(0, altY - 40, W, 130, function (x) { golge(x, 12); x.textAlign = 'center'; x.globalAlpha = .8; x.fillStyle = '#fffaf0'; x.font = '500 ' + (yan ? 25 : 28) + "px 'Plus Jakarta Sans', sans-serif"; x.fillText(kim, W / 2, altY, W - 120); x.globalAlpha = 1; x.fillStyle = '#f0d892'; x.font = '700 ' + (yan ? 30 : 36) + "px 'Plus Jakarta Sans', sans-serif"; x.fillText(SITE_AD, W / 2, altY + (yan ? 42 : 50)); }), p: ilk, a: 0, p2: P.par.length - 1, z: -1, o: 1, f: 600, c: 400, k: 0 });
     return P;
 }
-function wTrAd(g) { return g === 'ar' ? '' : (MEAL_SHORT[snMealKey()] || MEAL_LABELS[snMealKey()]); }
+function wTrAd(g) { return g === 'ar' ? '' : mealAdi(snMealKey()); }
 function snMealKay(s, a) { if (!maHas(s, a)) throw new Error('mealses'); const m = MEAL_AUDIO[s], b = m.t[a - 1] || 0, z = a < m.t.length && m.t[a] > b ? m.t[a] : m.end; return { src: m.src || ('lazy:' + s), b: b, z: z }; }
 /* bölüm sürelerinden mutlak zamanlar */
 function snZaman(P) { const b = [0]; P.par.forEach(function (x) { b.push(b[b.length - 1] + x.d); }); P.bas = b; P.sp.forEach(function (x) { x.t0 = b[x.p] + x.a; x.t1 = x.z < 0 ? b[x.p2 + 1] : b[x.p2] + x.z; }); P.top = b[b.length - 1]; return P; }
@@ -23540,7 +23544,7 @@ async function snOnizle() {
     } catch (e) { kmWarn('onizle', e); }
 }
 function snIler(f, m) { const b = $('snHz'); if (b) { b.style.transform = 'scaleX(' + Math.max(.02, f).toFixed(3) + ')'; $('snHzT').textContent = m + ' %' + Math.round(f * 100); } }
-function snDosya() { const V = snVid; return 'sinema-' + V.s + '-' + V.a1 + (V.a2 > V.a1 ? '-' + V.a2 : '') + '-' + V.boy; }
+function snDosya() { const V = snVid; return 'Yuce-Kuran-Meali-' + V.s + '-' + V.a1 + (V.a2 > V.a1 ? '-' + V.a2 : '') + '-' + V.boy; }
 function snXhr(u) { return new Promise(function (r, j) { const x = new XMLHttpRequest(); x.open('GET', u); x.responseType = 'blob'; x.onload = function () { x.response && x.response.size > 500 ? r(x.response) : j(new Error('ses')); }; x.onerror = function () { j(new Error('ses')); }; x.send(); }); }
 async function snMealBlob(k) {
     if (/^lazy:/.test(k.src)) { const r = await masLoad(k.s), b = r && (r.blob || r); if (b instanceof Blob) return b; throw new Error('ses'); }
@@ -23565,7 +23569,7 @@ async function snYapTel(o) {
     dur(); const m = SN_SAHNE.filter(function (x) { return x[0] === P.sahne; })[0];
     const plan = { W: P.W, H: P.H, sahne: snSrc(P.sahne), olcek: m[2], durgun: !snA().hareket, img: P.img.map(function (i) { return [i.x, i.y, i.w, i.h]; }), par: P.par, sp: P.sp };
     KameriShell.onVideo = (function (eski) { return function (q) { if (!snVid.is) return eski(q); if (q && q.p) { snIler(.35 + .65 * q.p, 'Video hazırlanıyor…'); return; } const r = SN.coz; SN.coz = null; if (r) r(q || {}); }; })(SN.ov = SN.ov || KameriShell.onVideo);
-    const r = await new Promise(function (c) { SN.coz = c; if (!A.sinemaMake('Kameri-' + snDosya() + '.mp4', JSON.stringify(plan))) c({ err: 1 }); }); if (r.iptal) throw new Error('iptal'); if (!r.ok) throw new Error('video');
+    const r = await new Promise(function (c) { SN.coz = c; if (!A.sinemaMake(snDosya() + '.mp4', JSON.stringify(plan))) c({ err: 1 }); }); if (r.iptal) throw new Error('iptal'); if (!r.ok) throw new Error('video');
     return { url: r.url + '?t=' + Date.now(), b: r.b, w: r.w || P.W, h: r.h || P.H, tel: true };
 }
 /* site: aynı kareler tarayıcıda çizilir, okuma süresince kaydedilir */
@@ -23783,10 +23787,10 @@ async function vyBytes(sid, a) {
 }
 /* bir ayetin düzeni: kelime kelime yerleri; sığana kadar küçülür */
 function vyLayout(x, W, H, words, meal, story) {
-    const top = story ? 300 : 170, avail = H - top - (story ? 330 : 200), maxW = W - 190; let A = 104, M = 47, L, T, h;
+    const top = story ? 300 : 170, avail = H - top - (story ? 350 : 245), maxW = W - 190; let A = 104, M = 47, L, T, h;
     const wrap = function () {
-        x.direction = 'rtl'; x.font = A + 'px ' + snYazi(); const sp = x.measureText(' ').width * 1.15; L = [[]]; let w = 0;
-        words.forEach(function (t, k) { const m = x.measureText(t).width; if (w && w + sp + m > maxW) { L.push([]); w = 0; } L[L.length - 1].push({ t: t, k: k, w: m, x: w ? w + sp : 0 }); w = (w ? w + sp : 0) + m; L[L.length - 1].tot = w; });
+        x.direction = 'rtl'; const F = A + 'px ' + snYazi(), N = A * .8 + "px 'Amiri Quran', serif"; x.font = F; const sp = Math.max(x.measureText(' ').width * 1.15, A * .22); L = [[]]; let w = 0;
+        words.forEach(function (t, k) { x.font = t[0] === '﴿' ? N : F; const m = x.measureText(t).width; if (w && w + sp + m > maxW) { L.push([]); w = 0; } L[L.length - 1].push({ t: t, k: k, w: m, x: w ? w + sp : 0 }); w = (w ? w + sp : 0) + m; L[L.length - 1].tot = w; });
         x.direction = 'ltr'; x.font = '500 ' + M + "px 'Plus Jakarta Sans', system-ui, sans-serif"; T = meal ? wrapLines(x, meal, maxW) : [];
         h = L.length * A * 1.9 + (T.length ? 96 + T.length * M * 1.45 : 0);
     };
@@ -23813,12 +23817,12 @@ async function vyMake() {
             x.globalAlpha = 1; x.drawImage(bg, 0, 0); x.textBaseline = 'middle'; let y = D.y;
             if (withAr) {
                 x.direction = 'rtl'; x.font = D.A + 'px ' + snYazi(); x.textAlign = 'right';
-                D.L.forEach(function (l) { const r = (W + l.tot) / 2, cy = y + D.A * .95; l.forEach(function (w) { const on = w.k >= i0 && w.k <= i1; if (on) { x.fillStyle = th[4]; x.globalAlpha = light ? .3 : .24; x.beginPath(); const px = r - w.x - w.w - 12, py = cy - D.A * .78, pw = w.w + 24, ph = D.A * 1.56; if (x.roundRect) x.roundRect(px, py, pw, ph, 22); else x.rect(px, py, pw, ph); x.fill(); x.globalAlpha = 1; } x.fillStyle = on && !light ? '#fff' : th[2]; x.fillText(w.t, r - w.x, cy); }); y += D.A * 1.9; });
+                D.L.forEach(function (l) { const r = (W + l.tot) / 2, cy = y + D.A * .95; l.forEach(function (w) { const on = w.k >= i0 && w.k <= i1; if (on) { x.fillStyle = th[4]; x.globalAlpha = light ? .3 : .24; x.beginPath(); const px = r - w.x - w.w - 12, py = cy - D.A * .78, pw = w.w + 24, ph = D.A * 1.56; if (x.roundRect) x.roundRect(px, py, pw, ph, 22); else x.rect(px, py, pw, ph); x.fill(); x.globalAlpha = 1; } x.fillStyle = on && !light ? '#fff' : th[2]; x.font = w.t[0] === '﴿' ? D.A * .8 + "px 'Amiri Quran', serif" : D.A + 'px ' + snYazi(); x.fillText(w.t, r - w.x, cy); }); y += D.A * 1.9; });
                 y += 34; x.fillStyle = th[4]; x.fillRect(W / 2 - 60, y, 120, 3); y += 58;
             }
             x.direction = 'ltr'; x.textAlign = 'center'; x.fillStyle = th[3]; x.font = '500 ' + D.M + "px 'Plus Jakarta Sans', system-ui, sans-serif"; D.T.forEach(function (l) { x.fillText(l, W / 2, y + D.M * .7); y += D.M * 1.45; });
-            x.fillStyle = th[4]; x.font = "700 38px 'Literata', Georgia, serif"; x.fillText(name + ' Suresi, ' + a + '. ayet', W / 2, H - (story && !post ? 216 : 128));
-            x.globalAlpha = .75; x.fillStyle = th[3]; x.font = "500 25px 'Plus Jakarta Sans', system-ui, sans-serif"; x.fillText(RECITERS[rec].short + '  ·  ' + (MEAL_SHORT[mk] || MEAL_LABELS[mk]) + '  ·  Kamerî Meali Şerif', W / 2, H - (story && !post ? 166 : 84)); x.globalAlpha = 1;
+            x.fillStyle = th[4]; x.font = "700 38px 'Literata', Georgia, serif"; x.fillText(name + ' Suresi, ' + a + '. ayet', W / 2, H - (story && !post ? 266 : 190));
+            x.globalAlpha = .75; x.fillStyle = th[3]; x.font = "500 25px 'Plus Jakarta Sans', system-ui, sans-serif"; x.fillText(RECITERS[rec].short + '  ·  ' + mealAdi(mk), W / 2, H - (story && !post ? 218 : 144)); x.globalAlpha = 1; x.fillStyle = th[4]; x.font = "700 32px 'Plus Jakarta Sans', system-ui, sans-serif"; x.fillText(SITE_AD, W / 2, H - (story && !post ? 168 : 97));
         };
         const put = function (ms) { if (!A.videoFrame(cv.toDataURL('image/jpeg', .92), part, Math.round(ms))) throw new Error('kare'); };
         draw(-1, -1); put(0);
@@ -23826,7 +23830,7 @@ async function vyMake() {
         if (!A.videoAudio(b64)) throw new Error('ses');
         part++; tot += dur; last = a; $('vidBar').style.width = Math.round(35 * (a - R.a1 + 1) / (R.a2 - R.a1 + 1)) + '%'; $('vidMsg').textContent = 'Ayetler hazırlanıyor… ' + (a - R.a1 + 1) + '/' + (R.a2 - R.a1 + 1);
     }
-    const res = await new Promise(function (r) { VY.res = r; A.videoMake('Kameri-' + vidFileName().replace(/\.\w+$/, '.mp4')); });
+    const res = await new Promise(function (r) { VY.res = r; A.videoMake(vidFileName().replace(/\.\w+$/, '.mp4')); });
     if (res.iptal) throw new Error('iptal'); if (!res.ok) throw new Error('video');
     return { url: res.url, b: res.b, last: last, tot: tot };
 }
