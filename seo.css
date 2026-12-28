@@ -100,3 +100,4 @@ body.show-elm .elm{display:block}
 .g2 .sc{padding:15px 16px}.btn.ghost[data-oku-toggle],.btn{min-height:44px}
 @media (max-width:360px){.bt small{display:none}}
 :root[data-theme=dark] :is(.hero,.sh)::after,:root[data-theme=dark] .foot .zen{filter:invert(1);opacity:.28}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.hero,.sh)::after,:root:not([data-theme=light]) .foot .zen{filter:invert(1);opacity:.28}}
+.nz-g{font:700 15px var(--sans);color:var(--gold);margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line)}.by{scroll-margin-top:80px}

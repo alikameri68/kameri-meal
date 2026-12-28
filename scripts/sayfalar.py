@@ -36,8 +36,8 @@ def yaz(yol, t):
 
 
 def nav(k):
-    return ('<nav class="tnav" id="menu"><a href="%ssureler.html">Sureler</a><a href="%sbilinen-ayetler.html">Bilinen ayetler</a><a href="%suygulama.html">Uygulama</a>'
-            '<a href="%shakkinda.html">Hakkında</a></nav><div class="tdug">') % (k, k, k, k)
+    return ('<nav class="tnav" id="menu"><a href="%ssureler.html">Sureler</a><a href="%sbilinen-ayetler.html">Bilinen ayetler</a><a href="%snamaz-sureleri.html">Namaz sureleri</a><a href="%suygulama.html">Uygulama</a>'
+            '<a href="%shakkinda.html">Hakkında</a></nav><div class="tdug">') % (k, k, k, k, k)
 
 
 def ortak(h, k):
@@ -47,6 +47,7 @@ def ortak(h, k):
     if 'class="tdug"' not in h:
         h = re.sub(r'<nav class="tnav">.*?(<button type="button" class="ico" data-theme-toggle.*?</button>)</nav></header>',
                    lambda m: nav(k) + m.group(1) + '<button type="button" class="ico t-menu" data-menu aria-expanded="false" aria-controls="menu" aria-label="Menü">☰</button></div></header>', h, flags=re.S)
+    if 'class="tdug"' in h and 'namaz-sureleri.html' not in h: h = re.sub(r'(<a href="([^"]*)bilinen-ayetler\.html">Bilinen ayetler</a>)', r'\1<a href="\2namaz-sureleri.html">Namaz sureleri</a>', h, count=1)
     h = re.sub(r'href="((?:\.\./)?)index\.html(#[^"]*)"', r'href="\1uygulama.html\2"', h)
     if 'twitter:card' not in h:
         h = h.replace('<meta name="theme-color"', '<meta name="twitter:card" content="summary_large_image"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n<meta name="theme-color"', 1)
@@ -141,6 +142,33 @@ def bilinen():
     yaz('bilinen-ayetler.html', x.replace('class="pg-home"', 'class="pg-about"') + g + h[h.find('</main>'):])
 
 
+NAMAZ = [('Her rekâtta', [(1, 1, 7, 'Fâtiha Suresi')]), ('Fâtiha’dan sonra okunan kısa sureler', [(105, 1, 5, 'Fîl Suresi'), (106, 1, 4, 'Kureyş Suresi'), (107, 1, 7, 'Mâûn Suresi'), (108, 1, 3, 'Kevser Suresi'), (109, 1, 6, 'Kâfirûn Suresi'), (110, 1, 3, 'Nasr Suresi'), (111, 1, 5, 'Tebbet Suresi'), (112, 1, 4, 'İhlâs Suresi'), (113, 1, 5, 'Felak Suresi'), (114, 1, 6, 'Nâs Suresi'), (103, 1, 3, 'Asr Suresi')]),
+         ('Son oturuşta okunan dualar', [(2, 201, 201, 'Rabbenâ âtinâ'), (14, 41, 41, 'Rabbenağfirlî')]), ('Namazdan sonra', [(2, 255, 255, 'Âyetü’l-Kürsî')])]
+
+
+def namaz():
+    adlar = {int(f[:3]): f for f in os.listdir('sure') if re.match(r'\d{3}-', f)}
+    h = open('sure/' + adlar[1], encoding='utf-8').read(); bas, alt = h[:h.find('<main>')].replace('"../', '"'), h[h.find('</main>'):].replace('"../', '"')
+    x = meta(bas, 'Namaz Sureleri ve Duaları: Okunuşu, Anlamı ve Arapçası | ' + AD, 'Namazda okunan Fâtiha, kısa sureler, Rabbenâ duaları ve Ayetel Kürsi: Arapçası, Türkçe okunuşu, anlamı ve sesi tek sayfada.', 'og/site.jpg', 'namaz-sureleri.html')
+    ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'Namaz Sureleri ve Duaları', 'inLanguage': 'tr', 'isPartOf': {'@type': 'WebSite', 'name': AD, 'url': SITE}}
+    x = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', x, flags=re.S)
+    x = re.sub(r'<body class="[^"]*" data-sure="\d+" data-ayahs="\d+">', '<body class="pg-sure pg-ayet pg-bil pg-kok" data-sure="1" data-ayahs="0">', x)
+    P = []
+    for g, L in NAMAZ:
+        P.append('<h2 class="nz-g">%s</h2>' % e(g))
+        for s, a, z, t in L:
+            hs = open('sure/' + adlar[s], encoding='utf-8').read(); ad = html.unescape(re.search(r'<h1>(.*?)</h1>', hs).group(1)); K = []
+            for i in range(a, z + 1):
+                b = re.search(r'<li class="ay" id="%d">.*?</li>' % i, hs, re.S).group(0).replace('id="%d"' % i, 'id="%d-%d" data-ad="%s"' % (s, i, e(ad)), 1).replace('"../', '"')
+                K.append(re.sub(r'data-(play|copy|share)="%d"' % i, r'data-\1="%d:%d"' % (s, i), b))
+            P.append('<h3 class="by" id="s%d"><a href="sure/%s#%d">%s</a></h3>\n<ol class="ayahs">\n%s\n</ol>' % (s, adlar[s], a, e(t), '\n'.join(K)))
+    git = ''.join('<a href="#s%d">%s</a>' % (s, e(re.sub(' Suresi$', '', t))) for g, L in NAMAZ for s, a, z, t in L)
+    g = ('<main>\n<section class="sh"><span class="k k1"></span><span class="k k2"></span><span class="k k3"></span><span class="k k4"></span>\n<p class="sh-no">Ne dediğini bilerek oku</p><h1>Namaz sureleri ve duaları</h1><p class="sh-meta">Arapçası, okunuşu, anlamı ve sesi</p>\n'
+         '<div class="sh-acts"><button type="button" class="btn gold" data-play-all>▶ Hepsini dinle</button><button type="button" class="btn ghost" data-oku-toggle aria-pressed="true">Okunuş</button></div></section>\n<p class="bil">%s</p>\n%s\n'
+         '<p class="lead2" style="margin-top:22px">Bu sayfada yalnız Kur’an ayetleri var. Sübhâneke, Ettehiyyâtü, Salli-Bârik ve Kunut duaları ayet olmadığı için listede yok.</p>\n') % (git, '\n'.join(P))
+    yaz('namaz-sureleri.html', x + g + alt)
+
+
 def tekler():
     h = ortak(open('sureler.html', encoding='utf-8').read(), '')
     h = meta(h, 'Sureler: 114 Surenin Okunuşu, Meali ve Arapçası | ' + AD, None, 'og/site.jpg')
@@ -186,11 +214,11 @@ def karsilama():
 
 def harita():
     x = open('sitemap.xml', encoding='utf-8').read()
-    for u in ['bilinen-ayetler.html', 'gizlilik.html', 'uygulama.html'] + ['bilinen/%s.html' % u['slug'] for u in EK['bilinen']]:
+    for u in ['bilinen-ayetler.html', 'namaz-sureleri.html', 'gizlilik.html', 'uygulama.html'] + ['bilinen/%s.html' % u['slug'] for u in EK['bilinen']]:
         if SITE + u + '<' not in x: x = x.replace('</urlset>', '<url><loc>%s%s</loc></url>\n</urlset>' % (SITE, u))
     x = x.replace('<loc>%sindex.html</loc>' % SITE, '<loc>%s</loc>' % SITE); yaz('sitemap.xml', x)
 
 
 if __name__ == '__main__':
-    tekler(); sureler(); bilinen(); karsilama()
+    tekler(); sureler(); bilinen(); namaz(); karsilama()
     import ayet_sayfalari; ayet_sayfalari.main(); harita(); print('tamam')

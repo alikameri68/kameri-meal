@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.70'));}catch(e){}</script>
+    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.72'));}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Yüce Kur’an Meali | Uygulama</title>
@@ -5270,7 +5270,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
     <div id="todayModal" class="hidden fixed inset-0" role="dialog" aria-modal="true" aria-labelledby="todayGreet">
         <div id="evIc" class="ev">
             <section id="evGok" class="ev-gok"><span class="ev-yil" aria-hidden="true"></span><svg id="evAy" class="ev-ay" viewBox="0 0 40 40" aria-hidden="true"></svg>
-                <svg class="ev-ufuk" viewBox="0 0 1200 132" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#0c1a2c" fill-opacity=".34" d="M0 84C140 58 260 74 380 60s220-26 360-6 260 34 460 4v74H0z"/><g fill="#081523" fill-opacity=".62"><path d="M0 108c120-20 250-14 366-10h52c0-22 17-37 40-41 1-6 2-9 3-13 1 4 2 7 3 13 23 4 40 19 40 41h44c170-2 420-28 652 2v32H0z"/><path d="M392 98V52l3.500-14L399 52v46zM526 98V52l3.500-14L533 52v46z"/></g><path class="u3" d="M0 124c220-24 420-16 640-10s380 4 560-10v28H0z"/></svg>
+                <svg class="ev-kandil" viewBox="0 0 400 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g><path d="M252 0v46" stroke="#e8c870" stroke-width=".8"/><path d="M244 46h16l5 12c0 11-6 17-13 19-7-2-13-8-13-19z" fill="#e8c870" fill-opacity=".9"/><circle cx="252" cy="60" r="16" fill="#ffe9a8" fill-opacity=".22"/></g><g><path d="M286 0v26" stroke="#e8c870" stroke-width=".8"/><path d="M280 26h12l4 9c0 8-5 13-10 14-5-1-10-6-10-14z" fill="#e8c870" fill-opacity=".75"/><circle cx="286" cy="37" r="12" fill="#ffe9a8" fill-opacity=".2"/></g></svg><svg class="ev-mahya" viewBox="0 0 400 60" aria-hidden="true"><path d="M92 14Q200 40 308 14" fill="none" stroke="#e8c870" stroke-opacity=".4" stroke-width=".7"/><text x="200" y="42" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="15" font-weight="800" letter-spacing="3" fill="none" stroke="#ffe08a" stroke-width="1.7" stroke-linecap="round" stroke-dasharray=".1 2.6">HOŞ GELDİN RAMAZAN</text></svg><svg class="ev-ufuk" viewBox="0 0 1200 132" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#0c1a2c" fill-opacity=".34" d="M0 84C140 58 260 74 380 60s220-26 360-6 260 34 460 4v74H0z"/><g fill="#081523" fill-opacity=".62"><path d="M0 108c120-20 250-14 366-10h52c0-22 17-37 40-41 1-6 2-9 3-13 1 4 2 7 3 13 23 4 40 19 40 41h44c170-2 420-28 652 2v32H0z"/><path d="M392 98V52l3.500-14L399 52v46zM526 98V52l3.500-14L533 52v46z"/></g><path class="u3" d="M0 124c220-24 420-16 640-10s380 4 560-10v28H0z"/></svg>
                 <header class="ev-ust"><div class="min-w-0"><h3 id="todayGreet" class="today-greet"></h3><p id="todayDate" class="today-date"></p></div><button type="button" class="ev-x" onclick="closeModal('todayModal')">Kapat</button></header>
                 <div id="evAyet" class="ev-ayet"></div>
             </section>
@@ -5278,10 +5278,18 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         </div>
     </div>
 
+    <!-- MEALİ DİNLE -->
+    <div id="mdinle" class="hidden md" role="dialog" aria-modal="true" aria-labelledby="mdAd"><div class="md-ic">
+        <div class="md-ust"><button type="button" data-md="kapat" aria-label="Kapat"><i class="fa-solid fa-chevron-down"></i></button><span><button type="button" class="md-u" data-md="uyku" id="mdUyku">Uyku</button> <button type="button" class="md-u" data-md="liste">Sureler</button></span></div>
+        <div class="md-or"><div><p id="mdAr" class="md-ar" lang="ar" dir="rtl"></p><h3 id="mdAd" class="md-ad"></h3><p id="mdAy" class="md-ay" aria-live="off"></p><p id="mdTr" class="md-tr"></p></div></div>
+        <div class="md-cub" aria-hidden="true"><i id="mdCub"></i></div>
+        <div class="md-tus"><button type="button" id="mdOnc" data-md="onc" aria-label="Önceki sure"><i class="fa-solid fa-backward-step"></i></button><button type="button" class="md-cal" data-md="cal" aria-label="Çal ya da duraklat"><i id="mdCalI" class="fa-solid fa-play"></i></button><button type="button" id="mdSonr" data-md="sonr" aria-label="Sonraki sure"><i class="fa-solid fa-forward-step"></i></button></div>
+    </div></div>
+
     <!-- AKIŞ -->
     <div id="akis" class="hidden ak" role="dialog" aria-modal="true" aria-labelledby="akBas">
         <div class="ak-ic"><div id="akBar" class="ak-bar" aria-hidden="true"></div>
-            <div class="ak-ust"><b id="akBas"></b><button type="button" id="akOku" class="ak-ok" data-ak="oku" aria-pressed="true">Okunuş</button><button type="button" data-ak="kapat" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="ak-ust"><b id="akBas"></b><button type="button" id="akKel" class="ak-ok" aria-pressed="false" hidden>Kelimeler</button><button type="button" id="akOku" class="ak-ok" data-ak="oku" aria-pressed="true">Okunuş</button><button type="button" data-ak="kapat" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button></div>
             <div id="akYol" class="ak-yol" tabindex="0" aria-label="Ayet kartları; yana kaydır"></div>
             <div class="ak-alt"><button type="button" data-ak="pay" aria-label="Paylaş"><i class="fa-solid fa-share-nodes"></i></button><button type="button" id="akOnc" data-ak="onc" aria-label="Önceki"><i class="fa-solid fa-chevron-left"></i></button><button type="button" id="akCal" class="ak-cal" data-ak="cal" aria-label="Dinle ya da duraklat"><i id="akCalI" class="fa-solid fa-play"></i></button><button type="button" id="akSonr" data-ak="sonr" aria-label="Sonraki"><i class="fa-solid fa-chevron-right"></i></button><button type="button" data-ak="git" aria-label="Surede aç"><i class="fa-solid fa-book-open"></i></button></div>
         </div>
@@ -6886,7 +6894,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             last: 'kameri_last_v2'
         };
 
-        const APP_VERSION = '2.70'; window.KM_WEB = true;
+        const APP_VERSION = '2.72'; window.KM_WEB = true;
         const RECITERS = {
             maher: { name: "Şeyh Mâhir el-Muaykılî", short: "Şeyh Mâhir", folders: ['MaherAlMuaiqly128kbps', 'Maher_AlMuaiqly_64kbps'] },
             huzeyfi: { name: "Şeyh Ali el-Huzeyfî", short: "Şeyh Huzeyfî", folders: ['Hudhaify_128kbps', 'Hudhaify_64kbps', 'Hudhaify_32kbps'] },
@@ -7035,7 +7043,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             yuce: ['chkYuce', 'cardYuce'],
             roots: ['chkRoots', 'rootGlossarySection']
         };
-        const MODAL_IDS = ['sinema', 'akis', 'n6Modal', 'kissaModal', 'ozetModal', 'collModal', 'nuzulModal', 'notesExportModal', 'confirmModal', 'discoverModal', 'mealEditModal', 'whatsNewModal', 'studyModal', 'relModal', 'downloadsModal', 'meanModal', 'tecvidModal', 'sectionsModal', 'debatesModal', 'sleepModal', 'imageModal', 'todayModal', 'duasModal', 'esmaModal', 'onboardModal', 'tajweedModal', 'conceptsModal', 'hubModal', 'tagModal', 'ayahMenuModal', 'rootModal', 'hatimModal', 'topicsModal', 'bookmarksModal', 'hifzModal', 'rootCardsModal', 'statsModal', 'notesSearchModal', 'settingsModal', 'versionModal', 'globalSearchModal', 'ayahNoteModal'];
+        const MODAL_IDS = ['sinema', 'akis', 'mdinle', 'n6Modal', 'kissaModal', 'ozetModal', 'collModal', 'nuzulModal', 'notesExportModal', 'confirmModal', 'discoverModal', 'mealEditModal', 'whatsNewModal', 'studyModal', 'relModal', 'downloadsModal', 'meanModal', 'tecvidModal', 'sectionsModal', 'debatesModal', 'sleepModal', 'imageModal', 'todayModal', 'duasModal', 'esmaModal', 'onboardModal', 'tajweedModal', 'conceptsModal', 'hubModal', 'tagModal', 'ayahMenuModal', 'rootModal', 'hatimModal', 'topicsModal', 'bookmarksModal', 'hifzModal', 'rootCardsModal', 'statsModal', 'notesSearchModal', 'settingsModal', 'versionModal', 'globalSearchModal', 'ayahNoteModal'];
         const TEXT_FIELDS = ['name', 'synthesis', 'noteContext', 'noteHistory', 'tradition', 'truth', 'modern'];
         const EMPTY_TEXT = 'Bu meal metni yüklenemedi.';
         const EMPTY_SYNTHESIS = 'Bu sure için bağlamsal sentez meali henüz hazırlanmadı. Şimdilik Fâtiha ve 86–114. sureler için var. Mealleri yukarıda ayet ayet karşılaştırabilirsin.';
@@ -7554,7 +7562,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             if (typeof src.extrasOpen === 'boolean') out.extrasOpen = src.extrasOpen;
             if (typeof src.a11yLarge === 'boolean') out.a11yLarge = src.a11yLarge;
             if (typeof src.a11yContrast === 'boolean') out.a11yContrast = src.a11yContrast;
-            ['a11yEasy', 'a11yCb', 'haptics', 'pageSound', 'nightBlack', 'mealPress', 'mealRec', 'sade', 'ornOff'].forEach(function (k) { if (typeof src[k] === 'boolean') out[k] = src[k]; });   /* v2.32, v2.33 */
+            ['a11yEasy', 'a11yCb', 'haptics', 'pageSound', 'nightBlack', 'mealPress', 'mealRec', 'sade', 'ornOff', 'evAcilis', 'ustTam'].forEach(function (k) { if (typeof src[k] === 'boolean') out[k] = src[k]; });   /* v2.32, v2.33 */
             if (['sade', 'dengeli', 'zengin'].indexOf(src.orn) !== -1) out.orn = src.orn;   /* v2.47: süsleme düzeyi */
             if (typeof src.userName === 'string') out.userName = src.userName.replace(/[<>]/g, '').trim().slice(0, 24);   /* v2.34 */
             if (src.viewMode === 'ayah' || src.viewMode === 'mushaf') out.viewMode = src.viewMode;
@@ -9188,7 +9196,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
 
         /* v2.17: yedeğe çalışma/Arapça/kurdele/tecvid ilerlemesi de girer */
         const BACKUP_EXTRA = [['collections', 'kameri_coll_v1'], ['recentView', 'kameri_recent_view_v1'], ['highlights', 'kameri_hl_v1'], ['ribbons', 'kameri_ribbons_v1'], ['readLog', 'kameri_rdlog_v1'], ['study', 'kameri_study_v1'], ['arabic', 'kameri_arabic_v1'], ['ribbon', 'kameri_ribbon_v1'],
-            ['tecvid', 'kameri_tecvid_v1'], ['tecvidRev', 'kameri_tecvid_rev_v1'], ['reader', 'kameri_reader_v1'], ['hzOpts', 'kameri_hz_opts_v1'], ['ramazan', 'kameri_ramazan_v1'], ['konuMode', 'kameri_konu_mode_v1'],
+            ['tecvid', 'kameri_tecvid_v1'], ['tecvidRev', 'kameri_tecvid_rev_v1'], ['reader', 'kameri_reader_v1'], ['hzOpts', 'kameri_hz_opts_v1'], ['ramazan', 'kameri_ramazan_v1'], ['namazBil', 'kameri_namaz_bil_v1'], ['videoSeri', 'kameri_seri_v1'], ['ucDk', 'kameri_uc_v1'], ['konuMode', 'kameri_konu_mode_v1'],
             ['myWords', 'kameri_mywords_v1'], ['studyLog', 'kameri_study_log_v1'], ['studyLen', 'kameri_study_len_v1'], ['recentSearch', 'kameri_recent_search_v1'], ['tagColors', 'kameri_tag_colors_v1'], ['plan2', 'kameri_plan_tpl_v1']];   /* v2.22 */
         function buildBackup() {
             flushNote();
@@ -9423,8 +9431,13 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         /* ---------- v2.17: Neler yeni ---------- */
         const SEEN_VER_KEY = 'kameri_seen_ver_v1';
         const WHATS_NEW = {
-            v: '2.70',
+            v: '2.72', son: 5,
             items: [
+                ['fa-person-praying', 'Namazda okuduklarım', 'Fâtiha, kısa sureler ve dualar kart kart: Arapçası, okunuşu, meali, kelimeleri ve sesi. Öğrendiklerini işaretle.'],
+                ['fa-hand-holding-heart', 'Bugün neye ihtiyacın var?', 'Umut, sabır, öfke, pişmanlık, şükür… Seç, birkaç ayetlik sakin bir okuma açılsın.'],
+                ['fa-headphones', 'Meali dinle', 'Sesli meali hazır olan sureler arka arkaya okunur. Büyük düğmeler, uyku zamanlayıcısı, kaldığın yerden devam.'],
+                ['fa-film', 'Hazır video serileri', 'On iki konuda seçilmiş ayetler. Tek tek ya da hepsini birden video yap. Oku > Hazır videolar.'],
+                ['fa-moon', 'Ramazan yüzü', 'Ramazan gelince Bugün ekranı kandillerle açılır ve günün cüzü en üstte durur.'],
                 ['fa-sun', 'Bugün ekranı', 'Uygulama artık günün ayeti, kaldığın yer ve günün işleriyle açılır. Gökyüzü saate göre değişir. İstemezsen Ayarlar\'dan kapat.'],
                 ['fa-feather', 'Ayet hemen karşında', 'Üst bölüm kısaldı. Sure bilgisi, mealler ve oynatıcı bir düğmenin ardında. Eskisi gibi olsun dersen Ayarlar > Görünüm\'den aç.'],
                 ['fa-mug-hot', '3 dakikan var mı?', 'Kart kart ilerleyen kısa bir bölüm: Arapçası, okunuşu, meali ve sesi. Biten bölüm okumana eklenir.'],
@@ -10844,9 +10857,9 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 maStart(sid, start, 'all', function () {
                     if (token !== speech.token) return; speech.active = false; ttsMark(0, 0);
                     const p = MEAL_AUDIO[sid] && MEAL_AUDIO[sid].part;   /* bölüm bitti: sonraki ayetten devam (kayıt ya da telefon sesi) */
-                    if (p && p.z < s.ayahs && current().id === sid) setTimeout(function () { if (token === speech.token && !speech.active) speakTurkishMeal(p.z + 1); }, 400);
+                    if (p && p.z < s.ayahs && current().id === sid) setTimeout(function () { if (token === speech.token && !speech.active) speakTurkishMeal(p.z + 1); }, 400); else if (MD.on) mdBitti();
                 }, function (a) { if (token === speech.token) ttsMark(sid, a); });
-                showToast('Meal kayıttan okunuyor · ' + MEAL_AUDIO[sid].who, 2600);
+                if (!MD.on) showToast('Meal kayıttan okunuyor · ' + MEAL_AUDIO[sid].who, 2600);
                 return;
             }
             if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
@@ -14256,6 +14269,10 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 ['list', 'fa-list', 'Sure listesi', '114 sure, arama ve süzgeç'],
                 ['hatim', 'fa-book-quran', 'Hatim', 'Cüzler, sayfalar, Ramazan planı'],
                 ['discover', 'fa-compass', 'Keşfet', 'Konular, A–Z indeks, kavramlar, meseleler, dualar, esmâ, özlü söz'],
+                ['namaz', 'fa-person-praying', 'Namazda okuduklarım', 'Ne dediğini bilerek oku'],
+                ['ihtiyac', 'fa-hand-holding-heart', 'İhtiyacına göre ayet', 'Umut, sabır, şükür, dua…'],
+                ['mdinle', 'fa-headphones', 'Meali dinle', 'Sureler arka arkaya Türkçe'],
+                ['seri', 'fa-film', 'Hazır videolar', 'Konu konu, tek dokunuşla'],
                 ['nuzul', 'fa-mountain-sun', 'İniş sırasıyla oku', 'Sureler nüzul sırasına göre'],
                 ['ramazan', 'fa-moon', 'Ramazan', '30 günde hatim, günün duası'],
                 ['sinema', 'fa-clapperboard', 'Sinema modu', 'Tam ekran ayet; video olarak kaydet'],
@@ -17867,6 +17884,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             /* ayet geçişlerinde kısa duraklamalar bildirimi titretmesin */
             mediaT = setTimeout(function () {
                 try {
+                    if (MD.on) { const ms = findSurah(MD.L[MD.i]), mc = !!(speech.active || MD.bek), mk = 'md|' + mc + '|' + (ms && ms.id); if (!ms || mk === mediaLast) return; mediaLast = mk; window.Android.mediaState(mc, ms.name + ' · Türkçe meal', 'Yüce Kur’an Meali'); return; }
                     if (!player.active) { if (mediaLast !== 'stop') { mediaLast = 'stop'; window.Android.mediaStop(); } return; }
                     const it = player.queue[player.pos], s = (it && findSurah(it.s)) || current();
                     const playing = !audio.paused || !!player.loading || !!player.speakingMeal;
@@ -17881,6 +17899,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             }, 350);
         }
         function onShellMedia(cmd) {
+            if (MD.on) { const q = { pause: 'cal', play: 'cal', next: 'sonr', prev: 'onc' }[cmd]; if (cmd === 'pause' && !speech.active || cmd === 'play' && speech.active || !q) return; const b = document.querySelector('#mdinle [data-md="' + q + '"]'); if (b) b.click(); return; }
             if (cmd === 'pause') { if (player.active && !audio.paused) togglePlayPause(); }
             else if (cmd === 'play') { if (player.active && audio.paused) togglePlayPause(); else if (!player.active) startRecitation(state.lastAyah || 1); }
             else if (cmd === 'next') { if (player.active && player.pos < player.queue.length - 1) { player.pos++; loadAndPlay(); } }
@@ -24072,7 +24091,7 @@ function openAkis(o) {
     showToast('Hazırlanıyor…', 700);
     Promise.all(sids.map(function (x) { return loadSurahData(x); })).then(function () {
         AK.o = o; AK.L = []; AK.i = 0; AK.a = 0;
-        o.parca.forEach(function (p) { const s = findSurah(p[0]); (o.tek ? [[p[1], p[2]]] : akParca(s, p[1], p[2])).forEach(function (r, k) { AK.L.push({ s: s, a1: r[0], a2: r[1], bas: k ? '' : p[3] || '' }); }); });
+        o.parca.forEach(function (p) { const s = findSurah(p[0]); (o.tek ? [[p[1], p[2]]] : akParca(s, p[1], p[2], o.max)).forEach(function (r, k) { AK.L.push({ s: s, a1: r[0], a2: r[1], bas: k ? '' : p[3] || '' }); }); });
         const el = $('akis'); el.className = el.className.replace(/ ?t-\w+/g, '') + ' t-' + (o.tema || 'yesil');
         el.classList.toggle('no-oku', store.get('kameri_akis_oku', true) === false); $('akOku').setAttribute('aria-pressed', String(!el.classList.contains('no-oku')));
         $('akBas').textContent = o.bas;
@@ -24238,8 +24257,162 @@ document.querySelector('.ust').addEventListener('click', function (e) {
     UST[k] = !UST[k]; if (k === 'ses') { try { toggleAudioPanel(UST.ses); } catch (x) {} }
     ustUygula(); if (k === 'sure' && UST.sure) window.scrollTo({ top: 0, behavior: motionOK() ? 'smooth' : 'auto' });
 });
-ustUygula(); ustSes(); afterSplash(evBasla);
+ustUygula(); ustSes(); setTimeout(function () { afterSplash(evBasla); }, 0);
 
+
+/* =====================================================================
+   v2.72: NAMAZDA OKUDUKLARIM · İHTİYACINA GÖRE AYET · VİDEO SERİLERİ · MEALİ DİNLE · RAMAZAN YÜZÜ
+   Hiçbir yerde meal ya da açıklama yazılmaz: yalnız ayet adresleri ve düğme adları vardır.
+   ===================================================================== */
+N6_HEAD.namaz = ['fa-person-praying', 'Namazda okuduklarım', 'Ne dediğini bilerek oku'];
+N6_HEAD.ihtiyac = ['fa-hand-holding-heart', 'Bugün neye ihtiyacın var?', 'Birkaç ayetlik sakin bir okuma'];
+N6_HEAD.seri = ['fa-film', 'Hazır video serileri', 'Seç, hazırla, paylaş'];
+N6_HEAD.mdinle = ['fa-headphones', 'Meali dinle', 'Sureler arka arkaya Türkçe okunur'];
+
+/* ---------- namaz ---------- */
+const NZ_KEY = 'kameri_namaz_bil_v1';
+const NZ = [['Her rekâtta', [['1:1-7', 'Fâtiha']]],
+    ['Fâtiha’dan sonra', [['112:1-4', 'İhlâs'], ['108:1-3', 'Kevser'], ['103:1-3', 'Asr'], ['110:1-3', 'Nasr'], ['106:1-4', 'Kureyş'], ['105:1-5', 'Fîl'], ['107:1-7', 'Mâûn'], ['109:1-6', 'Kâfirûn'], ['111:1-5', 'Tebbet'], ['113:1-5', 'Felak'], ['114:1-6', 'Nâs']]],
+    ['Son oturuşta', [['2:201', 'Rabbenâ âtinâ'], ['14:41', 'Rabbenağfirlî']]], ['Namazdan sonra', [['2:255', 'Âyetü’l-Kürsî']]]];
+function nzHepsi() { return NZ.reduce(function (t, g) { return t.concat(g[1]); }, []); }
+function nzBil() { const o = store.get(NZ_KEY, {}); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }
+function nzAc(k) {
+    const H = nzHepsi(), i = H.findIndex(function (x) { return x[0] === k; }), n = H[i], r = namazRange(n[0]), so = H[i + 1];
+    openAkis({ bas: n[1], tema: 'yesil', kelime: true, max: 110, parca: [[r.sid, r.a1, r.a2]], sonBas: n[1], sonAlt: 'Anlamını aklında tutabiliyor musun?',
+        son: [['Artık biliyorum', function () { const b = nzBil(); b[n[0]] = getTodayKey(); store.set(NZ_KEY, b); n6Render(); if (so) nzAc(so[0]); else showToast('Hepsini tamamladın', 2400); }], ['Bir daha bakayım', function () { nzAc(k); }]].concat(so ? [['Sıradaki: ' + so[1], function () { nzAc(so[0]); }]] : []) });
+}
+function n6Namaz() {
+    const b = nzBil(), H = nzHepsi(), n = H.filter(function (x) { return b[x[0]]; }).length, s = H.filter(function (x) { return !b[x[0]]; })[0];
+    n6Set('<div class="kt-oz"><span><b>' + n + ' / ' + H.length + '</b><small>' + (n === H.length ? 'Hepsinin anlamını biliyorsun' : 'anlamını bildiklerin') + '</small></span><button type="button" data-kt="nz" data-v="' + (s || H[0])[0] + '">' + (n ? 'Devam et' : 'Başla') + '</button></div>' +
+        NZ.map(function (g) { return '<h4 class="kt-h">' + g[0] + '</h4><div class="kt-l">' + g[1].map(function (x) { const r = namazRange(x[0]); return '<div class="kt-r"><button type="button" data-kt="nz" data-v="' + x[0] + '"><span><b>' + escapeHtml(x[1]) + '</b><small>' + (r.a1 === 1 && r.a2 === findSurah(r.sid).ayahs ? r.a2 + ' ayet' : escapeHtml(n6Name(r.sid)) + ' ' + r.a1) + '</small></span>' + (r.a1 === 1 ? '<bdi lang="ar">' + escapeHtml(SURAH_AR[r.sid - 1]) + '</bdi>' : '') + '</button><button type="button" class="kt-c" data-kt="nzb" data-v="' + x[0] + '" aria-pressed="' + !!b[x[0]] + '" aria-label="' + escapeHtml(x[1]) + ': anlamını biliyorum"><i class="fa-solid fa-circle-check"></i></button></div>'; }).join('') + '</div>'; }).join('') +
+        '<p class="kt-n">Burada yalnız Kur’an ayetleri var. Sübhâneke, Ettehiyyâtü, Salli-Bârik ve Kunut duaları ayet olmadığı için listede yok.</p><button type="button" class="btn btn-green w-full" data-kt="nzd"><i class="fa-solid fa-headphones"></i> Hepsini sırayla dinle</button>');
+}
+
+/* ---------- ihtiyacına göre ayet ---------- */
+const IHT = [['İçim daralıyor', ['94:1-8', '2:286', '20:25-28', '93:1-5']], ['Kaygılıyım', ['3:173', '6:17', '9:51', '57:4']], ['Umudum azaldı', ['39:53', '12:87', '94:5-8', '93:3-5']], ['Sabretmem gerek', ['2:153', '2:155-157', '103:1-3', '16:126-128']],
+    ['Şükretmek istiyorum', ['14:7', '2:152', '16:18', '55:13']], ['Öfkeliyim', ['3:134', '42:36-37', '41:34-35']], ['Affetmek zor geliyor', ['24:22', '42:40', '42:43']], ['Pişmanım', ['7:23', '3:135-136', '25:70', '39:53']],
+    ['Yalnız hissediyorum', ['2:186', '50:16', '57:4', '93:3-5']], ['Haksızlığa uğradım', ['14:42', '42:43', '16:126-128']], ['Bir yakınımı kaybettim', ['2:155-157', '3:185', '89:27-30']], ['Hastayım', ['26:78-82', '21:83-84', '6:17']],
+    ['Annem ve babam', ['17:23-24', '31:14', '14:41']], ['Eşim ve ailem', ['30:21', '25:74']], ['Sınavım, işim var', ['94:5-8', '53:39-41', '20:114', '29:69']], ['Dua etmek istiyorum', ['2:201', '3:8', '25:74', '17:80']]];
+const IHT_AGIR = [0, 1, 2, 8, 10];
+function n6Ihtiyac() { n6Set('<div class="kt-iz">' + IHT.map(function (x, i) { return '<button type="button" data-kt="iht" data-v="' + i + '">' + escapeHtml(x[0]) + '</button>'; }).join('') + '</div><p class="kt-n">Ayetler Yüce Kur’an mealinde olduğu gibi gösterilir. Ayetin geldiği bağlamı görmek için kartın altındaki kitap düğmesine dokun.</p>'); }
+function ihtAc(i) {
+    const x = IHT[i];
+    openAkis({ bas: x[0], tema: ['gece', 'deniz', 'safak', 'yesil'][i % 4], tek: true, parca: x[1].map(function (k) { const r = namazRange(k); return [r.sid, r.a1, r.a2]; }), sonBas: 'Biraz dur, bir nefes al.', sonAlt: IHT_AGIR.indexOf(i) !== -1 ? 'Yükün ağır geliyorsa güvendiğin biriyle ya da bir uzmanla konuşmak da iyi gelir.' : '',
+        son: [['Başka bir şey seç', function () { n6Open('ihtiyac'); }]] });
+}
+
+/* ---------- hazır video serileri ---------- */
+const SERI = [['Umut', ['94:5-6', '39:53', '93:3-5', '12:87']], ['Sabır', ['2:153', '103:1-3', '42:43', '94:5-8']], ['Şükür', ['14:7', '2:152', '16:18', '55:13']], ['Dua', ['2:201', '3:8', '20:25-28', '14:41', '25:74']], ['Güven', ['3:173', '9:51', '6:17', '50:16']],
+    ['Anne baba', ['31:14', '14:41', '17:24']], ['Affetmek', ['3:134', '42:40', '42:43']], ['Alçakgönüllülük', ['17:37', '31:18', '25:63']], ['İyilik', ['99:7-8', '55:60', '76:8-9', '16:90']], ['Hayat', ['67:2', '51:56', '53:39-41', '7:23']], ['Ramazan', ['97:1-5', '2:183', '2:186']], ['Kısa sureler', ['112:1-4', '108:1-3', '103:1-3', '110:1-3', '113:1-5', '114:1-6']]];
+const SR_KEY = 'kameri_seri_v1', SRI = { toplu: false };
+function srBit() { const o = store.get(SR_KEY, {}); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }
+function srYaz(k) { const o = srBit(); o[k] = getTodayKey(); store.set(SR_KEY, o); }
+function n6Seri(i) {
+    if (i == null) { const b = srBit(); n6Set('<div class="kt-l">' + SERI.map(function (x, k) { const n = x[1].filter(function (y) { return b[y]; }).length; return '<div class="kt-r"><button type="button" data-kt="ser" data-v="' + k + '"><span><b>' + escapeHtml(x[0]) + '</b><small>' + x[1].length + ' video' + (n ? ' · ' + n + ' hazırlandı' : '') + '</small></span></button><i class="fa-solid fa-chevron-right" style="opacity:.5;padding-right:10px"></i></div>'; }).join('') + '</div><p class="kt-n">Videonun sahnesini, yazı boyunu ve boyutunu sinema ayarlarından bir kez seç; bütün seri aynı görünür. Her videonun altında yucekuranmeali.com.tr yazar.</p>'); return; }
+    const x = SERI[i], b = srBit(), R = x[1].map(namazRange); n6Set(skel(3));
+    Promise.all(Array.from(new Set(R.map(function (r) { return r.sid; }))).map(loadSurahData)).then(function () {
+        if (N6.view !== 'seri' || N6.arg !== i) return;
+        $('n6Title').innerHTML = '<i class="fa-solid fa-film"></i> ' + escapeHtml(x[0]);
+        n6Set('<div class="kt-oz"><span><b>' + x[1].length + ' video</b><small>Sırayla hazırlanır, galeriye iner</small></span><button type="button" data-kt="serh" data-v="' + i + '">Hepsini hazırla</button></div><div class="kt-s">' + R.map(function (r, k) {
+            const s = findSurah(r.sid), t = akMeal(s, r.a1, r.a2); return '<article class="kt-v"><small>' + escapeHtml(n6Name(r.sid)) + ' ' + r.a1 + (r.a2 > r.a1 ? '–' + r.a2 : '') + (b[x[1][k]] ? ' · hazırlandı' : '') + '</small><p>' + escapeHtml(t) + '</p><div><button type="button" class="bir" data-kt="serv" data-v="' + x[1][k] + '">Videoyu hazırla</button><button type="button" data-kt="serk" data-v="' + x[1][k] + '">Kart</button><button type="button" data-kt="serm" data-v="' + x[1][k] + '">Metni kopyala</button></div></article>'; }).join('') + '</div><button type="button" class="hub-hepsi w-full" data-kt="serg" style="margin-top:12px">Bütün seriler</button>');
+        $('n6Body').scrollTop = 0;
+    }).catch(function () { n6Set('<p class="empty-state">Ayetler yüklenemedi.</p>'); });
+}
+function srSinema(k) {
+    const r = namazRange(k); if (player.active) stopRecitation(); stopSpeech(); closeModal('n6Modal'); goToSurahById(r.sid, { ayah: r.a1 }); state.lastAyah = r.a1;
+    return loadSurahData(r.sid).then(function () { openSinema(); SN.s = r.sid; SN.a = r.a1; SN.key = ''; snVidAc(r.sid, r.a1, r.a2); });
+}
+async function srToplu(i) {
+    const L = SERI[i][1]; SRI.toplu = true; let n = 0;
+    try {
+        await srSinema(L[0]);
+        for (let j = 0; j < L.length && SRI.toplu && isModalOpen('sinema'); j++) {
+            const r = namazRange(L[j]); await loadSurahData(r.sid); SN.s = r.sid; SN.a = r.a1; snVidAc(r.sid, r.a1, r.a2); showToast('Video ' + (j + 1) + ' / ' + L.length, 1800);
+            await snVidYap(); if (!snVid.sonuc) break;
+            srYaz(L[j]); await snVidVer('vindir'); n++; await new Promise(function (c) { setTimeout(c, 900); });
+        }
+    } finally { SRI.toplu = false; }
+    showToast(n === L.length ? n + ' video galerine indirildi' : n + ' video hazırlandı, gerisi durduruldu', 3600);
+}
+{ const base = snVidYap; snVidYap = async function () { const V = snVid, k = V.s + ':' + V.a1 + (V.a2 > V.a1 ? '-' + V.a2 : ''); await base.apply(this, arguments); if (V.sonuc && SERI.some(function (x) { return x[1].indexOf(k) !== -1; })) srYaz(k); }; }
+
+/* ---------- meali dinle: sesli meali tamamlanmış sureler arka arkaya ---------- */
+const MD = { on: false, L: [], i: 0, a: 1, t: 0 };
+function mdTam(sid) {
+    const s = findSurah(sid), L = MEAL_PARTS[sid]; if (L && skCov(L) >= s.ayahs) return { sn: L.reduce(function (t, p) { return t + (p.end || 0); }, 0) };
+    const m = MA_BUILTIN[sid]; if (m && m.meal === 'yuce' && m.t && m.t.length >= s.ayahs) return { sn: m.end || 0 };
+    return null;
+}
+function mdListe() { const o = []; for (let i = 1; i <= 114; i++) { const x = mdTam(i); if (x) o.push([i, x.sn]); } return o; }
+function mdSn(t) { return t < 90 ? Math.max(1, Math.round(t / 60)) + ' dk' : t < 3600 ? Math.round(t / 60) + ' dk' : Math.floor(t / 3600) + ' sa ' + Math.round(t % 3600 / 60) + ' dk'; }
+function n6Mdinle() {
+    const L = mdListe(), k = store.get('kameri_md_v1', null), son = k && L.some(function (x) { return x[0] === k.s; }) ? k : null, G = [['Kısa', 0, 300], ['Orta', 300, 1500], ['Uzun', 1500, 1e9]], top = L.reduce(function (t, x) { return t + x[1]; }, 0);
+    n6Set('<div class="kt-oz"><span><b>' + (son ? escapeHtml(n6Name(son.s)) + ' ' + son.a : 'Baştan başla') + '</b><small>' + L.length + ' sure · toplam ' + mdSn(top) + '</small></span><button type="button" data-kt="md" data-v="' + (son ? son.s + ':' + son.a : (L[0] || [1])[0] + ':1') + '">' + (son ? 'Devam et' : 'Dinle') + '</button></div>' +
+        G.map(function (g) { const x = L.filter(function (y) { return y[1] >= g[1] && y[1] < g[2]; }); return x.length ? '<h4 class="kt-h">' + g[0] + '</h4><div class="kt-l">' + x.map(function (y) { return '<div class="kt-r"><button type="button" data-kt="md" data-v="' + y[0] + ':1"><span><b>' + escapeHtml(n6Name(y[0])) + '</b><small>' + mdSn(y[1]) + '</small></span><bdi lang="ar">' + escapeHtml(SURAH_AR[y[0] - 1]) + '</bdi></button></div>'; }).join('') + '</div>' : ''; }).join('') +
+        '<p class="kt-n">Yüce Kur’an meali, yapay zekâ sesiyle. Yeni sureler hazırlandıkça bu listeye kendiliğinden eklenir. İnternetsiz dinlemek için sureyi önce indir.</p><button type="button" class="hub-hepsi w-full" data-kt="mdi">Sesleri indir</button>');
+}
+{ const base = maHas; maHas = function (sid, a) { if (!MD.on) return base(sid, a); const S = state.settings, m = S.mainMeal, r = S.mealRec; S.mainMeal = 'yuce'; S.mealRec = true; try { return base(sid, a); } finally { S.mainMeal = m; S.mealRec = r; } }; }
+function mdBasla(sid, a) {
+    MD.L = mdListe().map(function (x) { return x[0]; }); MD.i = Math.max(0, MD.L.indexOf(sid)); MD.a = a || 1; MD.on = true; if (player.active) stopRecitation();
+    if (isModalOpen('n6Modal')) closeModal('n6Modal'); if (!isModalOpen('mdinle')) openModal('mdinle'); mdCal();
+    clearInterval(MD.t); MD.t = setInterval(mdTik, 350); try { if ('wakeLock' in navigator && state.settings.wakeLock) navigator.wakeLock.request('screen').then(function (l) { MD.lock = l; }).catch(function () {}); } catch (e) {}
+}
+function mdCal() {
+    const sid = MD.L[MD.i], a = MD.a; MD.bek = true; mdCiz();
+    loadSurahData(sid).then(function () { if (!MD.on || MD.L[MD.i] !== sid) return; stopSpeech(); if (current().id !== sid) goToSurahById(sid, { ayah: a }); MD.bek = false; speakTurkishMeal(a); mdCiz(); }).catch(function () { MD.bek = false; showToast('Sure açılamadı', 2200); });
+}
+function mdBitti() {
+    if (!MD.on) return; const s = findSurah(MD.L[MD.i]), g = s && s.groups && s.groups.yuc && s.groups.yuc[s.ayahs - 1], z = g && g.start || (s ? s.ayahs : 1);
+    if (Math.max(MD.a, speech.cur || 0) < z) { MD.c = false; mdCiz(); showToast(navigator.onLine ? 'Ses kesildi. Oynat düğmesiyle kaldığın yerden sürdür.' : 'İnternet yok. İnternetsiz dinlemek için sureyi önce indir.', 3200); return; }   /* yarıda kesildiyse sıradakine atlama */
+    if (sleep.mode === 'end') { clearSleep(); MD.a = 1; mdCiz(); return; } if (MD.i + 1 < MD.L.length) { MD.i++; MD.a = 1; setTimeout(function () { if (MD.on) mdCal(); }, 1200); } else { MD.a = 1; mdCiz(); } }
+function mdTik() { if (!MD.on) return; if (speech.active && speech.cur && speech.sid === MD.L[MD.i] && speech.cur !== MD.a) { MD.a = speech.cur; store.set('kameri_md_v1', { s: MD.L[MD.i], a: MD.a }); noteAyahSeen(MD.L[MD.i], MD.a); mdCiz(); } const c = speech.active || MD.bek; if (MD.c !== c) { MD.c = c; mdCiz(); } }
+function mdCiz() {
+    const s = findSurah(MD.L[MD.i]); if (!s) return; const cal = speech.active || MD.bek;
+    $('mdAr').textContent = SURAH_AR[s.id - 1]; $('mdAd').textContent = s.name; $('mdAy').textContent = MD.a + '. ayet / ' + s.ayahs; if (s.loaded) { const G = s.groups && s.groups.yuc || [], g = G[MD.a - 1], b = g && g.start || MD.a; $('mdTr').textContent = withPunct(s.tr.yuc[b - 1] || ''); }
+    $('mdCub').style.width = (MD.a / s.ayahs * 100).toFixed(1) + '%'; setIcon($('mdCalI'), MD.bek ? 'fa-spinner fa-spin' : cal ? 'fa-pause' : 'fa-play'); $('mdOnc').disabled = MD.i <= 0 && MD.a < 2; $('mdSonr').disabled = MD.i + 1 >= MD.L.length;
+    try { shellMediaSync(); } catch (e) {}
+    $('mdUyku').textContent = sleep.mode ? 'Uyku: ' + sleepLeftText() : 'Uyku';
+}
+function mdKapat() { if (!MD.on) return; MD.on = false; clearInterval(MD.t); stopSpeech(); try { if (MD.lock) MD.lock.release(); } catch (e) {} MD.lock = null; }
+{ const base = closeModal; closeModal = function (id, o) { if (id === 'mdinle') mdKapat(); if (id === 'sinema') SRI.toplu = false; return base.apply(this, arguments); }; }
+$('mdinle').addEventListener('click', function (e) {
+    const b = e.target.closest('[data-md]'); if (!b) return; const k = b.getAttribute('data-md');
+    if (k === 'kapat') closeModal('mdinle'); else if (k === 'uyku') openSleep(); else if (k === 'liste') { closeModal('mdinle'); n6Open('mdinle'); }
+    else if (k === 'cal') { if (speech.active) { MD.a = speech.cur || MD.a; stopSpeech(); MD.c = false; mdCiz(); } else mdCal(); }
+    else if (k === 'sonr' && MD.i + 1 < MD.L.length) { MD.i++; MD.a = 1; mdCal(); } else if (k === 'onc') { if (MD.a > 2 || MD.i === 0) MD.a = 1; else { MD.i--; MD.a = 1; } mdCal(); }
+});
+
+/* ---------- ortak ---------- */
+{ const base = n6Render; n6Render = function () { const f = { namaz: n6Namaz, ihtiyac: n6Ihtiyac, seri: function () { n6Seri(N6.arg); }, mdinle: n6Mdinle }[N6.view]; if (f) f(); else base(); }; }
+$('n6Body').addEventListener('click', function (e) {
+    const b = e.target.closest('[data-kt]'); if (!b) return; const k = b.getAttribute('data-kt'), v = b.getAttribute('data-v');
+    if (k === 'nz') nzAc(v); else if (k === 'nzb') { const o = nzBil(); if (o[v]) delete o[v]; else o[v] = getTodayKey(); store.set(NZ_KEY, o); const y = $('n6Body').scrollTop; n6Namaz(); $('n6Body').scrollTop = y; }
+    else if (k === 'nzd') { closeModal('n6Modal'); evKapat(); playKeys(nzHepsi().map(function (x) { return namazRange(x[0]); }), 'Namaz sureleri'); }
+    else if (k === 'iht') ihtAc(Number(v)); else if (k === 'ser') n6Open('seri', Number(v)); else if (k === 'serg') n6Open('seri'); else if (k === 'serh') srToplu(Number(v)); else if (k === 'serv') srSinema(v);
+    else if (k === 'serk') { const r = namazRange(v); openRangeImage({ s: r.sid, a1: r.a1, a2: r.a2 }, '', 'yuce'); }
+    else if (k === 'serm') { const r = namazRange(v), s = findSurah(r.sid); shareOrCopy(n6Name(r.sid) + ' ' + r.a1, akMeal(s, r.a1, r.a2) + '\n\n' + n6Name(r.sid) + ' ' + r.a1 + (r.a2 > r.a1 ? '–' + r.a2 : '') + ' · Yüce Kur’an Meali\n' + SITE_AD, 'Metin kopyalandı'); }
+    else if (k === 'md') { const p = v.split(':').map(Number); mdBasla(p[0], p[1]); } else if (k === 'mdi') { closeModal('n6Modal'); openMealDownloads(); }
+});
+/* akışta kelimeler: her kelimenin altında kökünün anlamı (kök sözlüğünden) */
+{ const base = akKart; akKart = function (k) {
+    const h = base(k); if (!AK.o.kelime || !ROOTS) return h; let t = '';
+    for (let a = k.a1; a <= k.a2; a++) { let i = 0; const ws = (k.s.words && k.s.words[a - 1]) || []; ayahTokens(k.s.ar[a - 1]).forEach(function (tk) { if (tk.mark) return; const w = ws[i++], r = w && w[0] >= 0 ? ROOTS.roots[w[0]] : null, m = r ? (arSkeleton(ROOTS.lemmas[w[1]] || '') === 'الله' ? 'Allah' : rootMeaning(r[0])) : ''; t += '<span><bdi lang="ar">' + escapeHtml(tk.t) + '</bdi>' + (m ? '<small>' + escapeHtml(m.split(/[,;]/).slice(0, 2).join(', ')) + '</small>' : '') + '</span>'; }); }
+    return h.replace('<p class="ak-ar"', '<div class="ak-kel">' + t + '</div><p class="ak-kel-n">Altta kelimenin kökünün anlamı yazar; ayetteki anlamı için meale bak</p><p class="ak-ar"');
+}; }
+{ const base = openAkis; openAkis = function (o) { $('akKel').hidden = !o.kelime; $('akis').classList.toggle('kelime', false); $('akKel').setAttribute('aria-pressed', 'false'); if (o.kelime && !ROOTS) { const a = arguments, me = this; loadRoots().catch(function () {}).then(function () { base.apply(me, a); }); return; } return base.apply(this, arguments); }; }
+$('akKel').addEventListener('click', function () { const on = $('akis').classList.toggle('kelime'); this.setAttribute('aria-pressed', String(on)); });
+
+/* Bugün ekranına satırlar */
+evEk.push(function () { const b = nzBil(), H = nzHepsi(), n = H.filter(function (x) { return b[x[0]]; }).length; return n === H.length ? null : ['namaz', 'fa-person-praying', 'Namazda okuduklarım', n ? 'Kaldığın yerden devam et' : 'Ne dediğini bilerek oku', n ? n + '/' + H.length : '']; },
+    function () { return ['ihtiyac', 'fa-hand-holding-heart', 'Bugün neye ihtiyacın var?', 'Umut, sabır, şükür, dua…']; }, function () { return ['mdinle', 'fa-headphones', 'Meali dinle', 'Yolda, işte, uyumadan önce']; });
+evIs.namaz = function () { n6Open('namaz'); }; evIs.ihtiyac = function () { n6Open('ihtiyac'); }; evIs.mdinle = function () { n6Open('mdinle'); };
+{ const base = renderToday; renderToday = function () {
+    const r = base.apply(this, arguments), M = rmNow(), on = !!(M && M.in); $('evGok').classList.toggle('is-ram', on);
+    if (on) { const y = $('todayBody').querySelector('[data-ev="ramazan"]'); if (y) y.remove(); $('todayBody').insertAdjacentHTML('afterbegin', '<button type="button" class="ev-dev ev-cuz" data-ev="ramazan"><i class="fa-solid fa-moon" aria-hidden="true"></i><span><small>Ramazan ' + M.day + '. gün · ' + Object.keys(M.st.done).length + '/30 cüz okundu</small><b>Bugünün cüzü: ' + M.day + '. cüz</b></span></button>'); }
+    return r;
+}; }
+/* Oku ve Keşfet kapıları */
+{ const base = hubAct; hubAct = function (act) { if (N6_HEAD[act] && ['namaz', 'ihtiyac', 'seri', 'mdinle'].indexOf(act) !== -1) { closeModal('hubModal'); n6Open(act); return; } return base.apply(this, arguments); }; }
 </script>
 <style>
 /* v2.65: kendi sesini ekle */
@@ -24353,6 +24526,36 @@ body:not(.sade) .ust .ust-d { display: none; } .ust button { padding: 0 14px; } 
 .ak .ayah-num { color: #f3dc9d; }
 #ozetBody > * { flex-shrink: 0; }
 .hdr-trio .hdr-t { width: auto; min-width: 44px; padding: 0 11px; background: var(--bg-muted); border: 1px solid var(--border-color); }
+/* ===== v2.72: namaz, ihtiyaç, video serileri, meali dinle, Ramazan yüzü ===== */
+.kt-l { display: grid; border: 1px solid var(--border-color); border-radius: 20px; overflow: hidden; background: var(--bg-card); }
+.kt-r { display: flex; align-items: center; gap: 10px; padding: 0 8px 0 0; } .kt-r + .kt-r { border-top: 1px solid var(--border-color); }
+.kt-r > button:first-child { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; text-align: left; padding: 13px 6px 13px 16px; min-height: 64px; }
+.kt-r b { display: block; font: 700 16.5px/1.3 'Literata', Georgia, serif; } .kt-r small { font-size: 13.5px; color: var(--text-secondary); } .kt-r bdi { margin-left: auto; font-family: var(--arabic-font); font-size: 21px; color: var(--accent-green); white-space: nowrap; }
+.kt-c { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--border-color); font-size: 20px; } .kt-c[aria-pressed="true"] { color: var(--accent-green); }
+.kt-h { font: 700 14px/1.3 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--gold-ink); margin: 20px 2px 9px; } .kt-h:first-child { margin-top: 2px; }
+.kt-oz { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; padding: 16px 18px; border-radius: 20px; background: linear-gradient(135deg, #1f5f49, #0f3a2b); color: #f7efd9; } .kt-oz b { font: 700 22px/1.2 'Literata', Georgia, serif; display: block; } .kt-oz small { font-size: 13.5px; opacity: .88; } .kt-oz span { flex: 1; min-width: 0; }
+.kt-oz button { flex: none; min-height: 46px; padding: 0 18px; border-radius: 99px; background: linear-gradient(135deg, #f6e3a1, #c79f45); color: #12281d; font-weight: 700; font-size: 14.5px; }
+.kt-iz { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .kt-iz button { min-height: 76px; padding: 14px 16px; text-align: left; border-radius: 18px; border: 1px solid var(--border-color); background: var(--bg-card); font: 600 16.5px/1.3 'Literata', Georgia, serif; color: var(--text-primary); } .kt-iz button:active { background: var(--accent-green-soft); }
+.kt-n { font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); margin: 14px 2px 4px; }
+.kt-s { display: grid; gap: 12px; } .kt-v { border: 1px solid var(--border-color); border-radius: 20px; padding: 16px; background: var(--bg-card); } .kt-v p { font: 500 16px/1.55 'Literata', Georgia, serif; margin: 4px 0 12px; } .kt-v small { font-size: 13.5px; font-weight: 700; color: var(--gold-ink); }
+.kt-v div { display: flex; gap: 8px; flex-wrap: wrap; } .kt-v div button { min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--border-color); font-size: 14.5px; font-weight: 700; } .kt-v div .bir { background: var(--accent-green); color: #fff; border-color: var(--accent-green); } body.theme-dark .kt-v div .bir { color: #08221a; }
+/* kelimeler (akış içinde) */
+.ak-kel { display: flex; flex-wrap: wrap; direction: rtl; gap: 8px; justify-content: center; } .ak-kel span { display: grid; gap: 2px; justify-items: center; padding: 8px 12px; border-radius: 14px; background: rgba(255, 255, 255, .08); min-width: 66px; max-width: 150px; } .ak-kel bdi { font-family: var(--arabic-font); font-size: 25px; line-height: 1.7; } .ak-kel small { direction: ltr; font-size: 13px; line-height: 1.35; color: #f0d58c; text-align: center; }
+.ak-kel-n { text-align: center; font-size: 12.5px; opacity: .75; margin-top: -8px; } .ak:not(.kelime) .ak-kel, .ak:not(.kelime) .ak-kel-n { display: none; } .ak.kelime .ak-ar { display: none; }
+#akKel[hidden] { display: none; }
+/* meali dinle */
+.md { position: fixed; inset: 0; z-index: 58; color: #f8f1de; background: radial-gradient(120% 80% at 50% 0, #2b3a72, #141d44 55%, #090e24); align-items: stretch; justify-content: stretch; }
+.md-ic { width: 100%; max-width: 640px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; padding: calc(10px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom)); }
+.md-ust { display: flex; justify-content: space-between; align-items: center; } .md-ust button { min-width: 48px; height: 48px; border-radius: 99px; color: inherit; font-size: 17px; font-weight: 700; } .md-ust .md-u { font-size: 14px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .28); }
+.md-or { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 14px 4px; } .md-or > div { margin: auto 0; text-align: center; display: grid; gap: 14px; }
+.md-ar { font-family: var(--arabic-font); font-size: 44px; line-height: 1.6; color: #ebcb79; } .md-ad { font: 700 28px/1.2 'Literata', Georgia, serif; } .md-ay { font-size: 14.5px; opacity: .85; } .md-tr { font: 500 21px/1.6 'Literata', Georgia, serif; text-wrap: pretty; min-height: 6em; }
+.md-cub { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .2); overflow: hidden; margin: 6px 0 18px; } .md-cub i { display: block; height: 100%; background: #ebcb79; width: 0; }
+.md-tus { display: flex; align-items: center; justify-content: center; gap: 26px; } .md-tus button { width: 70px; height: 70px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .26); color: inherit; font-size: 22px; } .md-tus .md-cal { width: 98px; height: 98px; border: 0; font-size: 32px; color: #12281d; background: linear-gradient(135deg, #f6e3a1, #c79f45); } .md-tus button:disabled { opacity: .3; }
+/* Ramazan yüzü */
+.ev-mahya { display: none; } .ev-gok.is-ram .ev-mahya { display: block; position: absolute; left: 0; right: 0; bottom: 104px; height: 60px; width: 100%; z-index: -1; }
+.ev-gok.is-ram { padding-bottom: 176px; } .ev-gok.is-ram .ev-kandil { display: block; } .ev-kandil { display: none; position: absolute; top: 0; right: 0; width: 100%; height: 120px; z-index: -1; opacity: .9; pointer-events: none; }
+.ev-cuz { background: linear-gradient(135deg, #3a2c63, #1b1a44); }
+@media (prefers-reduced-motion: no-preference) { .ev-kandil g { transform-origin: 50% 0; animation: evSal 6s ease-in-out infinite alternate; } .ev-kandil g:nth-child(2) { animation-duration: 7.5s; } } @keyframes evSal { from { transform: rotate(-.8deg); } to { transform: rotate(.8deg); } }
 </style>
 <script>
 /* =====================================================================
