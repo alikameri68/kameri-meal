@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.64'));}catch(e){}</script>
+    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.65'));}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Kamerî Meali Şerif | Kur’an Meali, Arapçası, Tecvid ve Açıklamalar</title>
@@ -6871,7 +6871,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             last: 'kameri_last_v2'
         };
 
-        const APP_VERSION = '2.64';
+        const APP_VERSION = '2.65';
         const RECITERS = {
             maher: { name: "Şeyh Mâhir el-Muaykılî", short: "Şeyh Mâhir", folders: ['MaherAlMuaiqly128kbps', 'Maher_AlMuaiqly_64kbps'] },
             huzeyfi: { name: "Şeyh Ali el-Huzeyfî", short: "Şeyh Huzeyfî", folders: ['Hudhaify_128kbps', 'Hudhaify_64kbps', 'Hudhaify_32kbps'] },
@@ -6901,7 +6901,24 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             minshawyMu: { name: "Minşâvî — muallim (çocuklar tekrar eder)", short: "Minşâvî muallim", g: 'mu', folders: ['Minshawy_Teacher_128kbps'] },
             sowaid: { name: "Eymen Süveyd — öğretici (tecvid)", short: "Süveyd", g: 'mu', folders: ['Ayman_Sowaid_64kbps'] }
         };
-        const RECITER_GROUPS = [['', 'Murattal (normal tilavet)'], ['mj', 'Mücevved (uzun, nağmeli)'], ['mu', 'Muallim (öğretici, tekrarlı)']];
+        /* v2.65: kullanıcının kendi telefonundan eklediği kayıtlar. { k_xxx: { ad, s: { sureNo: { f, z, b, d:[saniye…], t } } } }
+           Ses dosyası yalnız bu cihazda (IndexedDB) durur; hiçbir yere gönderilmez. */
+        const KSL_KEY = 'kameri_kendi_v1', KSL = { v: {} };
+        function kslKur() {
+            let o = {}; try { o = JSON.parse(window.localStorage.getItem(KSL_KEY) || '{}') || {}; } catch (e) {}
+            Object.keys(RECITERS).forEach(function (k) { if (RECITERS[k].ks) delete RECITERS[k]; }); KSL.v = {};
+            Object.keys(o).forEach(function (k) {
+                const r = o[k]; if (!/^k_[a-z0-9]+$/.test(k) || !r || typeof r.ad !== 'string' || !r.s || typeof r.s !== 'object') return;
+                const s = {}; Object.keys(r.s).forEach(function (n) { const x = r.s[n]; if (+n >= 1 && +n <= 114 && x && x.f >= 1 && x.z >= x.f && Array.isArray(x.d) && x.d.length === x.z - x.f + 1) s[n] = x; });
+                if (!Object.keys(s).length) return; KSL.v[k] = { ad: r.ad.slice(0, 40), s: s }; RECITERS[k] = { name: KSL.v[k].ad, short: KSL.v[k].ad, g: 'kendi', folders: ['yok'], ks: true };
+            });
+        }
+        kslKur();
+        function kslYedek() { let r = ''; try { r = JSON.parse(window.localStorage.getItem('kameri_kendi_yedek_v1') || '""'); } catch (e) {} return RECITERS[r] && !RECITERS[r].ks ? r : 'maher'; }
+        function kslVar(r, s, a) { const x = KSL.v[r] && KSL.v[r].s[s]; return !!x && (a == null || (a >= x.f && a <= x.z)); }
+        /* seçili kâri bu ayetleri okumamışsa son kullanılan öteki kâri */
+        function kslRec(s, a1, a2) { const r = state.settings.reciter; if (!RECITERS[r].ks) return r; return kslVar(r, s, a1) && (a2 == null || kslVar(r, s, a2)) ? r : kslYedek(); }
+        const RECITER_GROUPS = [['kendi', 'Kendi eklediklerin'], ['', 'Murattal (normal tilavet)'], ['mj', 'Mücevved (uzun, nağmeli)'], ['mu', 'Muallim (öğretici, tekrarlı)']];
         const AUDIO_BASE = 'https://everyayah.com/data/';
         const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];   /* v2.22: öğrenmek için 0,5×, hızlı tekrar için 2× */
         const THEMES = { cream: '#1b4d3e', dark: '#121615', sepia: '#235744', white: '#0f5132', black: '#000000' };
@@ -7871,10 +7888,11 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             ['reciterSelect', 'selectDefaultReciter'].forEach(function (id) {
                 const sel = $(id);
                 if (!sel) return;
-                if (sel.options.length !== Object.keys(RECITERS).length) {
+                const imza = Object.keys(RECITERS).map(function (k) { return k + RECITERS[k].name; }).join('|');
+                if (sel._imza !== imza) { sel._imza = imza;
                     sel.innerHTML = RECITER_GROUPS.map(function (g) {
                         return '<optgroup label="' + escapeHtml(g[1]) + '">' + Object.keys(RECITERS).filter(function (k) { return (RECITERS[k].g || '') === g[0]; }).map(function (k) { return '<option value="' + k + '">' + escapeHtml(RECITERS[k].name) + '</option>'; }).join('') + '</optgroup>';
-                    }).join('');
+                    }).filter(function (h) { return h.indexOf('<option') !== -1; }).join('') + '<option value="__ekle">＋ Kendi sesini ekle…</option>';
                 }
                 sel.value = state.settings.reciter;
             });
@@ -9390,8 +9408,9 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         /* ---------- v2.17: Neler yeni ---------- */
         const SEEN_VER_KEY = 'kameri_seen_ver_v1';
         const WHATS_NEW = {
-            v: '2.64',
+            v: '2.65',
             items: [
+                ['fa-microphone-lines', 'Kendi sesini ekle', 'Telefonundaki bir tilaveti seç, kâri listene girsin. Ayetleri uygulama kendisi bulur, sen düzeltirsin. Kâri listesinin en altında.'],
                 ['fa-globe', 'Video ve kartlarda internet adresi', 'İndirdiğin her video ve görsel kartının altında yucekuranmeali.com.tr yazar.'],
                 ['fa-headphones', 'Sinemada yalnız meal', 'Ekranın altından seç: Tilavet, Tilavet ve meal ya da Yalnız meal.'],
                 ['fa-circle-dot', 'Sinema kaydı', 'Kırmızı düğmeyle kaydet, hikâye ya da yatay boyda indir. Videoda düğme görünmez.'],
@@ -9808,7 +9827,12 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         }
 
         /* v2.59: Ezber Yolu kendi kârisiyle çalabilir (memo.rec) */
-        function recKey() { const r = player.memo && player.memo.rec; return r && RECITERS[r] ? r : state.settings.reciter; }
+        function recKey() {
+            const m = player.memo && player.memo.rec, r = m && RECITERS[m] ? m : state.settings.reciter; if (!RECITERS[r].ks) return r;
+            const it = player.active && player.queue[player.pos];
+            if (it) return !player.ksYok && kslVar(r, it.basmala ? (player.surahId || it.s) : it.s, it.basmala ? null : it.a) ? r : kslYedek();
+            return kslVar(r, current().id) ? r : kslYedek();
+        }
         function trackUrl(item) {
             const folders = RECITERS[recKey()].folders;
             const folder = folders[Math.min(player.folderIdx, folders.length - 1)];
@@ -9824,7 +9848,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
 
         async function resolveTrackSrc(item) {
             const reciter = recKey();
-            const key = audioCache.makeKey(reciter, item.s, item.a);
+            const key = item.basmala && RECITERS[reciter].ks ? audioCache.makeKey(reciter, player.surahId, 0) : audioCache.makeKey(reciter, item.s, item.a);
             try {
                 const row = await audioCache.get(key);
                 if (row && row.blob) {
@@ -9900,7 +9924,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             if (!el) return;
             const s = current();
             if (!s) { el.textContent = ''; return; }
-            const reciter = state.settings.reciter;
+            const reciter = RECITERS[state.settings.reciter].ks ? kslYedek() : state.settings.reciter;
             const queue = buildQueue(s);
             const expected = queue.length;
             try {
@@ -9945,7 +9969,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 showToast('İndirmek için internet gerekli');
                 return;
             }
-            const reciter = state.settings.reciter;
+            const reciter = RECITERS[state.settings.reciter].ks ? kslYedek() : state.settings.reciter;
             const queue = buildQueue(s);
             const total = queue.length;
             const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -10050,7 +10074,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 showToast('İndirmek için internet gerekli');
                 return;
             }
-            const reciter = state.settings.reciter;
+            const reciter = RECITERS[state.settings.reciter].ks ? kslYedek() : state.settings.reciter;
             const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
             audioDlAbort = controller;
             const al = $('downloadAllAudioLabel');
@@ -10253,17 +10277,17 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         function openMealDownloads() { dlRec = '__meal'; openModal('downloadsModal'); renderDownloads(); }
         function openDownloads() {
             if (dlRec === '__meal') dlRec = null;
-            dlRec = dlRec || state.settings.reciter;
+            dlRec = dlRec && RECITERS[dlRec] ? dlRec : RECITERS[state.settings.reciter].ks ? kslYedek() : state.settings.reciter;
             openModal('downloadsModal');
             renderDownloads();
         }
         /* v2.44: kâri seçicisinin başına "Sesli Yüce meali" eklendi */
         function dlSelHtml(sum) {
             sum = sum || {};
-            const recs = Object.keys(RECITERS), mn = Object.keys(MAS.idx).length;
+            const recs = Object.keys(RECITERS).filter(function (k) { return !RECITERS[k].ks; }), mn = Object.keys(MAS.idx).length;
             return '<label class="dl-rec"><span>Ses</span><select id="dlRecSel" class="select-input">' +
                 '<optgroup label="Türkçe meal"><option value="__meal"' + (dlRec === '__meal' ? ' selected' : '') + '>Sesli Yüce meali' + (mn ? ' · ' + mn + ' sure' : '') + '</option></optgroup>' +
-                RECITER_GROUPS.map(function (g) {
+                RECITER_GROUPS.filter(function (g) { return g[0] !== 'kendi'; }).map(function (g) {
                     return '<optgroup label="' + escapeHtml(g[1]) + '">' + recs.filter(function (k) { return (RECITERS[k].g || '') === g[0]; }).map(function (k) { const n = Object.keys(sum[k] || {}).length; return '<option value="' + k + '"' + (k === dlRec ? ' selected' : '') + '>' + escapeHtml(RECITERS[k].short) + (n ? ' · ' + n + ' sure' : '') + '</option>'; }).join('') + '</optgroup>';
                 }).join('') + '</select></label>';
         }
@@ -10351,7 +10375,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         async function clearCurrentSurahAudio() {
             const s = current();
             if (!s) return;
-            const reciter = state.settings.reciter;
+            const reciter = RECITERS[state.settings.reciter].ks ? kslYedek() : state.settings.reciter;
             askConfirm({
                 title: 'Offline sesleri sil',
                 message: s.name + ' için ' + RECITERS[reciter].short + ' sesleri cihazdan silinecek.',
@@ -10517,7 +10541,12 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             if (!s || !s.ayahs) { showToast('Bu sure için ses kaydı yok'); return; }
             const startAyah = clampNumber(fromAyah, 1, s.ayahs, 1);
             player.queue = buildQueue(s);
-            player.memo = null;
+            player.memo = null; player.ksYok = false;
+            { const kr = state.settings.reciter, kx = KSL.v[kr] && KSL.v[kr].s[s.id];   /* v2.65: kendi eklediği kâri */
+              if (RECITERS[kr].ks) {
+                  if (kx && kslVar(kr, s.id, startAyah)) player.queue = player.queue.filter(function (it) { return it.basmala ? kx.b > 0 : it.a >= kx.f && it.a <= kx.z; });
+                  else { player.ksYok = true; showToast(RECITERS[kr].name + (kx ? ' bu surede yalnız ' + (kx.f === kx.z ? kx.f : kx.f + '–' + kx.z) + '. ayetleri okuyor. ' : ' bu sureyi okumamış. ') + RECITERS[kslYedek()].short + ' ile çalıyor.', 3400); }
+              } }
             tipOnce('audio', 'İpucu: Ses seçeneklerinden (⋯) kâriyi değiştirebilir, her ayetten sonra mealini de dinleyebilirsin.');
             player.surahId = s.id;
             player.folderIdx = 0;
@@ -10537,6 +10566,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 if (sleep.mode === 'end') { clearSleep(); showToast('Uyku zamanlayıcısı: tilavet bitti'); }
                 return;
             }
+            { const kx = !player.ksYok && KSL.v[state.settings.reciter] && KSL.v[state.settings.reciter].s[s.id]; if (kx && (kx.f > 1 || kx.z < s.ayahs)) { stopRecitation(); if (sleep.mode === 'end') clearSleep(); showToast('Kayıt bitti: ' + n6Name(s.id) + ' ' + (kx.f === kx.z ? kx.f : kx.f + '–' + kx.z), 2600); return; } }   /* yarım sure okundu sayılmaz */
             const wasRead = state.read.has(s.id);
             markRead(s.id);
             if (!wasRead) celebrate(document.querySelector('#tabBar .tb-play'));
@@ -10635,8 +10665,10 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         }
 
         function selectReciter(key, announce) {
+            if (key === '__ekle') { updateReciterButtons(); n6Open('kendi'); return; }
             if (!Object.prototype.hasOwnProperty.call(RECITERS, key)) return;
             const changed = state.settings.reciter !== key;
+            if (RECITERS[key].ks && !RECITERS[state.settings.reciter].ks) store.set('kameri_kendi_yedek_v1', state.settings.reciter);
             state.settings.reciter = key;
             updateReciterButtons();
             saveSettings(true);
@@ -14090,6 +14122,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 ['nuzul', 'fa-mountain-sun', 'İniş sırasıyla oku', 'Sureler nüzul sırasına göre'],
                 ['ramazan', 'fa-moon', 'Ramazan', '30 günde hatim, günün duası'],
                 ['sinema', 'fa-clapperboard', 'Sinema modu', 'Tam ekran ayet; video olarak kaydet'],
+                ['kendi', 'fa-microphone-lines', 'Kendi sesini ekle', 'Telefonundaki tilaveti kâri gibi dinle'],
                 ['gunler', 'fa-star-and-crescent', 'Mübarek günler', 'Kandillere kaç gün kaldı'],
                 ['view', 'fa-align-right', 'Görünüm', 'Ayet ayet ⇄ mushaf'],
                 ['tajweed', 'fa-palette', 'Tecvid renkleri', ''],
@@ -14173,6 +14206,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 case 'yedek': n6Open('yedek'); break;
                 case 'ramazan': n6Open('ramazan'); break;
                 case 'gunler': n6Open('gunler'); break;
+                case 'kendi': n6Open('kendi'); break;
                 case 'sinema': openSinema(); break;
                 case 'backup': exportNotesBackup(); break;
                 case 'shareBackup': shareBackup(); break;
@@ -14682,7 +14716,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         const prefetched = {};
         function prefetchNext() {
             const next = player.queue[player.pos + 1];
-            if (!next || !navigator.onLine) return;
+            if (!next || !navigator.onLine || RECITERS[recKey()].ks) return;
             const url = trackUrl(next);
             if (prefetched[url]) return;
             prefetched[url] = 'loading';
@@ -17421,7 +17455,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             env.forEach(function (v, i) { const h = Math.max(2, v * (H - 4)); g.fillRect(i * bw + 1, (H - h) / 2, Math.max(1, bw - 2), h); });
         }
         function hzReciterBlob(sid, a) {
-            const key = audioCache.makeKey(state.settings.reciter, sid, a);
+            const key = audioCache.makeKey(kslRec(sid, a), sid, a);
             return audioCache.get(key).then(function (row) {
                 if (row && row.blob) return row.blob;
                 if (!navigator.onLine) throw new Error('çevrimdışı');
@@ -21562,9 +21596,9 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             for (const m of c) { try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) {} }
             return '';
         }
-        async function vidAyahBuffer(actx, sid, a) {
+        async function vidAyahBuffer(actx, sid, a, rk) {
             let ab = null;
-            try { const row = await audioCache.get(audioCache.makeKey(state.settings.reciter, sid, a)); if (row && row.blob) ab = await row.blob.arrayBuffer(); } catch (e) {}
+            try { const row = await audioCache.get(audioCache.makeKey(rk || kslRec(sid, a), sid, a)); if (row && row.blob) ab = await row.blob.arrayBuffer(); } catch (e) {}
             if (!ab) { const r = await fetch(trackUrl({ s: sid, a: a })); if (!r.ok) throw new Error('ağ ' + r.status); ab = await r.arrayBuffer(); }
             return await new Promise(function (res, rej) { const p = actx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); });
         }
@@ -21585,7 +21619,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
                 const bufs = [], GAP = 0.45, MAX = 90; let tot = 0, last = R.a1;
                 for (let a = R.a1; a <= R.a2; a++) {
                     if (vidCancel) throw new Error('iptal');
-                    const b = await vidAyahBuffer(AC, R.s, a);
+                    const b = await vidAyahBuffer(AC, R.s, a, kslRec(R.s, R.a1, R.a2));
                     if (bufs.length && tot + b.duration > MAX) break;
                     bufs.push(b); tot += b.duration + GAP; last = a;
                     $('vidMsg').textContent = 'Tilavet hazırlanıyor… ' + (a - R.a1 + 1) + '/' + (R.a2 - R.a1 + 1);
@@ -22480,9 +22514,9 @@ audio.addEventListener('playing', kzStart);
 ['pause', 'ended', 'emptied'].forEach(function (e) { audio.addEventListener(e, kzStop); });
 
 /* ---------- ezber sesi: kâri seçimi ve indirme ---------- */
-function eyVoice() { const v = eyData().voice; return v === 'own' ? state.settings.reciter : 'alafasy'; }
+function eyVoice() { const v = eyData().voice; return v === 'own' ? (RECITERS[state.settings.reciter].ks ? kslRec(ey.sid || 1, 1, findSurah(ey.sid || 1).ayahs) : state.settings.reciter) : 'alafasy'; }
 function eyVoiceHtml() {
-    const own = state.settings.reciter, v = eyVoice();
+    const own = RECITERS[state.settings.reciter].ks ? kslRec(ey.sid || 1, 1, findSurah(ey.sid || 1).ayahs) : state.settings.reciter, v = eyVoice();
     return '<div class="ey-vo"><button type="button" class="chip' + (v === 'alafasy' ? ' chip-active' : '') + '" data-eyvo="alafasy" aria-pressed="' + (v === 'alafasy') + '">Afâsî</button>' +
         (own !== 'alafasy' ? '<button type="button" class="chip' + (v === own ? ' chip-active' : '') + '" data-eyvo="own" aria-pressed="' + (v === own) + '">' + escapeHtml(RECITERS[own].short) + '</button>' : '') + eyDlHtml([ey.sid]) + '</div>';
 }
@@ -23428,9 +23462,9 @@ function snVidAc(s, a1, a2) {
     snVid.s = s; snVid.a1 = a1; snVid.a2 = a2; snVid.sonuc = null; const v = snSesli(s, a1, a2); snVid.ses = v ? snMod() : 'tilavet'; snPanel('vid'); snVidCiz(); snIsitma();
 }
 function snSure() {   /* tahmini süre (sn) */
-    const V = snVid, rec = state.settings.reciter; let t = 0, tam = true;
+    const V = snVid, rec = kslRec(V.s, V.a1, V.a2), kx = RECITERS[rec].ks && KSL.v[rec].s[V.s]; let t = 0, tam = true;
     for (let a = V.a1; a <= V.a2; a++) {
-        if (V.ses !== 'meal') { const q = kzParse(rec, V.s, a); if (q) t += q.end / 1000; else { tam = false; t += 9; } }
+        if (V.ses !== 'meal') { const q = kzParse(rec, V.s, a); if (q) t += q.end / 1000; else if (kx) t += kx.d[a - kx.f]; else { tam = false; t += 9; } }
         if (V.ses !== 'tilavet' && maHas(V.s, a)) { const m = MEAL_AUDIO[V.s]; t += ((a < m.t.length && m.t[a] > m.t[a - 1] ? m.t[a] : m.end) - m.t[a - 1]) || 0; }
     }
     return { t: Math.round(t), tam: tam };
@@ -23467,7 +23501,7 @@ function snTrSig(x, L, gen, yuk, mx, mn) {
 }
 /* bölümler (ses parçaları) ve katmanlar */
 async function snPlan(o) {
-    const s = findSurah(o.s), A = snA(), g = A.gor, W = SN_BOY[o.boy][0], H = SN_BOY[o.boy][1], yan = W > H, rec = state.settings.reciter, sil = snOpak(A), b = A.boy / 100;
+    const s = findSurah(o.s), A = snA(), g = A.gor, W = SN_BOY[o.boy][0], H = SN_BOY[o.boy][1], yan = W > H, rec = kslRec(o.s, o.a1, o.a2), kx = RECITERS[rec].ks && KSL.v[rec].s[o.s], sil = snOpak(A), b = A.boy / 100;
     await Promise.all([loadSurahData(o.s), loadSurahData(1), kzLoad(rec), document.fonts.load("100px 'Amiri Quran'"), document.fonts.load('100px ' + snYazi(), 'ا'), document.fonts.load("560 60px 'Literata'"), document.fonts.load("600 30px 'Plus Jakarta Sans'")].map(function (p) { return Promise.resolve(p).catch(function () {}); }));
     const P = { W: W, H: H, sahne: snSahne(), img: [], sp: [], par: [], kay: [] }, olc = document.createElement('canvas').getContext('2d'), ust = yan ? 150 : 330, alt = yan ? 140 : 400, yuk = H - ust - alt, orta = ust + yuk / 2, gen = yan ? W - 300 : W - 170;
     const kat = function (x0, y0, w, h, ciz) { const c = document.createElement('canvas'); x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); c.width = Math.max(2, Math.min(W - x0, Math.ceil(w))); c.height = Math.max(2, Math.min(H - y0, Math.ceil(h))); const x = c.getContext('2d'); x.translate(-x0, -y0); x.textBaseline = 'middle'; ciz(x); P.img.push({ c: c, x: x0, y: y0, w: c.width, h: c.height }); return P.img.length - 1; };
@@ -23477,7 +23511,7 @@ async function snPlan(o) {
     const kay = function (tur, x) { P.kay.push(Object.assign({ tur: tur }, x)); return P.kay.length - 1; };
     const ad = s.name.replace(/\s*Suresi$/, '');
     if (A.acilis) {
-        const bes = o.a1 === 1 && o.s !== 1 && o.s !== 9 && o.ses !== 'meal'; const bq = bes && kzParse(rec, 1, 1); P.par.push(bes ? { i: kay('ayet', { s: 1, a: 1 }), d: bq ? bq.end : 5000 } : { i: -1, d: 2300 });
+        const bes = o.a1 === 1 && o.s !== 1 && o.s !== 9 && o.ses !== 'meal' && (!kx || kx.b > 0); const bq = bes && kzParse(rec, 1, 1); P.par.push(bes ? { i: kay('ayet', kx ? { s: o.s, a: 0, r: rec } : { s: 1, a: 1, r: rec }), d: kx ? Math.round(kx.b * 1000) : bq ? bq.end : 5000 } : { i: -1, d: 2300 });
         const y = H / 2, r = yan ? 210 : 280; koy('', kat(0, y - r, W, r * 2, function (x) {
             golge(x, 26); x.textAlign = 'center'; x.direction = 'rtl'; x.fillStyle = '#f3dc97'; x.font = (yan ? 170 : 200) + "px 'Amiri Quran', serif"; x.fillText(SURAH_AR[s.id - 1] || '', W / 2, y - (yan ? 70 : 90)); x.direction = 'ltr'; x.fillStyle = '#e6c768'; x.fillRect(W / 2 - 70, y + (yan ? 48 : 60), 140, 3);
             x.fillStyle = '#fffaf0'; x.font = "640 " + (yan ? 62 : 70) + "px 'Literata', Georgia, serif"; x.fillText(s.name, W / 2, y + (yan ? 112 : 138)); x.globalAlpha = .78; x.font = "500 " + (yan ? 32 : 36) + "px 'Plus Jakarta Sans', sans-serif"; x.fillText(o.a1 === 1 && o.a2 === s.ayahs ? s.ayahs + ' ayet' : o.a2 > o.a1 ? o.a1 + '–' + o.a2 + '. ayetler' : o.a1 + '. ayet', W / 2, y + (yan ? 172 : 206));
@@ -23500,7 +23534,7 @@ async function snPlan(o) {
         const bas = kat(0, yan ? 48 : 196, W, yan ? 70 : 90, function (x) { golge(x, 14); x.textAlign = 'center'; x.fillStyle = '#e6c768'; x.font = '640 ' + (yan ? 36 : 42) + "px 'Literata', Georgia, serif"; x.fillText(ad + ' Suresi, ' + a + '. ayet', W / 2, yan ? 83 : 240); }), p0 = P.par.length;
         const meal = function (p, d) { TI.forEach(function (i, n) { koy('tr', i, p, tp[n] * d, p, n < TI.length - 1 ? tp[n + 1] * d : -1, { k: 14, f: 480 }); }); };
         if (o.ses !== 'meal') {
-            const q = kzParse(rec, o.s, a), d = q ? q.end : o.sure ? await o.sure(o.s, a) : 6000, p = P.par.length; P.par.push({ i: kay('ayet', { s: o.s, a: a }), d: Math.round(d) });
+            const q = kzParse(rec, o.s, a), d = q ? q.end : kx ? kx.d[a - kx.f] * 1000 : o.sure ? await o.sure(o.s, a, rec) : 6000, p = P.par.length; P.par.push({ i: kay('ayet', { s: o.s, a: a, r: rec }), d: Math.round(d) });
             if (wAr) {
                 const don = []; if (q) { q.w.forEach(function (w, n) { let i = 0; while (i < PG.length - 1 && w[0] > PG[i][1]) i++; if (!don.length || don[don.length - 1][0] !== i) don.push([i, don.length ? q.t[n] : 0]); }); if (!don.length) don.push([0, 0]); } else ap.forEach(function (f, i) { don.push([i, f * d]); });
                 don.forEach(function (x, n) { koy('ar', AR[x[0]].i, p, x[1], p, n < don.length - 1 ? don[n + 1][1] : -1, { o: sil }); });
@@ -23560,11 +23594,11 @@ async function snVidYap() {
     } catch (e) { const m = String(e && e.message); if (m !== 'iptal') { kmWarn('sinema', e); showToast(m === 'ses' ? 'Ses alınamadı. İnternetini kontrol et ya da sureyi önce indir.' : 'Video hazırlanamadı, yeniden dene.', 3600); } }
     finally { try { if (wake) wake.release(); } catch (e) {} V.is = false; $('sinema').classList.remove('is-hz'); if (isModalOpen('sinema')) snVidCiz(); }
 }
-async function snSureOlc(s, a) { const b = await vyBytes(s, a), u = URL.createObjectURL(b); try { return await new Promise(function (r) { const x = new Audio(); x.preload = 'metadata'; x.onloadedmetadata = function () { r(isFinite(x.duration) && x.duration > 0 ? x.duration * 1000 : b.size / 16); }; x.onerror = function () { r(b.size / 16); }; x.src = u; }); } finally { URL.revokeObjectURL(u); } }
+async function snSureOlc(s, a, r0) { const b = await vyBytes(s, a, r0), u = URL.createObjectURL(b); try { return await new Promise(function (r) { const x = new Audio(); x.preload = 'metadata'; x.onloadedmetadata = function () { r(isFinite(x.duration) && x.duration > 0 ? x.duration * 1000 : b.size / 16); }; x.onerror = function () { r(b.size / 16); }; x.src = u; }); } finally { URL.revokeObjectURL(u); } }
 /* telefon: katmanlar ve sesler gider, 30 karelik 1080p videoyu telefonun ekran kartı üretir */
 async function snYapTel(o) {
     const P = await snPlan(o), A = window.Android, dur = function () { if (o.dur()) throw new Error('iptal'); }; A.sinemaNew();
-    for (let i = 0; i < P.kay.length; i++) { dur(); const k = P.kay[i], b = k.tur === 'ayet' ? await vyBytes(k.s, k.a) : await snMealBlob(k); if (!A.videoAudio(await toBase64(b))) throw new Error('ses'); snIler(.12 + .1 * (i + 1) / P.kay.length, 'Sesler hazırlanıyor…'); }
+    for (let i = 0; i < P.kay.length; i++) { dur(); const k = P.kay[i], b = k.tur === 'ayet' ? await vyBytes(k.s, k.a, k.r) : await snMealBlob(k); if (!A.videoAudio(await toBase64(b))) throw new Error('ses'); snIler(.12 + .1 * (i + 1) / P.kay.length, 'Sesler hazırlanıyor…'); }
     for (let i = 0; i < P.img.length; i++) { dur(); if (!A.sinemaImg(P.img[i].c.toDataURL('image/png'))) throw new Error('kare'); P.img[i].c.width = 1; if (i % 3 === 2) { snIler(.22 + .13 * (i + 1) / P.img.length, 'Yazılar hazırlanıyor…'); await new Promise(function (r) { setTimeout(r, 0); }); } }
     dur(); const m = SN_SAHNE.filter(function (x) { return x[0] === P.sahne; })[0];
     const plan = { W: P.W, H: P.H, sahne: snSrc(P.sahne), olcek: m[2], durgun: !snA().hareket, img: P.img.map(function (i) { return [i.x, i.y, i.w, i.h]; }), par: P.par, sp: P.sp };
@@ -23577,7 +23611,7 @@ async function snYapSite(o) {
     const P = await snPlan(o), AC = new (window.AudioContext || window.webkitAudioContext)(), url = []; let iv = 0;
     try {
         await AC.resume(); const D = AC.createMediaStreamDestination(), K = [];
-        for (let i = 0; i < P.kay.length; i++) { if (o.dur()) throw new Error('iptal'); const k = P.kay[i]; if (k.tur === 'ayet') { let b; try { b = await vidAyahBuffer(AC, k.s, k.a); } catch (e) { throw new Error('ses'); } K.push({ b: b }); } else { const u = URL.createObjectURL(await snMealBlob(k)), e = new Audio(); url.push(u); e.preload = 'auto'; e.src = u; AC.createMediaElementSource(e).connect(D); K.push({ e: e }); } snIler(.05 + .05 * (i + 1) / P.kay.length, 'Sesler hazırlanıyor…'); }
+        for (let i = 0; i < P.kay.length; i++) { if (o.dur()) throw new Error('iptal'); const k = P.kay[i]; if (k.tur === 'ayet') { let b; try { b = await vidAyahBuffer(AC, k.s, k.a, k.r); } catch (e) { throw new Error('ses'); } K.push({ b: b }); } else { const u = URL.createObjectURL(await snMealBlob(k)), e = new Audio(); url.push(u); e.preload = 'auto'; e.src = u; AC.createMediaElementSource(e).connect(D); K.push({ e: e }); } snIler(.05 + .05 * (i + 1) / P.kay.length, 'Sesler hazırlanıyor…'); }
         P.par.forEach(function (p) { if (p.i >= 0 && K[p.i].b) p.d = Math.round(K[p.i].b.duration * 1000); }); snZaman(P);
         const kc = 2 / 3, w = P.W * kc, h = P.H * kc, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), G = SN.kc || (SN.kc = snGL(document.createElement('canvas'))), m = SN_SAHNE.filter(function (y) { return y[0] === P.sahne; })[0][2]; if (G) { G.cv.width = Math.round(w * Math.max(.6, m)); G.cv.height = Math.round(h * Math.max(.6, m)); }
         snKare(x, P, 0, G, w, h); const mime = vidPickMime(), rec = new MediaRecorder(new MediaStream(c.captureStream(30).getVideoTracks().concat(D.stream.getAudioTracks())), { mimeType: mime, videoBitsPerSecond: 5000000, audioBitsPerSecond: 160000 }), par = []; rec.ondataavailable = function (e) { if (e.data && e.data.size) par.push(e.data); }; const bit = new Promise(function (r) { rec.onstop = r; }); let simdi = function () { return 0; };
@@ -23779,8 +23813,8 @@ if (K7) document.querySelectorAll('[data-k7]').forEach(function (x) { x.hidden =
 /* ---------- 6) ayet videosu: telefon üretir, okunan kelime yanar ---------- */
 const VY = { on: false, res: null };
 KameriShell.onVideo = function (o) { if (o && o.p) { $('vidBar').style.width = Math.round(35 + 65 * o.p) + '%'; $('vidMsg').textContent = 'Video hazırlanıyor… %' + Math.round(35 + 65 * o.p); return; } const r = VY.res; VY.res = null; if (r) r(o || {}); };
-async function vyBytes(sid, a) {
-    const rec = state.settings.reciter;
+async function vyBytes(sid, a, rk) {
+    const rec = rk || kslRec(sid, a);
     try { const row = await audioCache.get(audioCache.makeKey(rec, sid, a)); if (row && row.blob && row.blob.size > 500) return row.blob; } catch (e) {}
     for (const f of RECITERS[rec].folders) { try { const r = await fetch(AUDIO_BASE + f + '/' + pad3(sid) + pad3(a) + '.mp3', { mode: 'cors' }); if (r.ok) { const b = await r.blob(); if (b.size > 500) return b; } } catch (e) {} }
     throw new Error('ses');
@@ -23799,7 +23833,7 @@ function vyLayout(x, W, H, words, meal, story) {
     return { A: A, M: M, L: L, T: T, y: top + (avail - h) / 2 };
 }
 async function vyMake() {
-    const R = imgRange(), s = findSurah(R.s), rec = state.settings.reciter, story = $('imgSize').value !== 'square', sq = $('imgSize').value === 'square', post = $('imgSize').value === 'post';
+    const R = imgRange(), s = findSurah(R.s), rec = kslRec(R.s, R.a1, R.a2), story = $('imgSize').value !== 'square', sq = $('imgSize').value === 'square', post = $('imgSize').value === 'post';
     const W = 1072, H = sq ? 1072 : post ? 1344 : 1904, mk = MEAL_FIELD[$('imgMeal').value] ? $('imgMeal').value : 'yuce', mf = MEAL_FIELD[mk], withAr = $('imgAr').checked;
     const th = N6_TEMA[$('imgTheme').value] || { green: ['#123a2f', '#1b4d3e', '#f6e7b4', '#fffdf7', '#d9c48a'], cream: ['#f3eee4', '#fffcf7', '#1b4d3e', '#2a2620', '#b8922e'], paper: ['#efe4cc', '#f8f0dc', '#5a3018', '#3a2a1c', '#a5762e'], rose: ['#f6e9e6', '#fff8f5', '#8a3f4d', '#4a2c30', '#c08497'] }[$('imgTheme').value] || N6_TEMA.emerald;
     const light = parseInt(th[0].slice(1, 3), 16) > 150, bg = document.createElement('canvas'); bg.width = W; bg.height = H; const bx = bg.getContext('2d'); kartZemin(bx, W, H, th, $('imgTheme').value === 'star' ? 'gece' : 'nur');
@@ -23811,7 +23845,7 @@ async function vyMake() {
         const words = eyTokens(s, a).filter(function (t) { return t.w; }).map(function (t) { return t.w + (t.mk2 || ''); }).concat(['﴿' + toArabicDigits(a) + '﴾']);
         const meal = withPunct(s.tr[mf][a - 1] || ''), D = vyLayout(x, W, H, withAr ? words : [''], meal, story && !post);
         if (!D) { if (part) break; throw new Error('uzun'); }
-        const b = await vyBytes(R.s, a), b64 = await toBase64(b), q = withAr ? kzParse(rec, R.s, a) : null, dur = q ? q.end : b.size / 16;
+        const b = await vyBytes(R.s, a, rec), b64 = await toBase64(b), q = withAr ? kzParse(rec, R.s, a) : null, dur = q ? q.end : RECITERS[rec].ks ? KSL.v[rec].s[R.s].d[a - KSL.v[rec].s[R.s].f] * 1000 : b.size / 16;
         if (part && tot + dur > 170000) break;
         const draw = function (i0, i1) {
             x.globalAlpha = 1; x.drawImage(bg, 0, 0); x.textBaseline = 'middle'; let y = D.y;
@@ -23864,6 +23898,188 @@ document.addEventListener('click', function (e) {
     else if (k === 'smgsec') { let ok = false; try { ok = window.Android.iconSet(v); } catch (x) {} n6Simge(); showToast(ok ? 'Simge değişti: ' + SMG.filter(function (x) { return x[0] === v; })[0][1] : 'Simge değiştirilemedi', 2400); }
     else if (k === 'sinema') openSinema();
 });
+</script>
+<style>
+/* v2.65: kendi sesini ekle */
+.ke-r { display: flex; align-items: center; gap: 4px; padding: 8px 6px 8px 14px; } .ke-r > span { flex: 1; min-width: 0; } .ke-r .icon-btn { width: 44px; height: 44px; }
+.ke-bek { padding: 60px 0; text-align: center; display: grid; gap: 14px; font-size: 15px; } .ke-bek i { font-size: 26px; color: var(--accent-gold); }
+.ke-form { display: grid; gap: 12px; } .ke-form label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; min-width: 0; } .ke-form .select-input { width: 100%; min-height: 46px; padding: 8px 12px; font-size: 15px; } .ke-iki { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ke-dw { position: sticky; top: 0; z-index: 2; background: var(--bg-card); padding: 6px 0 8px; } .ke-dw small { display: block; font-size: 12px; opacity: .72; text-align: center; margin-top: 4px; }
+.ke-dalga, .ke-yakin { display: block; width: 100%; border-radius: 12px; background: var(--bg-subtle); } .ke-dalga { height: 48px; } .ke-yakin { height: 78px; margin-top: 6px; touch-action: none; cursor: ew-resize; }
+.ke-al { display: grid; gap: 8px; } .ke-a { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--border-color); border-radius: 16px; background: var(--bg-subtle); } .ke-a.is-on { border-color: var(--accent-gold); box-shadow: 0 0 0 1px var(--accent-gold); }
+.ke-a > div { flex: 1; min-width: 0; } .ke-a p { font-family: var(--arabic-font, 'Amiri Quran', serif); font-size: 19px; line-height: 1.95; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } .ke-a small { font-size: 12px; opacity: .78; } .ke-a .icon-btn { width: 44px; height: 44px; flex: none; }
+.ke-pm { display: grid; gap: 4px; flex: none; } .ke-pm button { width: 44px; height: 36px; border-radius: 11px; font-size: 19px; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary); }
+.ke-din { text-align: center; padding: 14px 8px; border-radius: 18px; background: var(--bg-subtle); } .ke-din small { font-size: 12.5px; opacity: .75; display: block; } .ke-din b { font: 700 19px 'Literata', Georgia, serif; color: var(--accent-green); } .ke-din p { font-family: var(--arabic-font, 'Amiri Quran', serif); font-size: 26px; line-height: 2.05; margin-top: 8px; max-height: 240px; overflow-y: auto; }
+.ke-vur { min-height: 92px; font-size: 18px; }
+</style>
+<script>
+/* =====================================================================
+   v2.65: KENDİ SESİNİ EKLE
+   Kullanıcı telefonundan bir kayıt seçer, ayetlerin başladığı yerleri işaretler. Ses cihazda kalır.
+   ===================================================================== */
+const KE = { b: null, t: 0, sec: 0 };
+const KE_HZ = 32000, KE_DK = 20;
+Object.assign(N6_HEAD, { kendi: ['fa-microphone-lines', 'Kendi sesini ekle', 'Telefonundaki tilaveti kâri gibi dinle'], kendiIs: ['fa-wave-square', 'Ayetleri işaretle', 'Her ayetin başladığı yeri göster'] });
+{ const base = n6Render; n6Render = function () { if (N6.view === 'kendi') return keListe(); if (N6.view === 'kendiIs') return keCiz(); return base(); }; }
+function keSaat(t) { t = Math.max(0, t); return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'); }
+function keYaz() { const o = {}; Object.keys(KSL.v).forEach(function (k) { o[k] = KSL.v[k]; }); store.set(KSL_KEY, o); kslKur(); if (!RECITERS[state.settings.reciter]) { state.settings.reciter = kslYedek(); saveSettings(true); } updateReciterButtons(); }
+function keKap(x, s) { return x.f === 1 && x.z === findSurah(+s).ayahs ? 'tam sure' : x.f === x.z ? x.f + '. ayet' : x.f + '–' + x.z + '. ayetler'; }
+function keListe() {
+    keDur(); const K = Object.keys(KSL.v);
+    n6Set('<p class="n6-lead">Sevdiğin bir kârinin kaydı telefonundaysa buraya ekle. Seçtiğin surede onun sesi okur; ezberde, sinema modunda ve videoda da çalar.</p>' +
+        '<button type="button" class="ey-btn n6-w" data-ke="sec"><i class="fa-solid fa-plus"></i> Ses dosyası seç</button>' +
+        (K.length ? K.map(function (k) { const r = KSL.v[k]; return '<div class="n6-sec ke-k"><h5><i class="fa-solid fa-user"></i> ' + escapeHtml(r.ad) + '</h5><div class="n6-list">' + Object.keys(r.s).map(function (n) { const x = r.s[n]; return '<div class="n6-row ke-r"><span><b>' + escapeHtml(n6Name(+n)) + '</b><small>' + keKap(x, n) + ' · ' + keSaat(x.d.reduce(function (a, b) { return a + b; }, 0)) + '</small></span><button type="button" class="icon-btn" data-ke="cal" data-v="' + k + ':' + n + '" aria-label="Dinle"><i class="fa-solid fa-play"></i></button><button type="button" class="icon-btn" data-ke="duzen" data-v="' + k + ':' + n + '" aria-label="İşaretleri düzelt"><i class="fa-solid fa-pen"></i></button><button type="button" class="icon-btn" data-ke="sil" data-v="' + k + ':' + n + '" aria-label="Sil"><i class="fa-solid fa-trash"></i></button></div>'; }).join('') + '</div></div>'; }).join('') : '') +
+        '<div class="n6-row"><b>Ses yalnız bu cihazda kalır</b><small>Hiçbir yere gönderilmez, yedek dosyasına da girmez. Uygulamayı silersen yeniden eklemen gerekir. Kaydı kullanma hakkına dikkat et; içinde o ses olan videoyu paylaşmadan önce sahibinden izin al.</small></div>');
+}
+/* ---------- dosya adı → sure ve ayetler ---------- */
+const KE_EN = 'fatiha,baqarah baqara bakara,imran,nisa,maidah,anam,araf,anfal,tawbah,yunus,hud,yusuf,rad,ibrahim,hijr,nahl,isra,kahf,maryam,taha,anbiya,hajj,muminun,nur,furqan,shuara,naml,qasas,ankabut,rum,luqman lukman,sajdah,ahzab,saba,fatir,yasin yaseen,saffat,sad,zumar zumer,ghafir,fussilat fussilet,shura,zukhruf,dukhan,jathiyah,ahqaf,muhammad,fath,hujurat,qaf,dhariyat,tur,najm,qamar,rahman,waqiah waqia,hadid,mujadila,hashr,mumtahanah,saff,jumuah,munafiqun,taghabun,talaq,tahrim,mulk,qalam,haqqah,maarij,nuh,jinn,muzzammil,muddaththir,qiyamah,insan,mursalat,naba,naziat,abasa,takwir,infitar,mutaffifin,inshiqaq,buruj,tariq,ala,ghashiyah,fajr,balad,shams,layl,duha dhuha duhaa,sharh inshirah insirah,tin,alaq,qadr,bayyinah,zalzalah,adiyat,qariah,takathur,asr,humazah,fil,quraysh,maun,kawthar kausar,kafirun,nasr,masad,ikhlas,falaq,nas'.split(',').map(function (x) { return x.split(' '); });
+function keTahmin(ad) {
+    const o = { s: 0, a: 0, z: 0 }, d = String(ad).replace(/\.[a-z0-9]{2,5}$/i, ''), t = ' ' + sesNorm(d.replace(/[_\-+.()[\]]/g, ' ')).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ') + ' ', bit = t.replace(/ (al|an|ar|as|ash|at|az|ad|adh|el|en|er|es|et|ed|ez|surah|surat|sura|suresi|sure) (?=)/g, ' ');
+    let u = 0; KE_EN.forEach(function (L, i) { L.forEach(function (w) { if (w.length > u && (bit.indexOf(' ' + w + ' ') !== -1)) { o.s = i + 1; u = w.length; } }); });
+    if (!o.s) { const w = bit.trim().split(' '); for (let i = 0; i < w.length && !o.s; i++) { if (w[i].length < 3) continue; const s = sesSure(w[i]); if (s && sesNorm(s.name).indexOf(w[i]) !== -1) o.s = s.id; } }
+    if (!o.s) { const m = d.match(/(?:^|\D)(\d{3})(?=\D|$)/); if (m && +m[1] >= 1 && +m[1] <= 114) o.s = +m[1]; }
+    if (o.s) { const n = findSurah(o.s).ayahs, m = d.match(/(\d{1,3})\s*[-–]\s*(\d{1,3})/) || d.match(/\((\d{1,3})()\)/); if (m && +m[1] >= 1 && +(m[2] || m[1]) <= n && +(m[2] || m[1]) >= +m[1]) { o.a = +m[1]; o.z = +(m[2] || m[1]); } }
+    return o;
+}
+/* "Mevlan Kurtishi - Ash Sharh.mp3" → Mevlan Kurtishi */
+function keAdTahmin(ad) { const m = String(ad).replace(/\.[a-z0-9]{2,5}$/i, '').replace(/_/g, ' ').match(/^[\d.\s-]*([\p{L}' .]{5,40}?)\s+[-–|]\s+/u); return m && m[1].trim().indexOf(' ') > 0 && !/sur[ae]|inter|video/i.test(m[1]) ? m[1].trim() : (Object.keys(KSL.v).length === 1 ? KSL.v[Object.keys(KSL.v)[0]].ad : ''); }
+/* ---------- ses: çözme, dalga, duraklar ---------- */
+function keWav(f32, a, z) {   /* 16 bit tek kanal; kenarlarda çıt sesi olmasın diye 6 ms yumuşatılır */
+    const n = Math.max(0, z - a), b = new ArrayBuffer(44 + n * 2), v = new DataView(b), y = function (o, s) { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    y(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); y(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, KE_HZ, true); v.setUint32(28, KE_HZ * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); y(36, 'data'); v.setUint32(40, n * 2, true);
+    const p = new Int16Array(b, 44), k = Math.min(192, n >> 1); for (let i = 0; i < n; i++) { let x = f32[a + i]; if (i < k) x *= i / k; else if (i >= n - k) x *= (n - 1 - i) / k; p[i] = Math.max(-1, Math.min(1, x)) * 32767; }
+    return new Blob([b], { type: 'audio/wav' });
+}
+async function keCoz(blob) {
+    const C = window.OfflineAudioContext || window.webkitOfflineAudioContext, c = new C(1, 1, KE_HZ), ab = await blob.arrayBuffer();
+    const buf = await new Promise(function (r, j) { const p = c.decodeAudioData(ab, r, function (e) { j(e || new Error('coz')); }); if (p && p.catch) p.catch(j); });
+    if (buf.duration > KE_DK * 60 + 5) throw new Error('uzun'); if (buf.duration < 1) throw new Error('kisa');
+    const n = buf.length, out = new Float32Array(n), ch = buf.numberOfChannels; for (let k = 0; k < ch; k++) { const d = buf.getChannelData(k); for (let i = 0; i < n; i++) out[i] += d[i] / ch; }
+    let m = 0; for (let i = 0; i < n; i += 3) { const x = Math.abs(out[i]); if (x > m) m = x; } const g = m > 0 ? Math.min(4, .92 / m) : 1; if (g > 1.05 || g < .95) for (let i = 0; i < n; i++) out[i] *= g; return out;
+}
+function keGuc(p) {   /* 20 ms'lik ses gücü */
+    const w = KE_HZ / 50, n = Math.floor(p.length / w), g = new Float32Array(n); for (let i = 0; i < n; i++) { let s = 0; for (let k = i * w; k < (i + 1) * w; k += 2) s += p[k] * p[k]; g[i] = Math.sqrt(s / (w / 2)); } return g;
+}
+function keDurak(g, say) {   /* sessizlikler: { t: sesin yeniden başladığı an (sn), u: sessizliğin süresi } */
+    const s = Array.from(g).sort(function (a, b) { return a - b; }), ust = s[Math.floor(s.length * .9)] || .1; let D = [];
+    [.05, .08, .12, .17, .23, .3].some(function (k) {
+        const e = ust * k, L = []; let b = -1; for (let i = 0; i <= g.length; i++) { if (i < g.length && g[i] < e) { if (b < 0) b = i; } else { if (b >= 0 && i - b >= 8 && i < g.length) L.push({ t: Math.max(0, i / 50 - .06), u: (i - b) / 50 }); b = -1; } }
+        if (!L.length || L[0].t > .4) L.unshift({ t: 0, u: .4 }); D = L; return L.length >= say * 1.25 + 2;
+    }); if (D.length > 420) D = D.slice().sort(function (a, b) { return b.u - a.u; }).slice(0, 420).sort(function (a, b) { return a.t - b.t; }); return D;
+}
+/* en uygun ayet başları: durak uzunluğu ile ayetin harf sayısını birlikte tartar */
+function keOner(g, U, son) {
+    const n = U.length, D = keDurak(g, n), top = U.reduce(function (a, b) { return a + b; }, 0); let iyi = null;
+    if (D.length >= n) for (let i0 = 0; i0 < D.length && i0 < 14 && D[i0].t < Math.min(40, son * .45); i0++) {
+        const k = (son - D[i0].t) / top; let C = new Float64Array(D.length).fill(Infinity); const Y = []; C[i0] = 0;
+        const ce = function (d, u) { const r = Math.log(Math.max(.05, d) / (u * k)); return r * r * 2.2 * Math.sqrt(u / (top / n)); };
+        for (let j = 1; j < n; j++) { const N = new Float64Array(D.length).fill(Infinity), y = new Int16Array(D.length).fill(-1); for (let b = i0 + j; b < D.length - (n - 1 - j); b++) { const od = Math.min(1.1, D[b].u) * 1.5; for (let a = i0 + j - 1; a < b; a++) { if (C[a] === Infinity) continue; const c = C[a] + ce(D[b].t - D[a].t, U[j - 1]) - od; if (c < N[b]) { N[b] = c; y[b] = a; } } } C = N; Y.push(y); }
+        for (let b = i0; b < D.length; b++) { if (C[b] === Infinity) continue; const c = C[b] + ce(son - D[b].t, U[n - 1]) + (i0 ? 0 : .25) + D[i0].t * .015; if (!iyi || c < iyi.c) { const s = [b]; for (let j = n - 2; j >= 0; j--) s.unshift(Y[j][s[0]]); iyi = { c: c, m: s.map(function (i) { return D[i].t; }) }; } }
+    }
+    if (iyi) return iyi.m; let t = 0; return U.map(function (u) { const b = t / top * son; t += u; return b; });
+}
+function keUzun(s, a) { const T = eyTokens(s, a).filter(function (t) { return t.w; }); return Math.max(3, T.reduce(function (n, t) { return n + t.w.replace(/[^\u0621-\u064A\u0671\u0670]/g, '').length + (/[\u0653]/.test(t.w) ? 2 : 0); }, 0)); }
+/* ---------- işaretleme ekranı ---------- */
+async function keAl(file, ayar) {
+    if (!file) return; if (file.size > 120e6) { showToast('Dosya çok büyük. En fazla ' + KE_DK + ' dakikalık bir kayıt seç.', 3200); return; }
+    keDur(true); KE.yuk = true; n6Open('kendiIs'); n6Set('<div class="ke-bek"><i class="fa-solid fa-spinner fa-spin"></i><p>Ses açılıyor…</p></div>');
+    try {
+        const p = await keCoz(file), g = keGuc(p), t = ayar || keTahmin(file.name || ''), s = findSurah(t.s || current().id);
+        let e = g.length - 1, ust = 0; g.forEach(function (x) { if (x > ust) ust = x; }); while (e > 0 && g[e] < ust * .02) e--;
+        KE.yuk = false; KE.b = { blob: file, p: p, g: g, son: Math.min(p.length / KE_HZ, e / 50 + .7), sid: s.id, f: t.a || 1, z: t.z || s.ayahs, ad: (ayar && ayar.ad) || keAdTahmin(file.name || ''), kid: (ayar && ayar.kid) || '', m: (ayar && ayar.m) || null, sec: 0, oto: !(ayar && ayar.m), url: URL.createObjectURL(keWav(p, 0, p.length)), tah: !!t.s, yen: ayar && ayar.m ? 1 : 0 };
+        if (N6.view !== 'kendiIs' || !isModalOpen('n6Modal')) { keDur(true); return; }
+        KE.a = new Audio(KE.b.url); KE.a.preload = 'auto'; await loadSurahData(s.id); if (!KE.b.m) keYeni(); else keCiz();
+    } catch (x) { KE.yuk = false; const m = String(x && x.message); kmWarn('kendi', x); n6Open('kendi'); showToast(m === 'uzun' ? 'Kayıt çok uzun. En fazla ' + KE_DK + ' dakika olabilir.' : 'Bu dosyanın sesi açılamadı. mp3, m4a ya da ses içeren bir video seç.', 3800); }
+}
+function keYeni() { const B = KE.b, s = findSurah(B.sid), U = []; for (let a = B.f; a <= B.z; a++) U.push(keUzun(s, a)); B.m = keOner(B.g, U, B.son).map(function (t) { return Math.round(t * 100) / 100; }); B.sec = 0; B.din = false; keCiz(); }
+function keDur(tam) { clearInterval(KE.t); KE.t = 0; if (KE.a) { KE.a.pause(); } if (tam && KE.b) { try { URL.revokeObjectURL(KE.b.url); } catch (e) {} KE.b = null; KE.a = null; } }
+function keAyetAr(a) { return eyTokens(findSurah(KE.b.sid), a).filter(function (t) { return t.w; }).map(function (t) { return t.w; }).join(' '); }
+function keCiz() {
+    const B = KE.b; if (!B) { if (!KE.yuk) n6Open('kendi'); return; } const s = findSurah(B.sid), y = $('n6Body').scrollTop, n = s.ayahs;
+    const sec = function (id, v, a, z) { let h = ''; for (let i = a; i <= z; i++) h += '<option value="' + i + '"' + (i === v ? ' selected' : '') + '>' + i + '</option>'; return '<select class="select-input" id="' + id + '">' + h + '</select>'; };
+    if (B.din) {   /* dinleyerek işaretleme */
+        const i = B.di, a = B.f + i, bit = i >= B.z - B.f + 1;
+        n6Set('<div class="ke-din"><small>' + (bit ? 'Son ayet okunuyor' : 'Sıradaki') + '</small><b>' + (bit ? 'Kayıt bitince tamamdır' : n6Name(B.sid) + ' ' + a) + '</b>' + (bit ? '' : '<p lang="ar" dir="rtl">' + escapeHtml(keAyetAr(a)) + '</p>') + '</div><canvas id="keDalga" class="ke-dalga" height="72"></canvas>' +
+            (bit ? '<button type="button" class="ey-btn n6-w" data-ke="dbitir"><i class="fa-solid fa-check"></i> Tamam</button>' : '<button type="button" class="ey-btn n6-w ke-vur" data-ke="vur">Bu ayet şimdi başladı</button>') +
+            '<div class="n6-acts"><button type="button" class="chip" data-ke="dgeri"' + (i ? '' : ' disabled') + '><i class="fa-solid fa-rotate-left"></i> Bir geri al</button><button type="button" class="chip" data-ke="dvaz">Vazgeç</button></div>'); keDalga(); return;
+    }
+    n6Set('<div class="ke-form"><label>Kârinin adı<input id="keAd" class="select-input" list="keAdL" maxlength="40" placeholder="Örneğin Mevlan Kurtishi" value="' + escapeHtml(B.ad) + '"><datalist id="keAdL">' + Object.keys(KSL.v).map(function (k) { return '<option value="' + escapeHtml(KSL.v[k].ad) + '">'; }).join('') + '</datalist></label>' +
+        '<label>Sure<select class="select-input" id="keSure">' + corpus.map(function (x) { return '<option value="' + x.id + '"' + (x.id === B.sid ? ' selected' : '') + '>' + x.id + '. ' + escapeHtml(x.name.replace(/\s*Suresi$/, '')) + '</option>'; }).join('') + '</select></label><div class="ke-iki"><label>İlk ayet' + sec('keF', B.f, 1, n) + '</label><label>Son ayet' + sec('keZ', B.z, B.f, n) + '</label></div></div>' +
+        '<div class="n6-sec"><h5><i class="fa-solid fa-wave-square"></i> Ayetlerin başladığı yerler</h5><p class="n6-lead">' + (B.yen ? 'Kayıtlı işaretlerin.' : 'Duraklara bakıp tahmin ettim.') + ' Her ayetin yanındaki oynat düğmesiyle dinle. Kaymışsa − ve + ile düzelt.</p></div>' +
+        '<div class="ke-dw"><canvas id="keDalga" class="ke-dalga" height="72"></canvas><canvas id="keYakin" class="ke-yakin" height="92"></canvas><small>Altın çizgiyi parmağınla da kaydırabilirsin.</small></div>' +
+        '<div class="ke-al">' + B.m.map(function (t, i) { return '<div class="ke-a' + (i === B.sec ? ' is-on' : '') + '" data-ke="ayet" data-v="' + i + '"><button type="button" class="icon-btn" data-ke="din" data-v="' + i + '" aria-label="' + (B.f + i) + '. ayeti dinle"><i class="fa-solid fa-play"></i></button><div><p lang="ar" dir="rtl">' + escapeHtml(keAyetAr(B.f + i)) + '</p><small>' + (B.f + i) + '. ayet · <span id="keT' + i + '">' + keSn(t) + '</span></small></div><span class="ke-pm"><button type="button" data-ke="oyna" data-v="' + i + ':-0.2" aria-label="Biraz erken">−</button><button type="button" data-ke="oyna" data-v="' + i + ':0.2" aria-label="Biraz geç">+</button></span></div>'; }).join('') + '</div>' +
+        '<div class="n6-acts"><button type="button" class="chip" data-ke="dinle"><i class="fa-solid fa-hand-pointer"></i> Dinleyerek işaretle</button><button type="button" class="chip" data-ke="oto"><i class="fa-solid fa-wand-magic-sparkles"></i> Yeniden tahmin et</button></div>' +
+        '<button type="button" class="ey-btn n6-w" data-ke="kaydet"><i class="fa-solid fa-check"></i> Kaydet</button>');
+    $('n6Body').scrollTop = y; keDalga(); keYakin();
+}
+function keSn(t) { return keSaat(t) + ',' + Math.floor((t % 1) * 10); }
+function keTuval(id) { const c = $(id); if (!c || !c.clientWidth) return null; const p = Math.min(2, window.devicePixelRatio || 1), w = Math.round(c.clientWidth * p), h = Math.round((+c.getAttribute('data-h') || (c.setAttribute('data-h', c.height), c.height)) * p); if (c.width !== w) c.width = w; if (c.height !== h) c.height = h; const x = c.getContext('2d'); x.clearRect(0, 0, w, h); return { x: x, w: w, h: h, p: p }; }
+function keRenk() { const s = getComputedStyle(document.body); return { y: s.getPropertyValue('--accent-green').trim() || '#1b4d3e', a: s.getPropertyValue('--accent-gold').trim() || '#b8922e' }; }
+function keSutun(T, b, z, R) { const B = KE.b, g = B.g, x = T.x, ad = 3 * T.p; let m = 0; for (let i = 0; i < g.length; i += 2) if (g[i] > m) m = g[i]; x.fillStyle = R.y; x.globalAlpha = .55; for (let i = 0; i < T.w; i += ad) { const a = Math.floor((b + (z - b) * i / T.w) * 50), e = Math.max(a + 1, Math.floor((b + (z - b) * (i + ad) / T.w) * 50)); let v = 0; for (let k = Math.max(0, a); k < e && k < g.length; k++) if (g[k] > v) v = g[k]; const h = Math.max(T.p, v / m * (T.h - 8 * T.p)); x.fillRect(i, (T.h - h) / 2, ad * .62, h); } x.globalAlpha = 1; }
+function keDalga() {
+    const B = KE.b, T = B && keTuval('keDalga'); if (!T) return; const R = keRenk(), top = B.p.length / KE_HZ; keSutun(T, 0, top, R);
+    T.x.fillStyle = R.a; (B.din ? B.dm : B.m).forEach(function (t, i) { T.x.fillRect(t / top * T.w - T.p, 0, (!B.din && i === B.sec ? 3 : 1.6) * T.p, T.h); }); const c = KE.a ? KE.a.currentTime : 0; T.x.fillStyle = '#c4512f'; T.x.fillRect(c / top * T.w - T.p, 0, 2 * T.p, T.h);
+}
+function keYakin() {
+    const B = KE.b, T = B && !B.din && keTuval('keYakin'); if (!T) return; const R = keRenk(), o = KE.sur != null ? KE.sur : B.m[B.sec], b = o - 3, z = o + 3, X = function (t) { return (t - b) / 6 * T.w; }; keSutun(T, b, z, R);
+    B.m.forEach(function (t, i) { if (t < b || t > z) return; T.x.fillStyle = R.a; T.x.globalAlpha = i === B.sec ? 1 : .5; T.x.fillRect(X(t) - T.p, 0, (i === B.sec ? 4 : 2) * T.p, T.h); T.x.font = '700 ' + 12 * T.p + "px 'Plus Jakarta Sans', sans-serif"; T.x.fillText(B.f + i, X(t) + 7 * T.p, 13 * T.p); T.x.globalAlpha = 1; });
+    const c = KE.a ? KE.a.currentTime : -9; if (c >= b && c <= z) { T.x.fillStyle = '#c4512f'; T.x.fillRect(X(c), 0, 2 * T.p, T.h); }
+}
+function keKoy(i, t) { const B = KE.b, lo = i ? B.m[i - 1] + .2 : 0, hi = i < B.m.length - 1 ? B.m[i + 1] - .2 : B.son - .2; B.m[i] = Math.round(Math.max(lo, Math.min(hi, t)) * 100) / 100; const e = $('keT' + i); if (e) e.textContent = keSn(B.m[i]); keDalga(); keYakin(); }
+function keSecim(i) { const B = KE.b; B.sec = i; document.querySelectorAll('.ke-a').forEach(function (x, k) { x.classList.toggle('is-on', k === i); }); keDalga(); keYakin(); }
+function keCal(b, z) {
+    const A = KE.a; keDur(); if (player.active && !audio.paused) togglePlayPause(); A.currentTime = b; A.play().catch(function () { showToast('Ses çalınamadı'); });
+    KE.t = setInterval(function () { if (!isModalOpen('n6Modal') || N6.view !== 'kendiIs') { keDur(); return; } if (z != null && A.currentTime >= z) keDur(); keDalga(); keYakin(); if (A.ended) { keDur(); if (KE.b && KE.b.din && KE.b.di > KE.b.z - KE.b.f) { keBit(); } } keIkon(); }, 60); keIkon();
+}
+function keIkon() { const c = KE.a && !KE.a.paused; document.querySelectorAll('.ke-a [data-ke="din"] i').forEach(function (e, i) { const k = 'fa-solid ' + (c && KE.b && KE.b.sec === i ? 'fa-pause' : 'fa-play'); if (e.className !== k) e.className = k; }); }
+function keBit() { const B = KE.b; B.m = B.dm.slice(); B.din = false; B.yen = 1; B.sec = 0; keDur(); keCiz(); }
+async function keKaydet() {
+    const B = KE.b, ad = ($('keAd').value || '').replace(/[<>]/g, '').trim(); if (!ad) { showToast('Önce kârinin adını yaz', 2200); $('keAd').focus(); return; }
+    keDur(); let k = Object.keys(KSL.v).filter(function (x) { return KSL.v[x].ad.toLocaleLowerCase('tr') === ad.toLocaleLowerCase('tr'); })[0] || ('k_' + Date.now().toString(36));
+    n6Set('<div class="ke-bek"><i class="fa-solid fa-spinner fa-spin"></i><p>Kaydediliyor…</p></div>');
+    try {
+        if (B.kid && (B.kid.split(':')[0] !== k || +B.kid.split(':')[1] !== B.sid)) { const q = B.kid.split(':'); await audioCache.deleteSurah(q[0], +q[1]); if (KSL.v[q[0]]) delete KSL.v[q[0]].s[q[1]]; }
+        await audioCache.deleteSurah(k, B.sid); const H = function (t) { return Math.round(t * KE_HZ); }, d = [], put = function (a, blob) { return audioCache.put(audioCache.makeKey(k, B.sid, a), blob, { reciter: k, surah: B.sid, ayah: a }); };
+        for (let i = 0; i < B.m.length; i++) { const b = B.m[i], z = i < B.m.length - 1 ? B.m[i + 1] : B.son; d.push(Math.round((z - b) * 100) / 100); await put(B.f + i, keWav(B.p, H(b), Math.min(B.p.length, H(z)))); }
+        const giris = B.f === 1 && B.sid !== 1 && B.sid !== 9 && B.m[0] > 1.2; if (giris) await put(0, keWav(B.p, 0, H(B.m[0]))); await put(999, B.blob);
+        if (!KSL.v[k]) KSL.v[k] = { ad: ad, s: {} }; KSL.v[k].s[B.sid] = { f: B.f, z: B.z, b: giris ? B.m[0] : 0, d: d, m: B.m.slice() };
+        const sid = B.sid, f = B.f; keDur(true); Object.keys(KSL.v).forEach(function (x) { if (!Object.keys(KSL.v[x].s).length) delete KSL.v[x]; }); keYaz(); try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+        try { haptic('confirm'); } catch (e) {} n6Open('kendi'); showToast(n6Name(sid) + ' eklendi. Dinlemek için oynat düğmesine bas.', 3000);
+    } catch (e) { kmWarn('kendi', e); keCiz(); showToast('Kaydedilemedi. Telefonunda yer açıp yeniden dene.', 3400); }
+}
+function keOynat(v) { const q = v.split(':'), x = KSL.v[q[0]].s[q[1]]; closeModal('n6Modal'); if (player.active) stopRecitation(); selectReciter(q[0], false); jumpTo(+q[1], x.f); setTimeout(function () { startRecitation(x.f); }, 350); }
+function keDosya() { const i = document.createElement('input'); i.type = 'file'; i.accept = 'audio/*,video/*,.mp3,.m4a,.ogg,.opus,.wav,.mp4'; i.addEventListener('change', function () { keAl(i.files && i.files[0]); }); i.click(); }
+document.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-ke]'); if (!b) return; const k = b.getAttribute('data-ke'), v = b.getAttribute('data-v'), B = KE.b;
+    if (k === 'sec') keDosya();
+    else if (k === 'cal') keOynat(v);
+    else if (k === 'sil') { const q = v.split(':'); askConfirm({ title: 'Kaydı sil', message: KSL.v[q[0]].ad + ', ' + n6Name(+q[1]) + ' kaydı uygulamadan silinecek. Telefonundaki asıl dosyaya dokunulmaz.', okText: 'Sil' }, function () { audioCache.deleteSurah(q[0], +q[1]).then(function () { delete KSL.v[q[0]].s[q[1]]; if (!Object.keys(KSL.v[q[0]].s).length) delete KSL.v[q[0]]; if (player.active && !KSL.v[q[0]]) stopRecitation(); keYaz(); keListe(); }); }); }
+    else if (k === 'duzen') { const q = v.split(':'), x = KSL.v[q[0]].s[q[1]]; audioCache.get(audioCache.makeKey(q[0], +q[1], 999)).then(function (r) { if (!r || !r.blob) throw new Error('yok'); keAl(r.blob, { s: +q[1], a: x.f, z: x.z, ad: KSL.v[q[0]].ad, kid: v, m: x.m.slice() }); }).catch(function () { showToast('Asıl kayıt bulunamadı, dosyayı yeniden ekle', 2600); }); }
+    else if (!B) return;
+    else if (k === 'din') { const i = +v, ayni = KE.a && !KE.a.paused && B.sec === i; keSecim(i); if (ayni) { keDur(); keIkon(); } else keCal(B.m[i], i < B.m.length - 1 ? B.m[i + 1] : B.son); }
+    else if (k === 'oyna') { const q = v.split(':'), i = +q[0]; if (B.sec !== i) keSecim(i); keKoy(i, B.m[i] + Number(q[1])); keCal(B.m[i], B.m[i] + 2.2); }
+    else if (k === 'ayet') keSecim(+v);
+    else if (k === 'oto') { B.ad = $('keAd').value; B.yen = 0; keDur(); keYeni(); showToast('Yeniden tahmin edildi', 1400); }
+    else if (k === 'dinle') { B.ad = $('keAd').value; B.din = true; B.di = 0; B.dm = []; keCiz(); $('n6Body').scrollTop = 0; keCal(0, null); }
+    else if (k === 'vur') { const t = Math.max(B.di ? B.dm[B.di - 1] + .2 : 0, KE.a.currentTime - .18); let y = t, en = 9; keDurak(B.g, B.z - B.f + 1).forEach(function (d) { const f = Math.abs(d.t - t); if (f < .75 && f < en) { en = f; y = d.t; } }); if (B.di && y <= B.dm[B.di - 1] + .2) y = t; B.dm.push(Math.round(y * 100) / 100); B.di++; if (KE.a.paused) keCal(KE.a.currentTime, null); keCiz(); try { haptic('light'); } catch (x) {} }
+    else if (k === 'dgeri') { if (B.di) { B.di--; const t = B.dm.pop(); keCiz(); keCal(Math.max(0, t - 3), null); } }
+    else if (k === 'dvaz') { B.din = false; keDur(); keCiz(); } else if (k === 'dbitir') keBit(); else if (k === 'kaydet') keKaydet();
+});
+document.addEventListener('change', function (e) {
+    const B = KE.b, id = e.target.id; if (!B || !/^ke(Sure|F|Z)$/.test(id)) return; B.ad = $('keAd').value; B.yen = 0; keDur();
+    if (id === 'keSure') { B.sid = +e.target.value; B.f = 1; B.z = findSurah(B.sid).ayahs; loadSurahData(B.sid).then(keYeni); } else { if (id === 'keF') { B.f = +e.target.value; if (B.z < B.f) B.z = B.f; } else B.z = +e.target.value; keYeni(); }
+});
+(function () {   /* yakın görünümde çizgiyi parmakla kaydırma */
+    let x0 = null, t0 = 0; const kim = function (e) { return e.target && e.target.id === 'keYakin' && KE.b; };
+    document.addEventListener('pointerdown', function (e) { if (!kim(e)) return; x0 = e.clientX; t0 = KE.b.m[KE.b.sec]; KE.sur = t0; keDur(); try { e.target.setPointerCapture(e.pointerId); } catch (x) {} });
+    document.addEventListener('pointermove', function (e) { if (x0 === null || !KE.b) return; keKoy(KE.b.sec, t0 + (e.clientX - x0) / $('keYakin').clientWidth * 6); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { document.addEventListener(n, function () { if (x0 === null) return; x0 = null; KE.sur = null; if (KE.b) { keYakin(); keCal(KE.b.m[KE.b.sec], KE.b.m[KE.b.sec] + 2.2); } }); });
+})();
+/* sesi bu cihazda olmayan kayıt (örneğin başka telefondan gelen yedek) listeden düşer */
+setTimeout(async function () {
+    let d = false; for (const k of Object.keys(KSL.v)) for (const n of Object.keys(KSL.v[k].s)) { try { const r = await audioCache.get(audioCache.makeKey(k, +n, KSL.v[k].s[n].f)); if (!r || !r.blob) { delete KSL.v[k].s[n]; d = true; } } catch (e) { return; } }
+    if (d) { Object.keys(KSL.v).forEach(function (k) { if (!Object.keys(KSL.v[k].s).length) delete KSL.v[k]; }); keYaz(); }
+}, 2500);
 </script>
 </body>
 </html>
