@@ -6,8 +6,13 @@
   document.addEventListener('click',function(e){var b=e.target.closest('[data-theme-toggle]');if(!b)return;
     var dark=root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
     var n=dark?'light':'dark';root.setAttribute('data-theme',n);LS.set('km_theme',n);});
+  /* küçük ekranda menü */
+  var mb=document.querySelector('[data-menu]'),mn=document.getElementById('menu');
+  if(mb&&mn){var menu=function(on){mn.classList.toggle('is-on',on);mb.setAttribute('aria-expanded',on?'true':'false')};
+    document.addEventListener('click',function(e){if(e.target.closest('[data-menu]')){menu(!mn.classList.contains('is-on'));return}if(!e.target.closest('#menu'))menu(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});}
   function toast(t){var x=document.createElement('div');x.className='toast';x.setAttribute('role','status');x.textContent=t;body.appendChild(x);setTimeout(function(){x.remove()},1800)}
-  if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register((body.classList.contains('pg-sure')?'../':'')+'sw.js').catch(function(){});
+  if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('/sw.js').catch(function(){});
   /* ---- ana sayfa ---- */
   var f=document.querySelector('[data-filter]');
   if(f){
@@ -26,27 +31,32 @@
   var et=document.querySelector('[data-elm-toggle]');
   function setElm(on){body.classList.toggle('show-elm',on);if(et)et.setAttribute('aria-pressed',on?'true':'false');LS.set('km_elm',on)}
   setElm(!!LS.get('km_elm',false)); if(et)et.addEventListener('click',function(){setElm(!body.classList.contains('show-elm'))});
+  var ot=document.querySelector('[data-oku-toggle]');
+  function setOku(on){body.classList.toggle('no-oku',!on);if(ot)ot.setAttribute('aria-pressed',on?'true':'false');LS.set('km_oku',on)}
+  setOku(LS.get('km_oku',true)!==false); if(ot)ot.addEventListener('click',function(){setOku(body.classList.contains('no-oku'))});
   if(location.hash&&document.fonts)document.fonts.ready.then(function(){var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView()});
   var j=document.querySelector('[data-jump]'); if(j)j.addEventListener('change',function(){var n=Math.max(1,Math.min(total,+j.value||1));location.hash='#'+n});
   /* kaldığın yer */
   var ays=[].slice.call(document.querySelectorAll('.ay'));
   var isAy=body.classList.contains('pg-ayet');
   if(!isAy&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){LS.set('km_last',{href:'sure/'+location.pathname.split('/').pop()+'#'+x.target.id,name:name,a:x.target.id})}})},{rootMargin:'-40% 0px -55% 0px'});ays.forEach(function(a){io.observe(a)})}
-  function ayText(n){var li=document.getElementById(String(n));return name+' '+n+'. ayet\n'+li.querySelector('.ar').childNodes[0].textContent.trim()+'\n'+li.querySelector('.yuc').textContent+'\n(Yüce Kur’an ve Açıklamalı-Yorumlu Meali)\n'+location.href.split('#')[0]+(body.classList.contains('pg-ayet')?'':'#'+n)}
+  function kim(k){k=String(k);var p=k.split(':');return {s:p[1]?+p[0]:sid,n:+(p[1]||p[0]),li:document.getElementById(k.replace(':','-'))}}
+  function adi(k){var x=kim(k);return (x.li&&x.li.getAttribute('data-ad'))||name.replace(/ \d+\. Ayet$/,'')}
+  function ayText(k){var li=kim(k).li,n=kim(k).n;return adi(k)+' '+n+'. ayet\n'+li.querySelector('.ar').childNodes[0].textContent.trim()+'\n'+li.querySelector('.yuc').textContent+'\n(Yüce Kur’an ve Açıklamalı-Yorumlu Meali)\n'+location.href.split('#')[0]+(isAy?'':'#'+n)}
   /* dinleme */
-  var audio=new Audio(), cur=0, all=false, pl=document.querySelector('.player'), now=pl&&pl.querySelector('[data-now]'), pp=pl&&pl.querySelector('[data-pp]');
-  function url(n){return 'https://everyayah.com/data/Alafasy_128kbps/'+String(sid).padStart(3,'0')+String(n).padStart(3,'0')+'.mp3'}
-  function mark(){ays.forEach(function(a){a.classList.toggle('is-play',+a.id===cur)})}
-  function play(n,seq){cur=n;all=!!seq;audio.src=url(n);audio.play().then(function(){pl.hidden=false;now.textContent=name+' · '+n+'. ayet';pp.textContent='❚❚';mark();
-      var li=document.getElementById(String(n));if(seq&&li)li.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}).catch(function(){toast('Ses açılamadı; internet bağlantını kontrol et.')})}
-  audio.addEventListener('ended',function(){if(all&&cur<total)play(cur+1,true);else{pp.textContent='▶';cur=0;mark()}});
+  var audio=new Audio(), cur='', all=false, pl=document.querySelector('.player'), now=pl&&pl.querySelector('[data-now]'), pp=pl&&pl.querySelector('[data-pp]');
+  function url(k){var x=kim(k);return 'https://everyayah.com/data/Alafasy_128kbps/'+String(x.s).padStart(3,'0')+String(x.n).padStart(3,'0')+'.mp3'}
+  function mark(){ays.forEach(function(a){a.classList.toggle('is-play',a.id===cur.replace(':','-'))})}
+  function play(n,seq){n=String(n);cur=n;all=!!seq;audio.src=url(n);audio.play().then(function(){pl.hidden=false;now.textContent=adi(n)+' · '+kim(n).n+'. ayet';pp.textContent='❚❚';mark();
+      var li=kim(n).li;if(seq&&li)li.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}).catch(function(){toast('Ses açılamadı; internet bağlantını kontrol et.')})}
+  audio.addEventListener('ended',function(){var ix=ays.findIndex(function(a){return a.id===cur.replace(':','-')});if(all&&ix>-1&&ix<ays.length-1)play(ays[ix+1].id.replace('-',':'),true);else{pp.textContent='▶';cur='';mark()}});
   if(pp)pp.addEventListener('click',function(){if(audio.paused){audio.play();pp.textContent='❚❚'}else{audio.pause();pp.textContent='▶'}});
-  var st=pl&&pl.querySelector('[data-stop]');if(st)st.addEventListener('click',function(){audio.pause();pl.hidden=true;cur=0;mark()});
+  var st=pl&&pl.querySelector('[data-stop]');if(st)st.addEventListener('click',function(){audio.pause();pl.hidden=true;cur='';mark()});
   document.addEventListener('click',function(e){var b;
-    if((b=e.target.closest('[data-play-all]'))){var h=+(location.hash||'').slice(1);play(h>=1&&h<=total?h:1,true);return}
-    if((b=e.target.closest('[data-play]'))){var n=+b.getAttribute('data-play');if(cur===n&&!audio.paused){audio.pause();pp.textContent='▶';return}play(n,false);return}
-    if((b=e.target.closest('[data-copy]'))){var t=ayText(+b.getAttribute('data-copy'));(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Ayet kopyalandı')}).catch(function(){toast('Kopyalanamadı')});return}
-    if((b=e.target.closest('[data-share]'))){var n2=+b.getAttribute('data-share'),t2=ayText(n2);if(navigator.share)navigator.share({title:name+' '+n2,text:t2}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t2).then(function(){toast('Bağlantı kopyalandı')});return}
+    if((b=e.target.closest('[data-play-all]'))){var h=(location.hash||'').slice(1),el=h&&document.getElementById(h);play((el&&el.classList.contains('ay')?h:ays[0].id).replace('-',':'),true);return}
+    if((b=e.target.closest('[data-play]'))){var n=b.getAttribute('data-play');if(cur===n&&!audio.paused){audio.pause();pp.textContent='▶';return}play(n,false);return}
+    if((b=e.target.closest('[data-copy]'))){var t=ayText(b.getAttribute('data-copy'));(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Ayet kopyalandı')}).catch(function(){toast('Kopyalanamadı')});return}
+    if((b=e.target.closest('[data-share]'))){var n2=b.getAttribute('data-share'),t2=ayText(n2);if(navigator.share)navigator.share({title:adi(n2)+' '+kim(n2).n,text:t2}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t2).then(function(){toast('Bağlantı kopyalandı')});return}
   });
   document.addEventListener('keydown',function(e){if(e.target.closest('input'))return;var p=document.querySelector('.pn a:first-child[href]'),n=document.querySelector('.pn .nx');if(e.key==='ArrowRight'&&n)location.href=n.getAttribute('href');if(e.key==='ArrowLeft'&&p&&p.tagName==='A')location.href=p.getAttribute('href')});
 })();

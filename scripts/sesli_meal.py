@@ -2,7 +2,7 @@
 """Yüce Kur'an mealinin eksik ses parçalarını Gemini TTS ile üretir ve siteye ekler.
 
 Her çalıştırmada:
-  1. index.html'deki MEAL_PARTS listesine bakar, hangi ayetlerin sesi yok bulur
+  1. uygulama.html'deki MEAL_PARTS listesine bakar, hangi ayetlerin sesi yok bulur
      (Yâsîn 36 ayrıca hazır olduğu için atlanır),
   2. eksik aralıkları ~15 dakikalık parçalara böler (var olan parça sınırlarına dokunmaz),
   3. sırayla seslendirir: ses/v2/NNN-PP.m4a + ayet başlangıç saniyeleri,
@@ -149,17 +149,20 @@ MP_RE = re.compile(r'(const MEAL_PARTS = )(\{.*?\})(;\n)')
 
 
 def parcalar_oku():
-    s = open(os.path.join(KOK, 'index.html'), encoding='utf-8').read()
+    s = open(os.path.join(KOK, 'uygulama.html'), encoding='utf-8').read()
     return json.loads(MP_RE.search(s).group(2))
 
 
 def parcalar_yaz(mp):
-    yol = os.path.join(KOK, 'index.html'); s = open(yol, encoding='utf-8').read()
+    yol = os.path.join(KOK, 'uygulama.html'); s = open(yol, encoding='utf-8').read()
     sirali = {k: sorted(mp[k], key=lambda p: p['a']) for k in sorted(mp, key=int)}
     j = json.dumps(sirali, ensure_ascii=False, separators=(',', ':'))
     s, n = MP_RE.subn(lambda m: m.group(1) + j + m.group(3), s, count=1)
-    if n != 1: sys.exit('index.html içinde MEAL_PARTS bulunamadı')
+    if n != 1: sys.exit('uygulama.html içinde MEAL_PARTS bulunamadı')
     open(yol, 'w', encoding='utf-8').write(s)
+    try:   # iş akışı yalnız ses/v2 ve index.html ekler; uygulama dosyasını burada ekleriz
+        import subprocess; subprocess.run(['git', 'add', 'uygulama.html'], cwd=KOK, check=False)
+    except Exception: pass
     katalog_yaz(sirali)
 
 
@@ -210,8 +213,8 @@ def plan():
 
 
 def nuzul_sirasi():
-    """{sure_no: nüzul (iniş) sırası} — index.html'deki SURAH_META'dan"""
-    s = open(os.path.join(KOK, 'index.html'), encoding='utf-8').read()
+    """{sure_no: nüzul (iniş) sırası} — uygulama.html'deki SURAH_META'dan"""
+    s = open(os.path.join(KOK, 'uygulama.html'), encoding='utf-8').read()
     return {int(a): int(b) for a, b in re.findall(r'\{"id":(\d+),"name":"[^"]*","ayahs":\d+,"nuzulOrder":(\d+)', s)}
 
 

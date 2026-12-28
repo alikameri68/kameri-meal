@@ -13,8 +13,17 @@ Kullanım:  python3 scripts/ayet_sayfalari.py   (depo kökünden)
 import html, json, os, re, sys
 
 SITE = 'https://yucekuranmeali.com.tr/'
+AD = 'Yüce Kur’an Meali'
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(KOK)
+EK = json.load(open('scripts/ek.json', encoding='utf-8'))
+
+
+def cuz(s, a):
+    n = 1
+    for i, (x, y) in enumerate(EK['juz']):
+        if (s, a) >= (x, y): n = i + 1
+    return n
 
 LI = re.compile(r'<li class="ay" id="(\d+)">.*?</li>\n?', re.S)
 
@@ -89,11 +98,11 @@ def sayfa(s, n, li, onceki, sonraki):
     ust = s['html'][s['html'].find('<body'):s['html'].find('<main>')]
     alt = s['html'][s['html'].find('</main>'):]
     yuc = metin(re.search(r'<p class="yuc">(.*?)</p>', li, re.S).group(1))
-    baslik = '%s %d. Ayet Meali ve Arapçası | Kamerî Meali Şerif' % (s['ad'], n)
+    baslik = '%s %d. Ayet Okunuşu, Meali ve Arapçası | %s' % (s['ad'], n, AD)
     aciklama = '%s %d. ayet: %s' % (s['kisa'], n, kisalt(yuc, 140))
     url = SITE + ayet_url(s, n)
     ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': '%s %d. Ayet Meali' % (s['ad'], n), 'inLanguage': 'tr',
-          'isPartOf': {'@type': 'WebSite', 'name': 'Kamerî Meali Şerif', 'url': SITE},
+          'isPartOf': {'@type': 'WebSite', 'name': AD, 'url': SITE},
           'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [
               {'@type': 'ListItem', 'position': 1, 'name': 'Sureler', 'item': SITE},
               {'@type': 'ListItem', 'position': 2, 'name': s['ad'], 'item': SITE + 'sure/' + s['dosya']},
@@ -114,14 +123,17 @@ def sayfa(s, n, li, onceki, sonraki):
     li = li.replace('<details class="notes">', '<details class="notes" open>', 1)   # tek ayette açıklama açık gelsin
     on = '<a href="../%s"><small>Önceki ayet</small>‹ %s %d</a>' % (ayet_url(*onceki), onceki[0]['kisa'], onceki[1]) if onceki else '<span></span>'
     so = '<a href="../%s" class="nx"><small>Sonraki ayet</small>%s %d ›</a>' % (ayet_url(*sonraki), sonraki[0]['kisa'], sonraki[1]) if sonraki else '<span></span>'
+    # cüz ve sayfa ayetin kendisine aittir (surenin başındaki cüz değil)
+    meta = re.sub(r'\d+\. cüz', '%d. cüz' % cuz(s['no'], n), s['meta']); meta = re.sub(r' · iniş sırası.*$', '', meta) + ' · mushaf s. %d' % EK['page'][str(s['no'])][n - 1]
+    bil = ''.join('<p class="bil"><b>Bu ayet:</b> <a href="../bilinen/%s.html">%s</a></p>' % (u['slug'], e(u['ad'])) for u in EK['bilinen'] if any(r[0] == s['no'] and r[1] <= n <= r[2] for r in u['r']))
     govde = ('<main>\n<section class="sh"><span class="k k1"></span><span class="k k2"></span><span class="k k3"></span><span class="k k4"></span>\n'
              '<p class="sh-no"><a href="../sure/%s">%s</a> · %d. ayet</p><h1>%s %d. Ayet</h1><p class="sh-meta">%s</p>\n'
-             '<div class="sh-acts"><a class="btn gold" href="../index.html#%d:%d">Uygulamada aç</a>'
+             '%s<div class="sh-acts"><a class="btn gold" href="../uygulama.html#%d:%d">Tüm özelliklerle aç</a>'
              '<a class="btn ghost" href="../sure/%s#%d">Surede oku</a>'
-             '<button type="button" class="btn ghost" data-elm-toggle aria-pressed="false">Elmalılı meali</button></div></section>\n'
+             '<button type="button" class="btn ghost" data-oku-toggle aria-pressed="true">Okunuş</button><button type="button" class="btn ghost" data-elm-toggle aria-pressed="false">Elmalılı meali</button></div></section>\n'
              '<ol class="ayahs">\n%s\n</ol>\n%s'
              '<nav class="pn">%s<a href="../sure/%s" class="all">%s</a>%s</nav>\n') % (
-        s['dosya'], e(s['ad']), n, e(s['ad']), n, e(s['meta']), s['no'], n, s['dosya'], n, li, tefsir_html(s, n), on, s['dosya'], e(s['kisa']), so)
+        s['dosya'], e(s['ad']), n, e(s['ad']), n, e(meta), bil, s['no'], n, s['dosya'], n, li, tefsir_html(s, n), on, s['dosya'], e(s['kisa']), so)
     return bas + ust + govde + alt
 
 
