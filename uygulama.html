@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.72'));}catch(e){}</script>
+    <script>/* web: ilk ziyarette tanıtım ve sürüm notları gösterilmez */try{var _ls=window.localStorage;if(!_ls.getItem('kameri_onboard_v21'))_ls.setItem('kameri_onboard_v21','"web"');_ls.setItem('kameri_seen_ver_v1',JSON.stringify('2.73'));}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Yüce Kur’an Meali | Uygulama</title>
@@ -5539,7 +5539,10 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
 
     <!-- v2.44: izinli ek mealler (data/meals/index.js; yoksa boş liste) -->
     <script src="data/meals/index.js"></script>
-    <script>
+    <script>/* v2.73 emniyet: açılış perdesi boş kalamaz */
+(function () { function ac() { var el = document.getElementById('openQuote'); if (!el || el.classList.contains('hidden') || el.classList.contains('is-in') || el.classList.contains('is-leaving')) return; try { oqHide(true); } catch (e) {} el.classList.add('hidden'); document.body.classList.remove('oq-on'); }
+setTimeout(ac, 5000); setTimeout(function () { var el = document.getElementById('openQuote'); if (el) el.addEventListener('click', ac); }, 1500); })();</script>
+<script>
         /* v2.44: meal anahtarı geçişi — eski 'okuyan' (Y. N. Öztürk) → 'ozturk', 'islamoglu' (S. Ateş) → 'ates'.
            Yalnız meal seçimi tutan üç kayıtta (ayarlar, kelime meali, okuma modu) TAM eşleşen metinler ve nesne anahtarları değişir; notlar ve diğer veriler hiç açılmaz.
            Her açılışta çalışır (eski bir yedek geri yüklenirse o da çevrilir); ilk çevirmede eski hâlin yedeği kameri_premigrate_v244 anahtarına yazılır (geri alınabilir). */
@@ -6894,7 +6897,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             last: 'kameri_last_v2'
         };
 
-        const APP_VERSION = '2.72'; window.KM_WEB = true;
+        const APP_VERSION = '2.73'; window.KM_WEB = true;
         const RECITERS = {
             maher: { name: "Şeyh Mâhir el-Muaykılî", short: "Şeyh Mâhir", folders: ['MaherAlMuaiqly128kbps', 'Maher_AlMuaiqly_64kbps'] },
             huzeyfi: { name: "Şeyh Ali el-Huzeyfî", short: "Şeyh Huzeyfî", folders: ['Hudhaify_128kbps', 'Hudhaify_64kbps', 'Hudhaify_32kbps'] },
@@ -9431,8 +9434,9 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         /* ---------- v2.17: Neler yeni ---------- */
         const SEEN_VER_KEY = 'kameri_seen_ver_v1';
         const WHATS_NEW = {
-            v: '2.72', son: 5,
+            v: '2.73', son: 6,
             items: [
+                ['fa-wrench', 'Açılış düzeltildi', '2.72 sürümünde uygulama yeşil ekranda kalıyordu; giderildi.'],
                 ['fa-person-praying', 'Namazda okuduklarım', 'Fâtiha, kısa sureler ve dualar kart kart: Arapçası, okunuşu, meali, kelimeleri ve sesi. Öğrendiklerini işaretle.'],
                 ['fa-hand-holding-heart', 'Bugün neye ihtiyacın var?', 'Umut, sabır, öfke, pişmanlık, şükür… Seç, birkaç ayetlik sakin bir okuma açılsın.'],
                 ['fa-headphones', 'Meali dinle', 'Sesli meali hazır olan sureler arka arkaya okunur. Büyük düğmeler, uyku zamanlayıcısı, kaldığın yerden devam.'],
@@ -11773,7 +11777,8 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
             const q = pickQuote();
             const p = loadQuote(q).then(function (Q) { quoteCur = Q; showQuoteCard(Q); return Q; }).catch(function () { return null; });
             oqDecided = true;
-            if (oqShouldShow()) openQuoteSplash(p); else oqHide(true);
+            let goster = false; try { goster = oqShouldShow(); } catch (e) { console.warn(e); }   /* söz ekranı hiçbir koşulda açılışı durduramaz */
+            if (goster) openQuoteSplash(p); else oqHide(true);
         }
         function nextQuote() {
             const q = pickQuote(quoteCur ? quoteCur.s + ':' + quoteCur.a : '');
@@ -11830,7 +11835,7 @@ body.reader-on .mm-card { bottom: calc(64px + env(safe-area-inset-bottom)); }
         }
 
         /* ---------- açılış ekranı ---------- */
-        function oqShouldShow() { if (!splashPref() || (navigator.webdriver && !window.__kmSplash)) return false; if (!evAcilis()) return true; const t = getTodayKey(); if (oqShouldShow.t === undefined) { oqShouldShow.t = store.get('kameri_soz_gun', '') !== t; if (oqShouldShow.t) store.set('kameri_soz_gun', t); } return oqShouldShow.t; }
+        function oqShouldShow() { if (!splashPref() || (navigator.webdriver && !window.__kmSplash)) return false; if (state.settings.evAcilis === false || window.KM_WEB) return true; const t = getTodayKey(); if (oqShouldShow.t === undefined) { oqShouldShow.t = store.get('kameri_soz_gun', '') !== t; if (oqShouldShow.t) store.set('kameri_soz_gun', t); } return oqShouldShow.t; }
         function oqFill(Q) {
             const t = $('oqText');
             t.className = 'oq-text ' + quoteSizeClass(Q.tr);
