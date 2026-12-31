@@ -1,4 +1,4 @@
-const C='km-web-310-1';
+const C='km-web-320-1';
 /* km-veri: sure verileri ve yazı tipleri. Sürüm değişince silinmez; "Tüm sureleri indir" buraya yazar. */
 const V='km-veri';
 const ROOT=new URL('./',self.location).pathname;
